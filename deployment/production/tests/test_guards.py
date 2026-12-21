@@ -34,4 +34,17 @@ class Guards(unittest.TestCase):
  def test_restore_container_does_not_initialize_or_import_financial_history(self):
   for app in ['erpnext','odoo']:
    d=restore_pod(app,'image',self.placement[app+'-app']);s=d['spec']['template']['spec'];self.assertFalse(s['automountServiceAccountToken']);self.assertEqual(s['containers'][0]['command'],['sleep','86400']);self.assertEqual(s['containers'][0]['securityContext']['runAsUser'],0)
+ def test_tls_solver_cannot_expand_beyond_approved_accounting_hosts(self):
+  from tls import issuer
+  platform={'spec':{'acme':{'server':'https://acme-v02.api.letsencrypt.org/directory','privateKeySecretRef':{'name':'platform-acme-account'},'solvers':[{'dns01':{'cloudflare':{'apiTokenSecretRef':{'name':'platform-cloudflare-dns','key':'api-token'}}},'selector':{'dnsZones':['easyrentbali.com']}}]}}}
+  original=json.dumps(platform,sort_keys=True);result=issuer(platform);self.assertEqual(json.dumps(platform,sort_keys=True),original)
+  solver=result['spec']['acme']['solvers'][0];self.assertEqual(set(solver['selector']['dnsNames']),{'erpnext.intra.easyrentbali.com','odoo.intra.easyrentbali.com'});self.assertNotIn('dnsZones',solver['selector'])
+  platform['spec']['acme']['server']='https://other.test'
+  with self.assertRaisesRegex(ValueError,'identity'):issuer(platform)
+ def test_runtime_application_requests_keep_reviewed_bound_and_pinned_frontend(self):
+  from manifests import NGINX_IMAGE
+  erp=next(d for d in applications('erpnext','fixture@sha256:'+'a'*64,self.placement)if d['kind']=='Deployment')
+  self.assertIn('web-config-sha256',' '.join(erp['spec']['template']['metadata']['annotations']))
+  odoo=next(d for d in applications('odoo','fixture@sha256:'+'b'*64,self.placement)if d['kind']=='Deployment')
+  containers=odoo['spec']['template']['spec']['containers'];self.assertEqual(containers[0]['command'],['odoo']);self.assertIn('--config=/run/odoo/odoo.conf',containers[0]['args']);self.assertEqual(containers[1]['image'],NGINX_IMAGE);self.assertIn('@sha256:',NGINX_IMAGE)
 if __name__=='__main__':unittest.main()

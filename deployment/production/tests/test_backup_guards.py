@@ -48,4 +48,11 @@ class BackupGuards(unittest.TestCase):
    calls.append((path,method,body,kwargs));return old if method=='GET'else {'metadata':{'uid':'fixture'}}
   k.request=request;k.apply({'kind':'Deployment','apiVersion':'apps/v1','metadata':{'name':'restore','namespace':'accounting-odoo'},'spec':{'replicas':1}})
   self.assertEqual(calls[1][2],{'spec':{'replicas':1}});self.assertEqual(calls[1][3]['content_type'],'application/merge-patch+json');self.assertEqual(calls[2][3]['content_type'],'application/apply-patch+yaml')
+ def test_backup_destination_rejects_symlinks(self):
+  class Unused:
+   def kubectl(self,*args,**kwargs):raise AssertionError('must not execute')
+  with tempfile.TemporaryDirectory()as tmp:
+   target=Path(tmp)/'outside';target.write_bytes(b'preserved');link=Path(tmp)/'backup';link.symlink_to(target)
+   with self.assertRaisesRegex(ValueError,'symlink'):final_backup.save_command(Unused(),[],link)
+   self.assertEqual(target.read_bytes(),b'preserved')
 if __name__=='__main__':unittest.main()

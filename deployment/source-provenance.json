@@ -153,7 +153,7 @@
     "deployment/image/erpnext_indonesia_localization/erpnext_indonesia_localization/erpnext_indonesia_localization/doctype/vat_output_metadata/vat_output_metadata.py"
   ],
   "production_operations": {
-    "parent_commit": "899158438ec397db867dc5dab84d664c2f877073",
+    "parent_commit": "5579bca58307b5da93e557c4e61468df768d2908",
     "parent_source_path": "infrastructure/deploy/accounting-production",
     "source_ownership": "Dedicated ERPNext/Odoo forks;parent retained as historical migration snapshot",
     "files": {
@@ -170,18 +170,24 @@
       "tls.py": "ad51b8f7b4049b3e9571c87d267541908e330df3952ee651d10fef5a96e64e11",
       "admission.py": "7e2285bcb61575c2188e84f49df8fa049853e89a380b388e74c2faa8a4772700",
       "README.md": "67b8e14fa252e5767692a322e989b0ddbd0aec5301e25b046b49dd2c780a1fcb",
-      "CHANGELOG.md": "f32c8496ea6ff1a64b62a7796c90126f8368a08e25a24bf3e7148ae6895ffaef",
+      "CHANGELOG.md": "c22cd49292f79b93ea4e88497afac9b695eb57e1a2516f225adcde22770785a9",
       "verify_native.py": "f6cbfc4415f460b170605bba20d56fe96ef2ab86917f7771f686827f6274fc9d",
       "private_http.py": "c2736b6cf9ae8f96d41b7de17acbddbf3f5c100fd144cb11fd4d4ea92b307205",
       "domain.py": "404a354791568f5e3bc2d7bb05651e1bcfdf343ccd6490ded04b87fb44fc3f7a",
       "final_backup.py": "1eb6ff0a1cf9cf51b8703aca3df70f9d6d965bf35f4de81bc3b8fc6af2c02743",
       "verify_openings.py": "ab849f19a7b86441e7111e8cfbfb77bd1a083437d4800e33fe3e90a707d7a1ea",
       "runtime-lock.json": "dc9b07bd3cf67c2c9dd10f33a160a7ea3ab99d4d399fc09dfef7d12d498c3d43",
-      "tests/test_guards.py": "78b402d714f819e74c213e415a612d9140cf1eb7335039e4482196e05f348b2f",
+      "verify_security.py": "92760f99f0ddef0b49e442721780fcdaa43cabee850552acf34db837c1115581",
+      "tests/test_guards.py": "9aba687a6bf86dcdb851a51e8db60e4c360afed710ea7cee1c8ae5c920c12e78",
       "tests/hosted.py": "cf07d398e2f907b4fe06f55f8a0477bab2e8f00e763099ea7bfe9af15d5eedcd",
       "tests/acceptance.e2e.ts": "6616fac5295e1c6e77720823f5d7aad04d1cc6413418544aef7266dbb530b5a3",
       "tests/e2e.config.ts": "882728c97df03db09b3434c56e427660d2f453e87d39ab0a874404464708234f",
-      "tests/test_backup_guards.py": "e31b4556a6dcd68733e2206ea671bdb56f79d66d52ef1b80289d881e6f9412a5"
+      "tests/test_backup_guards.py": "2db9f99274796975046bb4ce2a1969a0109144e8290def78ae4a30738d66e803",
+      "tests/.gitignore": "b1dad4650d02aefd49dedac85dafebac9235640f36d87c9e7dab736d5b283b77"
+    },
+    "file_adaptations": {
+      "README.md": "Remove parent-only historical notice;fork is maintenance owner",
+      "runtime-lock.json": "Use sibling trial source manifest"
     }
   }
 }

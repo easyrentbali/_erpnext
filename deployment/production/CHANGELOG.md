@@ -23,3 +23,12 @@
 - Preserve interrupted and checkpoint files with private permissions; reject
   corrupted resume members before any cluster operation.
 - Add stream failure, checksum, transport and owned scaling regressions.
+
+## 1.0.3 — 2026-12-21
+
+- Verify restricted-company access and disabled real-company automation without
+  writing financial records.
+- Retain final four-database/two-archive recovery proof and packaged hosted
+  acceptance after application/database recreation.
+- Transfer implementation ownership to dedicated official forks and document
+  the independent owner-passkey gate for Zeabur dashboard inspection.

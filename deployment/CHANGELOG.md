@@ -7,3 +7,7 @@ Published maintained source/custom addon overlays and pinned native image build 
 ## 1.0.0-zeabur.2 /2026-12-21
 
 Add native Zeabur provisioning, guarded both-dataset recovery, full/original ledger and browser regressions, manual matched-backup scratch restores, persistent dataset routing and restricted TLS/DNS operations. Preserve native accounts and financial history.
+
+## 1.0.0-zeabur.3 /2026-12-21
+
+Final migration recovery:four database and two file archives independently restored;15safety guard tests and14hosted cases after app/database recreation. Read-only restricted-company and disabled real-company automation checks pass. Native project registration verified;interactive Zeabur owner dashboard remains a passkey-gated check.
