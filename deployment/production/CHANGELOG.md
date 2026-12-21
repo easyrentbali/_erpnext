@@ -1,0 +1,25 @@
+# Accounting deployment tooling
+
+## 1.0.0 — 2026-12-21
+
+- Add pinned namespace-scoped Zeabur provisioning and retained storage.
+- Restore both dataset generations from isolated cold copies with logical
+  scratch restores, exact operation checkpoints and complete file readback.
+- Publish official Easy Rent ERPNext/Odoo forks and immutable registry images.
+- Preserve native accounts, full-data defaults and stopped local applications.
+- Require current capacity and hosted acceptance before public domain exposure.
+
+## 1.0.1 — 2026-12-21
+
+- Compress MariaDB backup streams before transfer and verify source SHA256, gzip
+  CRC/footer and isolated restored table counts. Preserve interrupted members.
+- Resume only completed verified backup members; retain partial evidence and
+  reject uncertain existing scratch databases.
+
+## 1.0.2 — 2026-12-21
+
+- Select supported SPDY exec transport and transfer retained archives in bounded
+  chunks with exact length and final source SHA256 verification.
+- Preserve interrupted and checkpoint files with private permissions; reject
+  corrupted resume members before any cluster operation.
+- Add stream failure, checksum, transport and owned scaling regressions.

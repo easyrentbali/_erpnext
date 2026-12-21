@@ -151,5 +151,37 @@
     "deployment/image/erpnext_indonesia_localization/erpnext_indonesia_localization/erpnext_indonesia_localization/doctype/tax_invoice_exporter/tax_invoice_exporter.js",
     "deployment/image/erpnext_indonesia_localization/erpnext_indonesia_localization/erpnext_indonesia_localization/doctype/tax_invoice_number_importer/tax_invoice_number_importer.js",
     "deployment/image/erpnext_indonesia_localization/erpnext_indonesia_localization/erpnext_indonesia_localization/doctype/vat_output_metadata/vat_output_metadata.py"
-  ]
+  ],
+  "production_operations": {
+    "parent_commit": "899158438ec397db867dc5dab84d664c2f877073",
+    "parent_source_path": "infrastructure/deploy/accounting-production",
+    "source_ownership": "Dedicated ERPNext/Odoo forks;parent retained as historical migration snapshot",
+    "files": {
+      "access.py": "d40b04b7c14fc34ed1d5f988ec363b2b3fea8dcf78de8c2bfaf5a521758465a5",
+      "recovery.py": "e899e9ecc52bd616bd75880975738bb138efa189d30e2c862e124f2e2f4c0462",
+      "dump_copies.py": "07504d6ffbf88e195f35bb6700d62ce8e462e1d5028a7ca443157d7d059c1a54",
+      "images.py": "1657ea53d4272b4ab243267f95a9058c2b1aa70f81ee57b4f50278501b920522",
+      "manifests.py": "ebb1e737068cf58a1236cfcfde3bd960169617a286a3c214070f2107b0b0b0c2",
+      "provision.py": "b337330b3162073e2f65dca0892989bd3b69d0789b11b0d4bec3a9dc78660ec4",
+      "configure_destination.py": "f92a7b9c1e12d6e025a6470e479a3ba29ebb30f67846c6874e212e6e87c120e9",
+      "registry_verify.py": "a88d675a6f00a3c5f9db9b3149dfe34076e543abe87277b9d03f0b11a25c1080",
+      "readback.py": "f4857e0c474f4aa2d5fab5b854081e82a2a04a47c27d0beafadbad963b291709",
+      "verify_files.py": "2733b6ce9d5063d30755f0b8d2593ce40b39169d72a0abedeb61463871754c53",
+      "tls.py": "ad51b8f7b4049b3e9571c87d267541908e330df3952ee651d10fef5a96e64e11",
+      "admission.py": "7e2285bcb61575c2188e84f49df8fa049853e89a380b388e74c2faa8a4772700",
+      "README.md": "67b8e14fa252e5767692a322e989b0ddbd0aec5301e25b046b49dd2c780a1fcb",
+      "CHANGELOG.md": "f32c8496ea6ff1a64b62a7796c90126f8368a08e25a24bf3e7148ae6895ffaef",
+      "verify_native.py": "f6cbfc4415f460b170605bba20d56fe96ef2ab86917f7771f686827f6274fc9d",
+      "private_http.py": "c2736b6cf9ae8f96d41b7de17acbddbf3f5c100fd144cb11fd4d4ea92b307205",
+      "domain.py": "404a354791568f5e3bc2d7bb05651e1bcfdf343ccd6490ded04b87fb44fc3f7a",
+      "final_backup.py": "1eb6ff0a1cf9cf51b8703aca3df70f9d6d965bf35f4de81bc3b8fc6af2c02743",
+      "verify_openings.py": "ab849f19a7b86441e7111e8cfbfb77bd1a083437d4800e33fe3e90a707d7a1ea",
+      "runtime-lock.json": "dc9b07bd3cf67c2c9dd10f33a160a7ea3ab99d4d399fc09dfef7d12d498c3d43",
+      "tests/test_guards.py": "78b402d714f819e74c213e415a612d9140cf1eb7335039e4482196e05f348b2f",
+      "tests/hosted.py": "cf07d398e2f907b4fe06f55f8a0477bab2e8f00e763099ea7bfe9af15d5eedcd",
+      "tests/acceptance.e2e.ts": "6616fac5295e1c6e77720823f5d7aad04d1cc6413418544aef7266dbb530b5a3",
+      "tests/e2e.config.ts": "882728c97df03db09b3434c56e427660d2f453e87d39ab0a874404464708234f",
+      "tests/test_backup_guards.py": "e31b4556a6dcd68733e2206ea671bdb56f79d66d52ef1b80289d881e6f9412a5"
+    }
+  }
 }

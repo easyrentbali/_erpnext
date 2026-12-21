@@ -3,3 +3,7 @@
 ## 1.0.0-zeabur.1 /2026-12-21
 
 Published maintained source/custom addon overlays and pinned native image build without changing imported financial history. Restores both dataset generations;native authentication retained.
+
+## 1.0.0-zeabur.2 /2026-12-21
+
+Add native Zeabur provisioning, guarded both-dataset recovery, full/original ledger and browser regressions, manual matched-backup scratch restores, persistent dataset routing and restricted TLS/DNS operations. Preserve native accounts and financial history.

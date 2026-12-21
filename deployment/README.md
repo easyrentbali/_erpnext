@@ -7,3 +7,5 @@ This official upstream fork maintains the tested Easy Rent customizations and mi
 Both original and full GDB databases are restored without replaying source imports. Full data becomes default at the new intranet domain. Local source applications stay stopped. Native Finance/admin credentials and encryption keys transfer privately, with no SSO or recurring-backup changes. The deployment requires single-replica retained storage and final independent accounting/attachment/browser/persistence/recovery acceptance.
 
 Build from `deployment/image` using the reviewed dependency lockfiles and an immutable fork commit build argument. Preserve upstream and vendored licenses. See the production operations and acceptance receipts added by the deployment change for exact project/PVC/image/domain identities.
+
+Production operations are maintained under `production/`; use its private runtime receipts and immutable runtime-lock.json. Both datasets and files are restored without replaying imports. Manual recovery instructions are in `production/README.md`. The parent implementation is historical after this source handoff.

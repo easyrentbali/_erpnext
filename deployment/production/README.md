@@ -1,0 +1,82 @@
+# Easy Rent accounting on Zeabur OSS
+
+Approved deployment of the retained ERPNext 16.62.0 and Odoo 19 Community images
+with original and full GDB datasets. No import or business posting is replayed.
+
+## Guarded operations
+
+`access.py` pins the API server and cluster UID. Mutations are restricted to
+`accounting-erpnext`, `accounting-odoo`, the dedicated retained StorageClass and
+the restricted accounting certificate issuer. Credentials are data-only private
+inputs under `~/.local/state/accounting-trial/zeabur-production/`, never source.
+
+Run the scripts from this checkout using Python 3. Recovery copies are distinct
+from the stopped local application volumes. `dump_copies.py` produces fresh
+logical backups and scratch-restores every database. `provision.py prepare`
+creates private storage/database staging. `provision.py restore` retains exact
+operation checkpoints and refuses to overwrite uncertain nonempty databases.
+After a disconnect, `readback.py` compares every table and can adopt a matching
+checkpoint using `--adopt-exact`. It never reruns a financial import.
+
+`configure_destination.py` changes only destination connection settings, native
+DB grants, host URLs and outgoing-email/cron controls. `verify_files.py` verifies
+all retained regular files and symlinks; three ERP destination configuration
+files are explicit exceptions. `admission.py` checks current CPU reservations
+and both actual/reserved memory before application startup. A failure requires
+review; do not evict unrelated workloads or buy capacity automatically.
+
+## Dataset selection
+
+Full GDB is the default. Both applications expose `/original-trial` and
+`/full-data`. ERP uses a durable HttpOnly selection cookie; Odoo uses explicit
+allowlisted database selection with database listing disabled. Native accounts
+are preserved. PT AIZE example documents remain unposted; no real-company
+intercompany automation is enabled.
+
+## Persistence and recovery limits
+
+Single replicas use dedicated RWO Longhorn volumes with Retain and one storage
+replica. This is not high availability. Preserve local cold and logical backups
+independently. No recurring backup schedule is installed. Never delete a PVC or
+local recovery volume while diagnosing a failed acceptance check.
+
+The operation receipts record immutable image/source IDs, restored table counts,
+file hashes, resource identities and actual acceptance results. An image build,
+HTTP success or old trial screenshot does not establish hosted acceptance.
+
+## Manual recovery
+
+Keep the entire private `final-backups/<timestamp>/` directory together with its
+`receipt.private.json` and each application's `*-runtime.private.json`. Database
+members are MariaDB `.sql`/`.sql.gz` and PostgreSQL custom-format `.pgdump`; file
+members contain both ERP sites or both Odoo filestores. The receipt records each
+member's SHA256 and complete table-count controls. Interrupted files are retained
+for diagnosis and are never selected as successful backup members.
+
+For an authorized restore, create new isolated database/file targets with the
+recorded engine and application image digests. Verify every receipt checksum
+first. Restore MariaDB SQL (`gzip -dc` for `.sql.gz`) with the matching preserved
+users, or use `pg_restore --exit-on-error` into each named PostgreSQL database.
+Extract the matching file archive with its original ownership. Restore the
+private runtime configuration, ERP encryption keys and database credentials;
+never generate replacements or replay `bench new-site`, Odoo initialization or
+financial import/posting jobs. Compare every table and file hash, then run the
+native/full/original and hosted regressions before enabling an ingress. A failed
+restore must retain its evidence and must not overwrite the current databases.
+
+`final_backup.py --resume` resumes only completed members whose local checksum
+and recorded scratch restore still match. New incomplete SQL streams are not
+adopted. MariaDB dumps are compressed beside the source before transfer, checked
+against the source checksum and gzip CRC/footer, then independently restored.
+No recurring backup service or schedule is installed.
+
+Kubernetes exec transfer may terminate without a complete gzip stream. File
+archives are created remotely, then read in bounded 4MiB chunks with exact
+length and final SHA256 checks before archive parsing and scratch extraction.
+The client uses supported SPDY exec transport; a successful process exit alone
+does not certify a complete backup.
+
+Zeabur namespaces use the native `zeabur.com/project=true` model. The platform
+dashboard redirects to its existing identity/passkey login. Resource registration
+can be verified through the approved Kubernetes admin connection; interactive
+owner dashboard visibility requires that login and is reported separately.
