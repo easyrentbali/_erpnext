@@ -11,3 +11,7 @@ Add native Zeabur provisioning, guarded both-dataset recovery, full/original led
 ## 1.0.0-zeabur.3 /2026-12-21
 
 Final migration recovery:four database and two file archives independently restored;15safety guard tests and14hosted cases after app/database recreation. Read-only restricted-company and disabled real-company automation checks pass. Native project registration verified;interactive Zeabur owner dashboard remains a passkey-gated check.
+
+## 1.0.0-zeabur.4 /2026-12-21
+
+Pause both destination ERP schedulers without changing native database preferences, credentials or financial records. Package and verify the pre-start safety overlay on isolated restored files;16offline guard tests pass.

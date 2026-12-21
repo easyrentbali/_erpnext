@@ -80,3 +80,13 @@ Zeabur namespaces use the native `zeabur.com/project=true` model. The platform
 dashboard redirects to its existing identity/passkey login. Resource registration
 can be verified through the approved Kubernetes admin connection; interactive
 owner dashboard visibility requires that login and is reported separately.
+
+Before restoring service, apply the private `destination-safety.private.json`
+overlay packaged with the final snapshot, or run `configure_destination.py`
+against restored staging. Both ERP site configurations must have
+`pause_scheduler=1` and `mute_emails=1`; Odoo cron/mail-server records remain
+disabled. The original ERP trial's recurring template is retained with its
+original database setting, while the destination file flag pauses execution.
+For a running destination, the narrow command
+`configure_destination.py erpnext --pause-live-schedulers` changes these two
+configuration flags only. Do not enable unattended jobs during recovery.

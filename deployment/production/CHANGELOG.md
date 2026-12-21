@@ -32,3 +32,10 @@
   acceptance after application/database recreation.
 - Transfer implementation ownership to dedicated official forks and document
   the independent owner-passkey gate for Zeabur dashboard inspection.
+
+## 1.0.4 — 2026-12-21
+
+- Pause both destination ERP schedulers through private site configuration while
+  preserving the original database scheduler preference and recurring template.
+- Include a mandatory pre-start safety overlay with the matched recovery package;
+  verify the overlay on isolated restored files and preserve absent-key state.

@@ -47,4 +47,20 @@ class Guards(unittest.TestCase):
   self.assertIn('web-config-sha256',' '.join(erp['spec']['template']['metadata']['annotations']))
   odoo=next(d for d in applications('odoo','fixture@sha256:'+'b'*64,self.placement)if d['kind']=='Deployment')
   containers=odoo['spec']['template']['spec']['containers'];self.assertEqual(containers[0]['command'],['odoo']);self.assertIn('--config=/run/odoo/odoo.conf',containers[0]['args']);self.assertEqual(containers[1]['image'],NGINX_IMAGE);self.assertIn('@sha256:',NGINX_IMAGE)
+ def test_destination_pause_preserves_native_config_and_private_permissions(self):
+  import tempfile,subprocess
+  from unittest.mock import patch
+  import configure_destination as destination
+  with tempfile.TemporaryDirectory()as tmp:
+   for site in ['erpnext-trial.easyrentbali.com','full-gdb-20261218']:
+    folder=Path(tmp)/site;folder.mkdir();(folder/'site_config.json').write_text(json.dumps({'db_name':'retained','db_password':'fixture-db-secret','encryption_key':'fixture-encryption-key','custom_setting':'preserved'}))
+   class Fake:
+    def kubectl(self,args,**kwargs):
+     code=args[-1].replace('/home/frappe/frappe-bench/sites',tmp)
+     return subprocess.run([sys.executable,'-c',code],check=True,capture_output=True,text=True)
+    def close(self):pass
+   with patch.object(destination,'Kube',return_value=Fake()),patch.object(destination,'private_json'):
+    destination.pause_live_schedulers()
+   for site in ['erpnext-trial.easyrentbali.com','full-gdb-20261218']:
+    file=Path(tmp)/site/'site_config.json';actual=json.loads(file.read_text());self.assertEqual(actual['db_password'],'fixture-db-secret');self.assertEqual(actual['encryption_key'],'fixture-encryption-key');self.assertEqual(actual['custom_setting'],'preserved');self.assertEqual(actual['pause_scheduler'],1);self.assertEqual(actual['mute_emails'],1);self.assertEqual(file.stat().st_mode&0o777,0o600)
 if __name__=='__main__':unittest.main()
