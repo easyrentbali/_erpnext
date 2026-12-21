@@ -575,7 +575,8 @@ class ReportData:
 		if not materials:
 			return []
 
-		produced_qty = self.get_produced_qty(work_order.name, min(row.entry_datetime for row in materials))
+		since = min(row.entry_datetime for row in materials)
+		produced_qty = self.get_produced_qty(work_order.name, since)
 
 		# each operation consumes an item for the whole work order qty, which over-production can exceed
 		operations = self.get_job_card_operations({row.job_card for row in materials if row.job_card})
@@ -585,7 +586,7 @@ class ReportData:
 		}:
 			consumed_for_qty[(operations.get(job_card), item_code)] += flt(fg_completed_qty)
 
-		makes_other_goods = len(self.get_work_order_fg_values(work_order.name)) > 1
+		makes_other_goods = len(self.get_work_order_fg_values(work_order.name, since)) > 1
 		for material in materials:
 			key = (operations.get(material.job_card), material.item_code)
 			material.fg_completed_qty = max(consumed_for_qty[key], produced_qty)
@@ -594,9 +595,11 @@ class ReportData:
 
 		return materials
 
-	def get_work_order_fg_values(self, work_order):
-		"""Serial / batch nos of the finished goods the work order made."""
-		bundles = [row.serial_and_batch_bundle for row in self.get_work_order_finished_goods(work_order)]
+	def get_work_order_fg_values(self, work_order, since):
+		"""Serial / batch nos of the finished goods the work order made since the datetime."""
+		bundles = [
+			row.serial_and_batch_bundle for row in self.get_work_order_finished_goods(work_order, since)
+		]
 		if not bundles:
 			return set()
 
