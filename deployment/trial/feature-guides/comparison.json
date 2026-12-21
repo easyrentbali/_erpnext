@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "scope": "Penilaian kualitatif trial akuntansi yang terpasang, bukan benchmark kinerja atau sertifikasi seluruh kebutuhan bisnis.",
+  "scale": 10,
+  "categories": [
+    {"name": "Akuntansi dan rekonsiliasi sumber", "weight": 25, "erpnext": 9, "odoo": 9, "reason": "Keduanya cocok untuk 2.521 operasi Juli dan 479 alokasi; saldo awal historis belum disertifikasi."},
+    {"name": "Multi-company dan pemilihan perusahaan", "weight": 20, "erpnext": 8, "odoo": 9, "reason": "Odoo memiliki pemilih beberapa perusahaan native. ERPNext lulus scope/report/izin melalui app selector khusus."},
+    {"name": "Faktur dan tagihan antarperusahaan", "weight": 15, "erpnext": 8, "odoo": 8, "reason": "Satu faktur internal membuat draf lawan secara atomik; terbatas pada QA B ke A, jasa positif tanpa pajak dalam IDR."},
+    {"name": "Kemudahan navigasi Finance", "weight": 15, "erpnext": 7, "odoo": 8, "reason": "Keduanya lulus menu Finance. ERPNext perlu perbaikan sidebar/focus/terjemahan; Odoo masih memiliki label add-on berbahasa Inggris."},
+    {"name": "Perawatan modul accounting", "weight": 15, "erpnext": 8, "odoo": 6, "reason": "ERPNext lebih banyak menyertakan accounting dasar; Odoo Community memakai beberapa add-on terpilih yang perlu dijaga kompatibilitasnya. Ini penilaian arsitektur, bukan biaya terukur."},
+    {"name": "Lokalisasi Indonesia dan alur pajak", "weight": 10, "erpnext": 7, "odoo": 7, "reason": "Keduanya memiliki lokalisasi dan alur file offline; pengiriman pajak langsung dan sertifikasi formal belum dibuktikan."}
+  ],
+  "apps": {
+    "erpnext": {"name": "ERPNext", "reason": "Accounting lebih terintegrasi dan perawatan add-on lebih sederhana; pemilih multi-company khusus dan UI perlu dijaga."},
+    "odoo": {"name": "Odoo Community", "reason": "Unggul pada pemilih perusahaan native dan pengalaman navigasi; membutuhkan lebih banyak add-on Community untuk accounting lengkap."}
+  },
+  "evidence": [
+    ".planning/2026-12-09-it03-accounting-trials/evidence/label-review-intercompany-demos-20261216.json",
+    "infrastructure/deploy/accounting-trial/feature-guides/features.json"
+  ],
+  "limitations": "Inventaris49butir:15verifiedpada masing-masingapp;ERP7missing/Odoo20missing, sisanya partial/available/not_verified/excluded. Skor ini tidak menyatakan seluruh49butir siap produksi."
+}

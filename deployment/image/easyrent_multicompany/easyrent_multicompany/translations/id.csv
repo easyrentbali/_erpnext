@@ -1,0 +1,51 @@
+Payments,Pembayaran
+Payment Entry,Entri Pembayaran
+Journal Entry,Entri Jurnal
+Sales Invoice,Faktur Penjualan
+Purchase Invoice,Faktur Pembelian
+Details,Rincian
+Address & Contact,Alamat dan Kontak
+More Info,Info Tambahan
+Chart of Accounts,Daftar Akun
+Accounts,Akuntansi
+Company Accounting,Akuntansi Perusahaan
+Bank Transactions,Transaksi Bank
+Bank Statement Import,Impor Mutasi Bank
+Recurring Documents,Dokumen Berulang
+Accounting Periods,Periode Akuntansi
+Period Closing,Penutupan Periode
+Coretax XML Export,Ekspor XML Coretax
+Automatic Intercompany Pairs,Aturan Antarperusahaan Otomatis
+Automatic intercompany bill,Tagihan antarperusahaan otomatis
+Automatic source invoice,Faktur sumber otomatis
+Automatic company pair,Aturan pasangan perusahaan
+Enable automatic draft creation,Aktifkan pembuatan draf otomatis
+Source billing company,Perusahaan penerbit faktur
+Target buyer company,Perusahaan pembeli
+Internal customer representing target,Pelanggan internal perusahaan pembeli
+Internal supplier representing source,Pemasok internal perusahaan penerbit
+Viewing companies,Perusahaan yang ditampilkan
+Posting company,Perusahaan untuk pencatatan
+Companies,Perusahaan
+Companies ({0}),Perusahaan ({0})
+Viewing: {0}. Posting: {1},Tampilan: {0}. Pencatatan: {1}
+Viewing {0},Menampilkan {0}
+New transactions use one company. Viewing companies control the accounting lists and multi-company reports.,Setiap transaksi dicatat pada satu perusahaan. Pilihan tampilan mengatur daftar akuntansi dan laporan beberapa perusahaan.
+Choose viewing and posting companies,Pilih perusahaan tampilan dan pencatatan
+No permitted companies are available. Ask your administrator to review access.,Tidak ada perusahaan yang dapat diakses. Minta administrator memeriksa hak akses.
+Company selection could not be saved. Review access and try again.,Pilihan perusahaan belum tersimpan. Periksa hak akses dan coba kembali.
+Sales invoices,Faktur penjualan
+Purchase bills,Tagihan pembelian
+Native payments,Pembayaran
+Bank/cash debit,Debit bank/kas
+Bank/cash credit,Kredit bank/kas
+From date,Tanggal awal
+To date,Tanggal akhir
+Loading accounting movements…,Memuat mutasi akuntansi…
+No permitted companies are selected.,Belum ada perusahaan yang dipilih.
+"Accounting movements could not be loaded. Review company access or narrow the date range, then refresh.","Mutasi akuntansi belum dapat dimuat. Periksa hak akses perusahaan atau persempit rentang tanggal, lalu muat ulang."
+Invoice Received Date,Tanggal faktur diterima
+Mobile No,Nomor ponsel
+Value Adjustment Amount,Jumlah penyesuaian nilai
+Payment Term Discounts Calculated,Diskon termin pembayaran dihitung
+Zahir Source ID,ID sumber Zahir

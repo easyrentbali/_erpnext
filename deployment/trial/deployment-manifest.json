@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0-trial.5",
+  "recorded_at": "2026-12-16T04:11:34.279134+00:00",
+  "host": "erb-it03",
+  "sources": {
+    "erpnext": {
+      "version": "16.62.0",
+      "frappe_observed": "16.63.1",
+      "custom_app_version": "0.2.1",
+      "base": "frappe/erpnext@sha256:9126e46a87c021049d1a2db50c4725e22318861806fa02b8a9efc0567e37abf6",
+      "indonesia_revision": "4c5273d14370920f3517fa75780fa497a0787c02",
+      "indonesia_version": "1.4.1"
+    },
+    "odoo": {
+      "version": "19.0-20261203",
+      "intercompany_addon_version": "19.0.1.1.0",
+      "base": "odoo@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0",
+      "odoomates_revision": "8ec8fcac3047d7ee390681d2489537ee330cb919"
+    },
+    "itsaplan": {
+      "version": "1.15.0",
+      "revision": "6b84c95c30fad7f370e0961bf25ab370d4d2a91b",
+      "base": "ghcr.io/croffasia/itsaplan-api@sha256:438d004358791a5ed2fb8e1b9caf04a8eedb75efa4e7f0b1905073472356461e"
+    }
+  },
+  "projects": {
+    "accounting-erpnext": {
+      "compose_file": "compose.erpnext.json",
+      "services": {
+        "mariadb": {
+          "reference": "mariadb@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24",
+          "image_id": "sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24",
+          "platform": "linux/amd64"
+        },
+        "redis-cache": {
+          "reference": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "platform": "linux/amd64"
+        },
+        "redis-queue": {
+          "reference": "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "platform": "linux/amd64"
+        },
+        "configurator": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "site-init": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "backend": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "frontend": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "websocket": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "queue-short": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "queue-long": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        },
+        "scheduler": {
+          "reference": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "image_id": "sha256:3fc96883d814a118cd46aee225e1a1b6a1a5cbca774b92e434d4b6513a899c0d",
+          "platform": "linux/amd64"
+        }
+      },
+      "compose_sha256": "9832093eeefb3268ea327e4628742294c4d02d0e38a7e145a1b47625d3d9402d"
+    },
+    "accounting-itsaplan": {
+      "compose_file": "compose.itsaplan.json",
+      "services": {
+        "postgres": {
+          "reference": "postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0",
+          "image_id": "sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0",
+          "platform": "linux/amd64"
+        },
+        "minio": {
+          "reference": "rustfs/rustfs@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff",
+          "image_id": "sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff",
+          "platform": "linux/amd64"
+        },
+        "minio-init": {
+          "reference": "rustfs/rustfs@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff",
+          "image_id": "sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff",
+          "platform": "linux/amd64"
+        },
+        "migrate": {
+          "reference": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "image_id": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "platform": "linux/amd64"
+        },
+        "api": {
+          "reference": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "image_id": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "platform": "linux/amd64"
+        },
+        "worker": {
+          "reference": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "image_id": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "platform": "linux/amd64"
+        },
+        "bot": {
+          "reference": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "image_id": "sha256:7689505f63e79e373399bf01c2b676829973feae1e4e8a87c76faad225c0e87b",
+          "platform": "linux/amd64"
+        },
+        "web": {
+          "reference": "ghcr.io/croffasia/itsaplan-web@sha256:79bad0db0a226ed522ecb0ab5c49972cdf66c0c118c5e2787141e36125927269",
+          "image_id": "sha256:79bad0db0a226ed522ecb0ab5c49972cdf66c0c118c5e2787141e36125927269",
+          "platform": "linux/amd64"
+        },
+        "proxy": {
+          "reference": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+          "image_id": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+          "platform": "linux/amd64"
+        }
+      },
+      "compose_sha256": "15bbc9acd85a50be9e2a84cd8cdb60b26a3558c0589e1dd98dcdd65af8d3a2f0"
+    },
+    "accounting-odoo": {
+      "compose_file": "compose.odoo.json",
+      "services": {
+        "postgres": {
+          "reference": "postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0",
+          "image_id": "sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0",
+          "platform": "linux/amd64"
+        },
+        "configurator": {
+          "reference": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "image_id": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "platform": "linux/amd64"
+        },
+        "init": {
+          "reference": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "image_id": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "platform": "linux/amd64"
+        },
+        "app": {
+          "reference": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "image_id": "sha256:24e67e9cf6a64e35beaceddf57b4222a749eddbb9df59f86197e0c55ec8bf49e",
+          "platform": "linux/amd64"
+        }
+      },
+      "compose_sha256": "109be077c7fb04cac5eb094f70ede6e17c1d94dcb0f4f711e6bc68982f8d752a"
+    }
+  },
+  "maintained_source_sha256": {
+    "backup_restore.py": "8ea10e2f87b9cadfb7990cc65ae3115e2d35632630ec6fc3ecacdee5c0ef868f",
+    "cloudflare.py": "1257b64cd328b5b106351bfefce9ea14181b2ca83c8f70c7bdfc6da03f2e7386",
+    "common.py": "814eb5297a57e5cbb58e1af919a454fede13540413502a51e14ac113d3bf25b5",
+    "compose.erpnext.json": "9832093eeefb3268ea327e4628742294c4d02d0e38a7e145a1b47625d3d9402d",
+    "compose.itsaplan.json": "15bbc9acd85a50be9e2a84cd8cdb60b26a3558c0589e1dd98dcdd65af8d3a2f0",
+    "compose.odoo.json": "109be077c7fb04cac5eb094f70ede6e17c1d94dcb0f4f711e6bc68982f8d752a",
+    "erpnext-app/easyrent_multicompany/__init__.py": "1df8d53aba539e667ec551426125665f9d045da050789b5e5071be3c3ea242cf",
+    "erpnext-app/easyrent_multicompany/api.py": "12c8d998ff904229c9cacf0145c2e0ffdedd9a9b0145f46790b1f522cb664698",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/page/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/page/erb_company_accounting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/page/erb_company_accounting/erb_company_accounting.js": "c8dec321f917f5fa17e9cfcd10254f9ca33093c686ee5670056829aeb09ca4a2",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/page/erb_company_accounting/erb_company_accounting.json": "dae502fb57efd4054ac02dc07c01c103afd909f14bade0cb65923dcd9cc556a1",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/page/erb_company_accounting/erb_company_accounting.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_payable/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_payable/erb_multi_company_accounts_payable.js": "f06b9541307f3fe02ff4dc7fa41a32e7da6173badd22a9ae54e7a56b545560f4",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_payable/erb_multi_company_accounts_payable.json": "823bad5054b071955c9037f921979f910b7966ec7a00a4ece4978e97e075da52",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_payable/erb_multi_company_accounts_payable.py": "63f74aa94c595f6dd6920e15e41b49448fe7e16a4416aa18f5a2fafa11e4cb50",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_receivable/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_receivable/erb_multi_company_accounts_receivable.js": "5e2a5970cdec680b498a2f9549f37d180514a158fded4a854c794ab97ee5c0aa",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_receivable/erb_multi_company_accounts_receivable.json": "b77c2d7fc00e75a4d228b340e61b29fbd0c6a282d265a02853f3922c38310a81",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_accounts_receivable/erb_multi_company_accounts_receivable.py": "934a7851e9340b0d8857baf0e924e2d2a884489c10ca93467709de5cef287b43",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_balance_sheet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_balance_sheet/erb_multi_company_balance_sheet.js": "36bd509a9abe509855ac4ebc01edaa74a2a53c9c717f7fd3c0492a38ae15b25b",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_balance_sheet/erb_multi_company_balance_sheet.json": "71db6e029cd069382b838954056a3e3e41f0d93d4012b95d81cfeca8dd033956",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_balance_sheet/erb_multi_company_balance_sheet.py": "3b764595267988729fd4fd160ff58f03be7b384855d2840e0dccf346b63f7b80",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_cash_flow/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_cash_flow/erb_multi_company_cash_flow.js": "84678290ce734ae83b91aaed1e73d3fdcda95df4b6678716f4d838bba4eb5d9c",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_cash_flow/erb_multi_company_cash_flow.json": "d131d60f47afbb2b8e0ae35774fef60f6e073b9d647ee62343a88a2326aa2cfc",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_cash_flow/erb_multi_company_cash_flow.py": "1bd3ceef5df6db193464b01067a4b76ed2590a8d35a87c64edbd217d980efb54",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_general_ledger/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_general_ledger/erb_multi_company_general_ledger.js": "e78151863d65385600b2dd1b647409477781f02f7d2ddda2faf408c4901a38ac",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_general_ledger/erb_multi_company_general_ledger.json": "2b7f3502fea400aaddb5e3a324cf852c5d12e741c6682ef705a184cd67932c08",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_general_ledger/erb_multi_company_general_ledger.py": "547a4eada5c3c53e69408fac0339d5a17408d648cb6dc540f3fc604eece54663",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_profit_and_loss_statement/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_profit_and_loss_statement/erb_multi_company_profit_and_loss_statement.js": "190f7f26976afce4a8378dbff71d222492b77ce4b29a51461ce9c0eef43084c0",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_profit_and_loss_statement/erb_multi_company_profit_and_loss_statement.json": "ac1ce305df77d30521b3daee7c6ef61ab44466aa57181bb22b1ccf942a186582",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_profit_and_loss_statement/erb_multi_company_profit_and_loss_statement.py": "ccde1781159b05f935357aa1466f962044016204eb6245431f1fe4a9c9b980dc",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_trial_balance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_trial_balance/erb_multi_company_trial_balance.js": "76bc3aaf1ea741c9ca9a19c5089437e8df15ccc735070a5187a183b1bc9f9687",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_trial_balance/erb_multi_company_trial_balance.json": "09d9faaaf328aef4ce4a1fd3150ba28363c054d37f7284c877d9fdbc1ae1a6ec",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/report/erb_multi_company_trial_balance/erb_multi_company_trial_balance.py": "73bf3de76b4bc6419c084801477a8af9ad1845b540bc9a4b9014654bf78d0feb",
+    "erpnext-app/easyrent_multicompany/easy_rent_finance/workspace/easy_rent_finance/easy_rent_finance.json": "ef299302bf90d35142f5774b3e04b27faaaf91ddccc1929f10544cbbf36a6605",
+    "erpnext-app/easyrent_multicompany/hooks.py": "75b9a91a323b1845cddaba1489031a08aa967988c90b252854824dd68bcf3b01",
+    "erpnext-app/easyrent_multicompany/install.py": "d1268661eea4477a051bd5fd69ba609f4584cb9d3915cea0e22a8579c73abf45",
+    "erpnext-app/easyrent_multicompany/intercompany.py": "39426cea96f1ca92d4831899504b2d0e295f70d2494b785793edd4907099c7ab",
+    "erpnext-app/easyrent_multicompany/modules.txt": "3c86a35695f60ec85e89334904ad82a9ba341a23ac6e84c5476f685c04f842d0",
+    "erpnext-app/easyrent_multicompany/navigation.py": "aa6a50bf7fe857d8b78120124c8c2609d61686a587199a1c441e8cf502b02552",
+    "erpnext-app/easyrent_multicompany/patches.txt": "3442f7edb4cce48d126509c7b14c02953453eea842989412adc79dd3c5079d78",
+    "erpnext-app/easyrent_multicompany/public/css/company_scope.css": "c828373b30127954b1664b042132ba383b8a859f87ac231248b51ef250458dc4",
+    "erpnext-app/easyrent_multicompany/public/js/company_scope.js": "bfda854a65f6e2757fa8f82bced08dab4066a691b494d76405ea398c8328a3fc",
+    "erpnext-app/easyrent_multicompany/public/js/desk_usability.js": "3845468b666122f4dc57bcf8f83e94f89aa7a684c266db5210dfe65a4954799d",
+    "erpnext-app/easyrent_multicompany/reports.py": "3652e9861bd83e32bc67b221bc8657f2578f917e212a4f74eb29e26706648b72",
+    "erpnext-app/easyrent_multicompany/scope.py": "fff4d0caec906ebd0d6fc474b2a0162915c23a317fa44b4284978f53c0e88480",
+    "erpnext-app/easyrent_multicompany/translations/id.csv": "6dec4f6c9cd87f04aa5d565e3f14f33a3f3e35a9cea38c1019eaf44712b1682e",
+    "erpnext-app/pyproject.toml": "792ff7adbd7ec32503bf91ced681002fa7213f10622fffccd602701e34102d80",
+    "erpnext_acceptance_job.py": "e369331730e23ccaad27ce3a060d9ecc362b95c45c75c0e2e2bca46383b54ee1",
+    "erpnext_coretax_job.py": "d0969bae8c98e4a2811299659aec285538e2c4b917fdfc4ba064bbc72dc2be92",
+    "erpnext_import_job.py": "247349c6151dc6893c8abed70711a4d8cb3012f7dbc32fd8c34b720cb921c2b0",
+    "erpnext_navigation_job.py": "81dadddaf7272ca6043c471cf7bfb485c8a7964ee53759e3f43b220b5d6d5b79",
+    "erpnext_qa_job.py": "465c9e6c471851903e783b6bb93b211b4c0da85d2e0e84919ce6a68fa2b9bfe3",
+    "extract_source1.py": "4e7f3e644dc53611d9714c3c1d7cbc99664562499df194bacef9b77716efe73b",
+    "feature-guides/build.py": "ed6e7fcad3f6c3017f1af2d7b8c173f6a4512cdf73e80096157a66f5926109bd",
+    "feature-guides/capture.py": "ed47b0616a40d0f29a8b37dc0e75eddeefbb24b9df24b63160241d59a833c3d9",
+    "feature-guides/demo_build.py": "f2623d3ef0ec596bd954fc6b485489c30c5d826bc5cd4809c901b30de1b87ca4",
+    "feature-guides/demo_capture.py": "ee738e0dba56b3b1c62c82fdfb5fd74b4df90363d33883a8d0301ae5fa0ee4c0",
+    "feature-guides/demo_prepare.py": "29ef11a1308577354d4aee9308ce1e8fa3edb67547bf783ef5864f5cd87c0965",
+    "feature-guides/demo_readback.py": "2dbe1233f62f6cc90f5b03ac71b02d4dd28b61f7859f9f12f72c42fc3e2d38ba",
+    "feature-guides/demo_verify.py": "e598b0e947de902acb64ce49f8b681ff8acc003a1b0390074ce5b5d725574378",
+    "feature-guides/features.json": "7a5c455096e52a1e5584a727fc7255329128beeea45875002d7a615b5e5aa729",
+    "feature-guides/verify.py": "2c13decd48e7c8e1f185c642a0af89738e0713c9058a0766c9972ba44b46e926",
+    "importers/field-mapping.csv": "d231943539967994882c7242692936e7908287cc68c5cdc9d1f16c4d6d952485",
+    "importers/financial_pilot_export.py": "f41c66b4371a1ce571d4d636373fa33224bc38dd24972b7ad69ed21483f7aaa7",
+    "importers/july_activity_prepare.py": "2d680a6412f8fe1627f2e41e10674810d5dd513ab16c7bf1432a01509c3dbc44",
+    "importers/july_sales_prepare.py": "7f017f09b4d79115d8e69c80ad8ee29a2fc67fe5ba449e55c3b88b253b1bd6da",
+    "importers/master_export.py": "3a5aac186706dfe69c7cf4fa00175db413367453e6c04ed144fd8d29646ee924",
+    "importers/provenance.json": "63c939dd1293f92a4fc34319608c0456b3fca10bacb3002c1e5b0aaf93d30938",
+    "importers/relation-inventory.json": "1d317836e6f73789bbcd3bcb4bb4d693f704115d56e574db6ab982bf53966811",
+    "importers/test_financial_pilot_export.py": "ca2a8225ee32d1de04d2460b3f156d798d292599476d56c9ce32f71da70c6845",
+    "importers/test_july_activity_prepare.py": "6493760a6cb3748c739cb86346757ad177b6bbbd07bda8475dceee198fc8ce60",
+    "importers/test_july_sales_prepare.py": "c6a66acd49f3fa611ab5c1c91b4bbcab05c9e3bf74ae8894e70893a42ae4fe21",
+    "importers/test_master_export.py": "778fb0a5847c8620a9f9acf117784f1a301989ba12ca8753e786ad0495f658d6",
+    "intercompany_auto_erpnext_job.py": "d2d990016cf902df3269c3ef07e61a11ac19eba4aefa2a9b5602ba3a8da22b9c",
+    "intercompany_auto_odoo_job.py": "3fa09cd02542871812c7c45da573c90e1527c7f6a99ec770df25b0f71584460f",
+    "intercompany_capture.py": "ab769f48503315c13639ad3e8f97cdccffe08d0ecc455a8fbad2531c2fdbbcb5",
+    "intercompany_erpnext_job.py": "f70d784a3ab0b9c323216bb9042c410b7c0c1ecc88e841c816bb49de43f67015",
+    "intercompany_odoo_job.py": "73996c4f93439c9045302292ea936990af8d31d349b03ce04db7d6237ab82f40",
+    "itsaplan-audit-overrides.json": "cb3f4bf4c0140f299918f42f929b25e6c3ed18b2d444c8e5c122ba210704e4b4",
+    "itsaplan.runtime.lock": "e79f4e9b4c05a23f3acd7f8d9f4348f8f9f4e3e42683eef0b59c1ca599e43418",
+    "label_review_job.py": "56b29070d8c7bc0470626c49bc12eb5809e6bf35ea98c4628b67abf1d994df5e",
+    "label_review_odoo_job.py": "500916eff3b76d304504256f0c43e2aa5a071b781a81432a7bb22ecaff3c45b9",
+    "language_erpnext_job.py": "d16d8362deb028a02a448bda430dfa19a83ce3f09fc8c323ace16a4219b8affa",
+    "language_odoo_job.py": "d4af5d5128df568abad96cc8973521832578383ddf6a2b32706599ef066a1304",
+    "odoo-addons/erb_intercompany/__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+    "odoo-addons/erb_intercompany/__manifest__.py": "03ea36ebcdd44a8b30a071385b9a6aab66a15fd6631cc59244a19dab75681873",
+    "odoo-addons/erb_intercompany/i18n/id.po": "14d542a9a2f416b2e0fa719d1d0f83c4d4eca1c52fbd8b4809d85948865deb5d",
+    "odoo-addons/erb_intercompany/models/__init__.py": "0263f9df1c45dfa4317ea83ceac9fbebb1b037623be421bf15f34be74c2e4ff5",
+    "odoo-addons/erb_intercompany/models/intercompany.py": "09e9c0b680bb178915a4bbe7a4cfdffb177111ac12be6e3c5dd9581a103420df",
+    "odoo-addons/erb_intercompany/security/ir.model.access.csv": "10f4aadc6c1cfb1f3f00c4e3480d36af10371ae31abb246979453f4a09e19fdf",
+    "odoo_coretax_job.py": "bc494b915f713bcd569963753e025544cbabd7438efdac56384c083b18d4d2a2",
+    "odoo_import_job.py": "48f4b6e11e27c9aeb1e700df306e128b2d10fa11d58c6b7372cb129a6e01abaf",
+    "odoo_navigation_job.py": "641f6d767e0e8341eae57fca52d1e7563615620f89c996be1be59b1282a8b45e",
+    "odoo_qa_job.py": "ab85f0b13907faf8938b06115b70e973050ef20a3885dc278361998a9634f226",
+    "odoo_safety_job.py": "67b12aff1c8692fa6d0fbda38c7f452f0ff1f7406f309fda4e60d3ce80447053",
+    "pin_images.py": "a5b89696a2776279b62e766c92c4c058a1a286287a9cf31ee146daab807db699",
+    "prepare_erpnext.py": "3a632ad3f75f59fd636da5bdfba02576f0056f7fe8768bee9b6bf1bbded70336",
+    "prepare_itsaplan.py": "9b70be568ebc8fab6e18ae449c3bb031e04ac0cfa3c03e2d8e52254ddd20f1f2",
+    "prepare_itsaplan_compose.mjs": "e347df98f7ee8ce1ef97bd8d311e6438d0c69756dd527a63e0356b4ac07110d6",
+    "prepare_odoo.py": "5ae0c919cf3d38c0a54605401cbe99eae0edeea7c3c606a5c5c9b6b7ea68910e",
+    "prepare_payments.py": "275bf5db301a72f03ea76b4485faf26d11be672498b5059640e3ba21e04ab922",
+    "requirements-odoo.txt": "bb3dda6062aefc51d793595ce51f7daafafd30d4a97e68895acdc45351f98bed",
+    "requirements-runtime.txt": "c70442b777c65e099581f217b5e37214cbfbcd526ad2c0e5fa5adbca87d12297",
+    "tests/acceptance.e2e.ts": "dfa66c55ddf4664638a5ec83b26c0434175d75a848af8909df9d66e7e06863c2",
+    "tests/e2e.config.ts": "0be88b7ad912adf1a44cf47aa8ad29d9f84279a5f1d5f4ab2789509d8bc1e379",
+    "tests/focus.e2e.ts": "c627bd4516d36fe6779fa3423e28ffc1d8ad96e302c0c03a0921dfd303b2edcf",
+    "tests/focus_hosted.py": "144096eeb4d11fabf0aed613e4e11e0b32de24fc00d47ccaf6e3644460ae31cb",
+    "tests/hosted_acceptance.py": "0506f1bee1d998ccb5cd11d5d7ded425f52b14cf993a5d981f4590d8bfd40636",
+    "tests/intercompany.e2e.ts": "9200965d0db6d80b01a922bf36a71db9a3c1b0d0c5af6eb76b42c4c6f2b0720b",
+    "tests/intercompany_hosted.py": "9e0b25236fe1d4b1d0a6ab59336709a855f999d60b98975bb55fdd23b4d2f22d",
+    "tests/label_review_hosted.py": "86eaef1fc5cf9d35565832219c3bc5b0f4c6b0f2a6a10f486fae94461a3ba8f4",
+    "tests/language.e2e.ts": "158b0fb3266770e6363640fbd853055e8a300bc66ad0ec201bf224733dba6f0b",
+    "tests/language_hosted.py": "e4b5b227ee76391f99e8138a482f41324e1901bf9ab62d06d5dd594a402e4754",
+    "tests/navigation.e2e.ts": "e6a1846803066fb70ab9dcc06c344ed0cd10976d6ed2b2add7b04d898b7f7733",
+    "tests/navigation_hosted.py": "35dbd491580f58c4560ef1dfb9cd0e0e51ec67667623b705a369e2113f84df83",
+    "tests/owned_browser_cleanup.py": "d740ebc61bbd91a466f9e7c7fbb8eadc3d3f802648ae7649ee28aedee032f1e6",
+    "tests/responses.test.ts": "341f9bbc6805f2d5ce0a0cbdf556dc4cde092841790be7dfca2cba83d624870a",
+    "tests/review.e2e.ts": "8f035858b20f4bfddf5c282a185ab40e023d88b8655de1187ab58f5517ca1ce5",
+    "tests/test_deployment.py": "ec0aa19a5ebf3edcacc1f2b3b522ad9e7db5e480aa4226235b83b4e4ef6fb07e",
+    "tests/test_feature_guides.py": "96e29a38e4491f37740600c279229ad9d7d08e5165ca373a572c84200f932c43",
+    "tests/test_image_pinning.py": "41a97eb36f52355d64f5300fdeb6fe04f76919c765d4d6206480195f5c224ad6",
+    "tests/test_indonesian_labels.py": "b3275e814e3953ea6a175169cb41d65506e04548e0c2b5ba351d9de6a990c0b9",
+    "tests/test_intercompany_demos.py": "99af2b37ec62a83bf0662783d0e5afa6efbc458136c89f252a7e5599ed9900a3",
+    "tests/test_intercompany_guards.py": "56972fa32f453623925e1092ed5cbc052d7fa324a73f4fb089b6a15523b60b80",
+    "tests/test_navigation.py": "178743d4b7d54a56be4efcffe68f1538795757e6acfc4fbab92c82841c35cc51",
+    "verify_erpnext_job.py": "f6b17bdf896380c62c4636c22bfbbf4943165a735909d6046029d4fa726739ff",
+    "verify_odoo_job.py": "84960e5918af79663b286aa91c5998100421af3cf4b09ed6e27d6d9b6e040037"
+  }
+}

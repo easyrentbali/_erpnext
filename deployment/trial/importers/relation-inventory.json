@@ -1,0 +1,962 @@
+[
+  {
+    "source_relation": "ABC",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ABCJOB",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ACCOUNT_LEDGER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ACCOUNT_LEDGER_DELETED",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AGENDA",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "APPLOG",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "AP_STATEMENT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AP_STATEMENT_SIMPLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AP_STATEMENT_SIMPLE_OPT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AR_STATEMENT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AR_STATEMENT_SIMPLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "AR_STATEMENT_SIMPLE_OPT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ASKELOMP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ASMETOD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ASSET",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ASSET_HIST",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ASSET_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "A_KEY",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BACABERITA",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BANK",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BAYAR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BELI",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BIAYA",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "BILLMAT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CARD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CARDFILE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CASHFLOWTYPE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CASHFLOW_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "CASH_IN_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "CASH_OUT_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "CK_SCRIPT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "COMMISSION",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CORP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "CUSTOMER_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "DEPARTMENT_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "DEPT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "DEVSTAT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "DOWNLOAD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "DP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "DUAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "FINANCIAL_HISTORY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "FINANCIAL_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "GET_PO_TERKIRIM",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "GET_SO_TERKIRIM",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "GET_TRIGGER_NAMES",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "GIRO_IN",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GIRO_OUT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GOL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GROUP1",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GROUP2",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GROUP3",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GROUP4",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GST01",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "GUDANG",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "G_JURNAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "G_JURNAL2",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "HARGAJUAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "HISTORY",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "HPPDETAIL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "IGOL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "IGUDANG",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INFO_GJURNAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INIFILES",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INIPARAM",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVBUILD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INVENTOR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INVENTOROUT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTOROUTPOST",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_LEDGER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_LEDGER_FULL",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_ON_ISSUES",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_ON_ISSUES_WAREHOUSE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_ON_ORDER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_ON_ORDER_WAREHOUSE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVENTORY_PRICE_LIST",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVJUR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INVJURK",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INVJURSUMMARY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVJUR_DETAIL_PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVJUR_DETAIL_PRODUCT_MOVEMENT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVJUR_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVLEDGR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "INVLEDGRCHART",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "INVLEDGRCHARTBYCATEGORY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ITEMBELI",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMBELISUMMARY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ITEMDP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMHPP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMINVOICE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMPER",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMPURCHASEADV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMSALE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMSALECHART",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ITEMSALECHARTBYCATEGORY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ITEMSALESADV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITEMSALESUMMARY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "ITEMSOLD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITKASOUT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITMCOST",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITMKASIN",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITMKASUS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITMLOT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITMREKON",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "ITSTATUS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "IUNIT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JOB",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JOBSTATS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JOB_BUDGET",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "JOB_COST_CODE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "JOB_PHASE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "JURNAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JURNALVC",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JURNALVC2",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "JURNAL_VC_TOTAL_BY_CODE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "JURNOTE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KASIN",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KASOUT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KASUS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KELCARD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KELINV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KELKLAS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KELOMPOK",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KETPER",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KIRAAN",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KLAS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KLASCARD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KONFIGUR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KONFIGURGST",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KURSITEM",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KURSMSTR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KURS_SETUP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "KURS_TABEL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LIMIT_VW_SISAITEMBELI",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "LIMIT_VW_SISAITEMJUAL",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "LK",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKDETIL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKITEM",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKITEMV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKITEMX",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKKOLOM",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LKTOTAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LOT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LOTKELUAR",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "LOTLEDGR",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "LOTMASUK",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "LOT_AVAILABLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "LOT_LEDGER_SIMPLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "MDIS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "MST_PREFIX",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "MT_PR_CALC_DETAIL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "MT_PR_CALC_MASTER",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "MT_PR_CALC_METHOD",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "MUTASI_AR_JURNAL",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "MUTASI_AR_SUBSIDER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "NAMEADDRESS",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "NAMEADDRESS_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "NOJURGAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "NOJURNAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "NOTE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "OTHRCST",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "PERIODIK",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "POSTDATEDCHECK_IN",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "POSTDATEDCHECK_OUT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRICE_CALC_SHEET_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT_COMPONENT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT_MASTER_WAREHOUSE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT_PURCHASED_SIMPLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PRODUCT_SOLD_SIMPLE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PROJECTANITEM",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PROJECT_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PURCHASEADV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "PURCHASE_COMPLETE_PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PURCHASE_DETAIL_PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PURCHASE_DETAIL_SERVICE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "PURCHASE_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "RECONCILIATION",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "REKONSI",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "REVALUATION_HISTORY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SALECOM",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SALES",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SALESADV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SALESGIFT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SALES_COMPLETE_PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SALES_DETAIL_PRODUCT",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SALES_DETAIL_SERVICE",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SALES_HISTORY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SALES_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SELFBILLED",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SERIAL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SERIAL_IN",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SERIAL_NUMBER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SERIAL_OUT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SISTEM",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "STATUS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "STOCK_OPNAME",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SUBKLAS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SUBSIDER",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "SUBSIDER_DETAIL",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "SYNCSTATUS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TAX",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TAXMASTER",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TEMP_TBL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TIMESCDL",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TOP",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TOPRATEDVENDOR",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "TOPRATEDVENDORBYITEM",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "TOPRATEDVENDOR_AVG",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "TOS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "TOTAL_HUTANG",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "TOTAL_PIUTANG",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "TPBIAYA",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "UANGMUKA",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "UNIT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "UNITKONV",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "USEDPURCHASEDP",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "USEDSALESDP",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "USERID",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "USERLIMITDEPT",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "USERLIMITJOB",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "USERLIMITWAREHOUSE",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "VENDOR_MASTER",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VENDOR_RFQ",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "VHISTORY",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  },
+  {
+    "source_relation": "VWRETURPENJUALAN",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VWSALESRETUR",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_ACCPAY",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_ACCREC",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_GST01_LIST",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_GSTBAR_C",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_GSTBAR_L",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_GSTBAR_P",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_GSTBAR_S",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_SISAITEMBELI",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_SISAITEMJUAL",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_STOCKBARANG",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_TITAX",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "VW_TOTAX",
+    "source_policy": "immutable_evaluated_view_snapshot_then_approved_domain_mapping"
+  },
+  {
+    "source_relation": "WORKDAYS",
+    "source_policy": "private_raw_table_then_approved_normalized_mapping"
+  }
+]

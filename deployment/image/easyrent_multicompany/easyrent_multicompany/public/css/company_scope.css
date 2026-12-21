@@ -1,0 +1,7 @@
+/* Keep native invoice grid controls and show complete free-text item labels. */
+[data-fieldname="items"] .grid-body [data-fieldname="item_name"] .static-area {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runtime="${XDG_STATE_HOME:-$HOME/.local/state}/accounting-trial/docker-runtime"
+export PATH="$runtime/bin:$PATH"
+export DOCKER_CONFIG="$runtime/config"
+export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/accounting-trial-docker.sock"
+exec "$runtime/bin/docker" "$@"

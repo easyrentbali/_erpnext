@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easyrent_multicompany"
+version = "0.2.1"
+description = "Permission-preserving accounting company scope for the Easy Rent trial"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Easy Rent Bali"}]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.setuptools.package-data]
+easyrent_multicompany = ["modules.txt", "patches.txt", "translations/*.csv", "public/js/*.js", "public/css/*.css", "easy_rent_finance/report/**/*", "easy_rent_finance/page/**/*", "easy_rent_finance/workspace/**/*"]

@@ -1,0 +1,20 @@
+{
+  "doctype": "Report",
+  "name": "ERB Multi Company General Ledger",
+  "report_name": "ERB Multi Company General Ledger",
+  "ref_doctype": "GL Entry",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "module": "Easy Rent Finance",
+  "roles": [
+    {
+      "role": "Accounts User"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}
