@@ -1,5 +1,13 @@
 # Accounting deployment tooling
 
+## 1.0.16 — 2026-12-23
+
+Add a native-shell demonstration mapping helper requiring explicit operator
+company, billed-party, income-account and no-tax evidence. Validate the pinned
+full-GDB target and existing mappings; never overwrite a conflicting mapping or
+create invoices/payments. Qualified on the user-authorized booking33010 source
+identities after fresh matched recovery; private request/readback remains outside Git.
+
 ## 1.0.15 — 2026-12-23
 
 Check current node/image filesystem headroom before QA provisioning after the
