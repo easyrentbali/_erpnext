@@ -169,6 +169,16 @@ def _account(name, company, root_type=None, account_type=None):
     return account.company == company and not account.is_group and account.account_currency == frappe.get_cached_value('Company', company, 'default_currency') and (not root_type or account.root_type == root_type) and (not account_type or account.account_type == account_type)
 
 
+def _legacy_reference_candidates(reference):
+    compact = re.sub(r'\s+', '', str(reference)).upper()
+    match = re.fullmatch(r'(?:(?:PI|INV)-?)?(\d+)(?:[.-]\d+)?', compact)
+    labels = {str(reference), compact}
+    if match:
+        root = match.group(1)
+        labels.update((root, 'PI' + root, 'PI ' + root, 'INV' + root))
+    return sorted(labels)
+
+
 @frappe.whitelist(methods=['POST'])
 @_transactional_connector
 def create_draft(operation_key, document, company, source_revision, expected_database):
@@ -209,7 +219,15 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
         if document['kind'] in ('deposit_receipt', 'deposit_release') and (native.doctype != 'Journal Entry' or not any(row.party_type == 'Customer' and row.party == mapping.customer for row in native.accounts)):
             return {'review_code': 'LEGACY_REVIEW'}
     elif document['kind'] in ('invoice', 'refund'):
-        candidates = frappe.get_list('Sales Invoice', filters={'company': company}, or_filters={'name': document['reference'], 'remarks': 'Zahir source ' + document['reference']}, pluck='name', limit_page_length=1)
+        labels = _legacy_reference_candidates(document['reference'])
+        candidates = frappe.get_list('Sales Invoice', filters={'company': company, 'docstatus': ['!=', 2]},
+            or_filters={'name': ['in', labels], 'custom_gdb_reference': ['in', labels], 'remarks': 'Zahir source ' + document['reference']},
+            pluck='name', limit_page_length=1)
+        if candidates:
+            return {'review_code': 'LEGACY_REVIEW'}
+        candidates = frappe.get_list('Sales Invoice', filters={'company': company, 'docstatus': ['!=', 2],
+            'custom_zahir_source_id': ['is', 'set'], 'customer': mapping.customer, 'posting_date': document['sourceDate'],
+            'currency': mapping.currency, 'grand_total': float(amount)}, pluck='name', limit_page_length=1)
         if candidates:
             return {'review_code': 'LEGACY_REVIEW'}
         if mapping.tax_policy != 'explicit_no_tax' or not _account(mapping.income_account, company, 'Income') or not _account(mapping.receivable_account, company, account_type='Receivable') or not mapping.cost_center or not mapping.uom or not mapping.price_list:
@@ -233,12 +251,17 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
             values.update(is_return=1, return_against=original.name)
         native = frappe.get_doc(values).insert()
     elif document['kind'] == 'payment':
-        original = _original(mapping, document)
-        if not original or original.doctype != 'Sales Invoice' or original.customer != mapping.customer:
+        original = _original(mapping, document) if document.get('originalDocumentId') else None
+        if document.get('originalDocumentId') and (not original or original.doctype != 'Sales Invoice' or original.customer != mapping.customer):
             return {'review_code': 'POSTING_REQUIRED'}
         if not _account(mapping.receivable_account, company, account_type='Receivable') or not _account(mapping.bank_account, company, account_type='Bank'):
             return {'review_code': 'MAPPING_REQUIRED'}
         if frappe.get_list('Payment Entry', filters={'company': company, 'reference_no': document['reference']}, pluck='name', limit_page_length=1):
+            return {'review_code': 'LEGACY_REVIEW'}
+        if frappe.get_list('Payment Entry', filters={'company': company, 'docstatus': ['!=', 2],
+            'custom_zahir_source_id': ['is', 'set'], 'party_type': 'Customer', 'party': mapping.customer,
+            'posting_date': document['sourceDate'], 'paid_from_account_currency': mapping.currency,
+            'paid_amount': float(amount)}, pluck='name', limit_page_length=1):
             return {'review_code': 'LEGACY_REVIEW'}
         # Allocation is deliberately deferred to native Finance review; no manual paid flag creates it.
         native = frappe.get_doc({'doctype': 'Payment Entry', 'payment_type': 'Receive', 'party_type': 'Customer', 'party': mapping.customer,

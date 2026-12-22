@@ -50,16 +50,22 @@ def odoo_controls(k):
     return json.loads(result.stdout)
 
 
-def migrate(app):
+def upgrade_checkpoint(app, operation):
+    if app not in ('odoo', 'erpnext') or not isinstance(operation, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{7,79}', operation):
+        raise ValueError('Use an explicit bounded upgrade operation identity')
+    return STATE / ('sync-upgrade-' + operation + '-' + app + '.private.json')
+
+
+def migrate(app, operation='20261223', upgrade=False):
     image = json.loads((STATE / (app + '-image.private.json')).read_text())
     backup = json.loads((STATE / 'final-backup-current.private.json').read_text())
     digest = validate_source(app, image, backup)
     placement = json.loads((STATE / 'admission.private.json').read_text())['candidate_placement']
-    checkpoint = STATE / ('sync-upgrade-20261223-' + app + '.private.json')
+    checkpoint = upgrade_checkpoint(app, operation)
     if checkpoint.exists():
         raise ValueError('An upgrade identity already exists; inspect its exact stage and native effects before recovery')
     admit()
-    receipt = {'operation_id': 'sync-upgrade-20261223-' + app, 'created_at': datetime.now(timezone.utc).isoformat(),
+    receipt = {'operation_id': 'sync-upgrade-' + operation + '-' + app, 'module_action': 'upgrade' if upgrade else 'install', 'created_at': datetime.now(timezone.utc).isoformat(),
         'app': app, 'image': digest, 'image_source': image['source_commit'], 'backup': backup['path'],
         'stage': 'prepared', 'financial_imports': False, 'financial_postings': False}
     private_json(checkpoint, receipt)
@@ -86,8 +92,8 @@ def migrate(app):
         if app == 'odoo': receipt['financial_controls_before'] = odoo_controls(k)
         record('installing_native_metadata')
         command = ['/home/frappe/frappe-bench/env/bin/python', '-c', ERP_SETUP] if app == 'erpnext' else [
-            'odoo', '--config=/run/odoo/odoo.conf', '--no-http', '--stop-after-init', '-d', 'accounting_full_gdb_20261218', '-i', 'erb_booking_sync,erb_bca_statement']
-        log = STATE / ('sync-upgrade-20261223-' + app + '.private.log')
+            'odoo', '--config=/run/odoo/odoo.conf', '--no-http', '--stop-after-init', '-d', 'accounting_full_gdb_20261218', '-u' if upgrade else '-i', 'erb_booking_sync,erb_bca_statement']
+        log = checkpoint.with_suffix('.log')
         with log.open('wb') as stream:
             log.chmod(0o600)
             k.kubectl(['-n', namespace, 'exec', 'deployment/restore', '--', *command], stdout=stream, stderr=subprocess.STDOUT)
@@ -111,4 +117,4 @@ def migrate(app):
         k.close()
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('app', choices=['odoo', 'erpnext']); migrate(parser.parse_args().app)
+    parser = argparse.ArgumentParser(); parser.add_argument('app', choices=['odoo', 'erpnext']); parser.add_argument('--operation-id', default='20261223'); parser.add_argument('--upgrade', action='store_true'); args = parser.parse_args(); migrate(args.app, args.operation_id, args.upgrade)

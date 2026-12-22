@@ -51,3 +51,7 @@ Add exact-image native addon/schema upgrade with fresh matched-backup admission,
 ## 1.0.8 — 2026-12-23
 
 Provision a dedicated draft-only connector identity on the exact ready image. Preserve existing users, company admission and financial records; verify retained native credentials before any retry. Store one-time credentials only in private mode-0600 checkpoints.
+
+## 1.0.9 — 2026-12-23
+
+Allow an explicitly named later module-upgrade operation without overwriting earlier checkpoints. Check GDB reference prefixes, parent invoice families and imported party/date/amount overlaps before creation. Preserve unallocated genuine receipt drafts without inferring an invoice allocation. Native Finance approval remains mandatory.

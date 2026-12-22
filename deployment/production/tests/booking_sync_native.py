@@ -116,6 +116,13 @@ try:
     assert service.readback(operation, source['sourceId'], company, SITE)['residualMinor'] == str(60000 * 10 ** decimals)
     assert service.create_draft(key, payload, company, 'a' * 64, SITE)['destinationId'] == payment.name
     cases.extend(['separate_payment_draft', 'native_finance_allocation', 'partial_residual', 'existing_payment_reuse'])
+    mapped, payload, key = mapped_document('payment', 'unallocated-receipt', 1234, bank_account=bank)
+    payload.pop('originalDocumentId')
+    frappe.set_user(bot_email); created = service.create_draft(key, payload, company, 'a' * 64, SITE)
+    unallocated = frappe.get_doc('Payment Entry', created['destinationId'])
+    assert created['state'] == 'draft' and not unallocated.references
+    frappe.set_user('Administrator'); invoice.reload(); assert invoice.outstanding_amount == 60000
+    cases.append('genuine_unallocated_receipt_draft_without_implicit_allocation')
 
     mapped, payload, key = mapped_document('refund', 'credit-note', 10000, original_doctype='Sales Invoice', original_name=invoice.name)
     frappe.set_user(bot_email); created = service.create_draft(key, payload, company, 'a' * 64, SITE)
@@ -165,6 +172,21 @@ try:
         else:
             raise AssertionError('Invalid source payload was accepted')
     cases.extend(['missing_mapping_denial', 'tax_and_fx_review', 'paused_submission_preserves_readback', 'legacy_proof_required', 'invalid_source_denial'])
+    legacy = frappe.copy_doc(invoice)
+    legacy.docstatus = 0
+    legacy.custom_erb_sync_operation = None; legacy.custom_erb_source_reference = None
+    legacy.custom_zahir_source_id = 'ISOLATED-GDB-CANDIDATE'; legacy.custom_gdb_reference = 'PI329991'
+    legacy.remarks = 'Isolated legacy duplicate candidate'
+    for row in legacy.items:
+        row.rate = 31415; row.qty = 1
+    legacy.insert()
+    before = frappe.db.count('Sales Invoice')
+    for suffix, reference, amount in [('legacy-prefix', '329991-2', 27182), ('legacy-party-date', '394000', 31415)]:
+        mapped, payload, key = mapped_document('invoice', suffix, amount)
+        payload['reference'] = reference
+        assert service.create_draft(key, payload, company, 'a' * 64, SITE)['review_code'] == 'LEGACY_REVIEW'
+        assert frappe.db.count('Sales Invoice') == before
+    cases.extend(['gdb_prefix_and_parent_suffix_candidate_blocks', 'gdb_party_date_amount_candidate_blocks'])
     evidence = {'passed': True, 'isolated': True, 'live_financial_writes': False,
         'site': SITE, 'database': frappe.conf.db_name, 'cases': cases,
         'operation_key': operation}

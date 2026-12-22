@@ -5,9 +5,16 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from sync_upgrade import validate_source
+from sync_upgrade import validate_source, upgrade_checkpoint
 
 class UpgradeGuards(unittest.TestCase):
+    def test_new_operation_never_reuses_an_old_upgrade_checkpoint(self):
+        old = upgrade_checkpoint('odoo', '20261223')
+        current = upgrade_checkpoint('odoo', '20261223-review-2')
+        self.assertEqual(old.name, 'sync-upgrade-20261223-odoo.private.json')
+        self.assertNotEqual(old, current)
+        for value in ['../20261223', 'bad/name', 'short', 'upperCASE', '20261223\n']:
+            with self.assertRaises(ValueError): upgrade_checkpoint('odoo', value)
     def fixture(self):
         image={'image':'ghcr.io/easyrentbali/odoo@sha256:'+'a'*64}
         backup={'created_at':datetime.now(timezone.utc).isoformat(),'complete':True,'applications_resumed':True,
