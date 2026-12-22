@@ -4,6 +4,8 @@ import frappe
 
 def setup():
     setup_intercompany()
+    from .booking_sync_install import setup as setup_booking_sync
+    setup_booking_sync()
     from frappe.custom.doctype.property_setter.property_setter import make_property_setter
     # Source items are inactive, so migrated lines are native free-text items.
     # Put their complete stored names in the grid; Item Code remains in row details.

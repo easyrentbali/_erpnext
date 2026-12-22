@@ -31,9 +31,12 @@ override_whitelisted_methods = {
 }
 
 doc_events = {
+    'ERB Booking Sync': {'validate': 'easyrent_multicompany.booking_sync.protect_operation', 'on_trash': 'easyrent_multicompany.booking_sync.protect_operation'},
+    'ERB Sync Mapping': {'validate': 'easyrent_multicompany.booking_sync.protect_mapping'},
     "ERB Intercompany Rule": {"validate": "easyrent_multicompany.intercompany.validate_rule"},
     "Sales Invoice": {
-        "validate": "easyrent_multicompany.intercompany.protect_links",
+        "validate": ["easyrent_multicompany.intercompany.protect_links", "easyrent_multicompany.booking_sync.draft_only"],
+        'before_submit': 'easyrent_multicompany.booking_sync.draft_only',
         "on_submit": "easyrent_multicompany.intercompany.create_counterpart",
         "before_cancel": "easyrent_multicompany.intercompany.before_source_cancel",
     },
@@ -42,4 +45,6 @@ doc_events = {
         "before_submit": "easyrent_multicompany.intercompany.validate_target",
         "on_trash": "easyrent_multicompany.intercompany.unlink_draft",
     },
+    'Payment Entry': {'validate': 'easyrent_multicompany.booking_sync.draft_only', 'before_submit': 'easyrent_multicompany.booking_sync.draft_only'},
+    'Journal Entry': {'validate': 'easyrent_multicompany.booking_sync.draft_only', 'before_submit': 'easyrent_multicompany.booking_sync.draft_only'},
 }
