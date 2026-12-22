@@ -44,6 +44,22 @@ The operation receipts record immutable image/source IDs, restored table counts,
 file hashes, resource identities and actual acceptance results. An image build,
 HTTP success or old trial screenshot does not establish hosted acceptance.
 
+## Isolated hosted BCA QA — capacity gate
+
+Tooling 1.0.12 prepares a separate BCA QA schema/user, sites PVC, Redis and queue
+using the exact deployed image and a checksum-verified recovery point. It never
+mounts live site files or enables recurring schedulers. The asset bundle includes
+only reviewed static assets and a fresh QA configuration. Sample attachments
+remain on a dedicated Retain claim rather than disposable pod storage.
+
+The first admission failed before any schema, role, PVC or pod was created.
+The default profile requires 1,920 MiB plus a 512 MiB safety margin. Do not lower
+requests silently, evict unrelated workloads or buy capacity. A smaller
+temporary profile requires the pending user decision. Three focused safety
+tests and Python compilation pass; preparation beyond admission and hosted
+native Finance/queue/browser acceptance remain unverified. The earlier 24
+offline restored-copy BCA cases are distinct evidence, not hosted acceptance.
+
 ## Manual recovery
 
 Keep the entire private `final-backups/<timestamp>/` directory together with its

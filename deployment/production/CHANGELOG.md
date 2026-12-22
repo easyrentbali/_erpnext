@@ -1,5 +1,16 @@
 # Accounting deployment tooling
 
+## 1.0.12 — 2026-12-23
+
+- Prepare capacity-checked isolated hosted BCA QA with a distinct schema/user,
+  sites claim, Redis and user-triggered queue. Never mount live site files or
+  start recurring schedulers; retain the 512 MiB memory margin.
+- Exclude live private files/configuration from the QA asset bundle and reject
+  unreviewed links. Three focused admission/source-bundle safety tests pass.
+- Pin observed deployed image/source digests. Hosted provisioning stopped at
+  capacity admission before creating resources; native UI/queue acceptance and
+  a smaller-profile decision remain explicit gates.
+
 ## 1.0.0 — 2026-12-21
 
 - Add pinned namespace-scoped Zeabur provisioning and retained storage.
