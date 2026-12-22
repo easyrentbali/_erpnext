@@ -6,6 +6,7 @@ starts the local original applications or mounts the live sites volume.
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse
+import ast
 import base64
 import hashlib
 import io
@@ -16,6 +17,7 @@ import tarfile
 from access import Kube, STATE, private_json
 from admission import quantity
 from manifests import deployment, obj, pvc, resources, service
+from cloudflare import Cloudflare
 
 NAME = 'bca-qa-20261223'
 SITE = 'bca-qa-20261223-hosted'
@@ -28,6 +30,13 @@ BENCH = '/home/frappe/frappe-bench'
 QA_MEMORY = {'backend': 768, 'frontend': 64, 'websocket': 64, 'queue': 256, 'cache': 64, 'redis-queue': 96}
 QA_REQUEST_MI = sum(QA_MEMORY.values())
 QA_CPU = .55
+
+
+def recovery_ready(recovery):
+    if not recovery.get('complete') or not recovery.get('applications_resumed'):
+        raise ValueError('Complete recovery and resumed live applications required before QA admission')
+    if not all(recovery.get('application_runtime', {}).get(app, {}).get('replicas') == 1 for app in ('erpnext', 'odoo')):
+        raise ValueError('QA profile requires the reviewed single-replica live workloads')
 
 
 def admit(k):
@@ -87,12 +96,17 @@ def prepare():
         raise ValueError('Existing QA checkpoint; inspect its exact database/pod state before continuing')
     k = Kube()
     try:
+        recovery = json.loads((STATE / 'final-backup-current.private.json').read_text())
+        recovery_ready(recovery)
+        for app in ('erpnext', 'odoo'):
+            current = k.request('/apis/apps/v1/namespaces/accounting-' + app + '/deployments/' + app)
+            if current['spec']['replicas'] != 1 or current.get('status', {}).get('readyReplicas') != 1:
+                raise ValueError('Both live applications must be Ready before QA admission')
         capacity = admit(k)
         image = json.loads((STATE / 'erpnext-image.private.json').read_text())
         live = k.request('/apis/apps/v1/namespaces/accounting-erpnext/deployments/erpnext')
         if not live['status'].get('readyReplicas') or any(c['image'] != image['image'] for c in live['spec']['template']['spec']['containers']):
             raise ValueError('Pinned ready image differs')
-        recovery = json.loads((STATE / 'final-backup-current.private.json').read_text())
         sql = recovery['databases']['erpnext:accounting_full_gdb_20261218']; files = recovery['archives']['erpnext']
         for row in [sql, files]:
             if not recovery['complete'] or not row['scratch_restore_verified'] or hashlib.sha256(Path(row['path']).read_bytes()).hexdigest() != row['sha256']:
@@ -167,5 +181,94 @@ def prepare():
         k.close()
 
 
+def fixture_program():
+    # Ship only maintained public fixture functions, not a parser test module
+    # whose filesystem imports would differ in the runtime image.
+    tree = ast.parse((Path(__file__).parent / 'tests/test_bca_parser.py').read_text())
+    nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in ('csv_fixture', 'pdf_fixture')
+        or isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id in ('CONTEXT', 'ROWS') for target in node.targets)]
+    return 'import csv,io\n' + '\n'.join(ast.unparse(node) for node in nodes)
+
+
+def seed():
+    receipt = json.loads(CHECKPOINT.read_text())
+    if receipt['site'] != SITE or receipt['stage'] != 'site_prepared':
+        raise ValueError('Exact isolated prepared site required; retain uncertain seed evidence')
+    fixtures = fixture_program()
+    k = Kube()
+    try:
+        app = k.request('/apis/apps/v1/namespaces/accounting-erpnext/deployments/' + NAME)
+        if app['spec']['template']['spec']['containers'][0]['image'] != receipt['image']:
+            raise ValueError('QA source image differs')
+        k.kubectl(['-n', 'accounting-erpnext', 'exec', '-i', 'deployment/' + NAME, '-c', 'backend', '--',
+            'python3', '-c', "import sys;from pathlib import Path;Path('/tmp/bca_hosted_fixtures.py').write_bytes(sys.stdin.buffer.read())"],
+            input=fixtures.encode(), capture_output=True)
+        receipt['stage'] = 'seed_dispatched'; private_json(CHECKPOINT, receipt)
+        result = k.kubectl(['-n', 'accounting-erpnext', 'exec', '-i', 'deployment/' + NAME, '-c', 'backend', '--',
+            BENCH + '/env/bin/python', '-'], input=Path(__file__).with_name('bca_qa_seed.py').read_text(), capture_output=True, text=True)
+        rows = [line.split('BCA_QA_SEED=', 1)[1] for line in result.stdout.splitlines() if line.startswith('BCA_QA_SEED=')]
+        if len(rows) != 1:
+            raise ValueError('Uncertain native QA seed;read its retained site default before retry')
+        receipt['seed'] = json.loads(rows[0]); receipt['stage'] = 'seeded'; private_json(CHECKPOINT, receipt)
+        k.kubectl(['-n', 'accounting-erpnext', 'exec', 'deployment/' + NAME, '-c', 'backend', '--',
+            'touch', BENCH + '/sites/.qa-ready'], capture_output=True)
+        print('Isolated sample fixtures retained;QA HTTP/workers enabled;recurring scheduler absent')
+    finally:
+        k.close()
+
+
+def certificate():
+    receipt = json.loads(CHECKPOINT.read_text())
+    if receipt['stage'] != 'seeded' or receipt['site'] != SITE:
+        raise ValueError('Exact seeded isolated site required before TLS')
+    k = Kube()
+    try:
+        issuer = k.request('/apis/cert-manager.io/v1/clusterissuers/accounting-bca-qa-dns01')
+        selectors = issuer['spec']['acme']['solvers']
+        if not any(HOST in solver.get('selector', {}).get('dnsNames', []) for solver in selectors):
+            raise ValueError('The existing QA issuer does not allow the approved hostname')
+        manifest = obj('erpnext', 'Certificate', NAME, {'spec': {'secretName': NAME + '-tls', 'dnsNames': [HOST],
+            'issuerRef': {'name': 'accounting-bca-qa-dns01', 'kind': 'ClusterIssuer'}}}, 'cert-manager.io/v1')
+        old = k.request('/apis/cert-manager.io/v1/namespaces/accounting-erpnext/certificates/' + NAME, missing=True)
+        if old: raise ValueError('Existing TLS operation needs exact readback;do not create again')
+        receipt['stage'] = 'certificate_dispatched'; private_json(CHECKPOINT, receipt)
+        result = k.apply(manifest); receipt['certificate_uid'] = result['metadata']['uid']
+        receipt['stage'] = 'certificate_requested'; private_json(CHECKPOINT, receipt)
+        print('Dedicated isolated QA certificate requested;live routes unchanged')
+    finally:
+        k.close()
+
+
+def publish():
+    receipt = json.loads(CHECKPOINT.read_text())
+    if receipt['stage'] != 'certificate_requested' or receipt['site'] != SITE:
+        raise ValueError('Exact seeded certificate checkpoint required')
+    k = Kube()
+    try:
+        cert = k.request('/apis/cert-manager.io/v1/namespaces/accounting-erpnext/certificates/' + NAME)
+        if cert['metadata']['uid'] != receipt['certificate_uid'] or not any(c['type'] == 'Ready' and c['status'] == 'True' for c in cert.get('status', {}).get('conditions', [])):
+            raise ValueError('Certificate pending;do not issue another')
+        app = k.request('/apis/apps/v1/namespaces/accounting-erpnext/deployments/' + NAME)
+        if not app['status'].get('readyReplicas') or app['spec']['template']['spec']['containers'][0]['image'] != receipt['image']:
+            raise ValueError('Exact QA image is not ready')
+        cf = Cloudflare()
+        if cf.account != '0369cdefda56cab0966bfe7cccb10bdd' or cf.api('GET', 'zones/' + cf.zone)['name'] != 'easyrentbali.com':
+            raise ValueError('DNS identity differs')
+        path = 'zones/' + cf.zone + '/dns_records'; records = cf.api('GET', path + '?name=' + HOST)
+        if records: raise ValueError('Existing DNS operation needs exact ownership review')
+        route = obj('erpnext', 'Ingress', NAME, {'spec': {'ingressClassName': 'erb-traefik',
+            'tls': [{'hosts': [HOST], 'secretName': NAME + '-tls'}], 'rules': [{'host': HOST, 'http': {'paths': [
+                {'path': '/', 'pathType': 'Prefix', 'backend': {'service': {'name': NAME, 'port': {'number': 8080}}}}]}}]}}, 'networking.k8s.io/v1')
+        route['metadata']['annotations'] = {'traefik.ingress.kubernetes.io/router.entrypoints': 'websecure', 'traefik.ingress.kubernetes.io/router.tls': 'true'}
+        receipt['stage'] = 'publish_dispatched'; private_json(CHECKPOINT, receipt)
+        installed = k.apply(route)
+        dns = cf.api('POST', path, {'type': 'A', 'name': HOST, 'content': '185.99.135.57', 'ttl': 300, 'proxied': False, 'comment': NAME})
+        receipt.update(ingress_uid=installed['metadata']['uid'], dns_record_id=dns['id'], stage='published')
+        private_json(CHECKPOINT, receipt); print('Authenticated isolated ERPNext QA published at https://' + HOST)
+    finally:
+        k.close()
+
+
 if __name__ == '__main__':
-    prepare()
+    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare', 'seed', 'certificate', 'publish'])
+    args = parser.parse_args(); {'prepare': prepare, 'seed': seed, 'certificate': certificate, 'publish': publish}[args.action]()

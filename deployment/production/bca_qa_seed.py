@@ -15,7 +15,6 @@ assert frappe.conf.pause_scheduler and frappe.conf.mute_emails
 frappe.connect(); frappe.set_user('Administrator')
 try:
     key = 'erb_bca_hosted_20261223_seed'
-    retained = frappe.db.get_single_value('System Settings', 'setup_complete')
     checkpoint = frappe.db.get_default(key)
     if checkpoint:
         result = json.loads(checkpoint)

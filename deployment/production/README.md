@@ -44,21 +44,30 @@ The operation receipts record immutable image/source IDs, restored table counts,
 file hashes, resource identities and actual acceptance results. An image build,
 HTTP success or old trial screenshot does not establish hosted acceptance.
 
-## Isolated hosted BCA QA — capacity gate
+## Isolated hosted BCA QA
 
-Tooling 1.0.12 prepares a separate BCA QA schema/user, sites PVC, Redis and queue
+Tooling 1.0.14 prepares a separate BCA QA schema/user, sites PVC, Redis and queue
 using the exact deployed image and a checksum-verified recovery point. It never
 mounts live site files or enables recurring schedulers. The asset bundle includes
 only reviewed static assets and a fresh QA configuration. Sample attachments
 remain on a dedicated Retain claim rather than disposable pod storage.
 
-The first admission failed before any schema, role, PVC or pod was created.
-The default profile requires 1,920 MiB plus a 512 MiB safety margin. Do not lower
-requests silently, evict unrelated workloads or buy capacity. A smaller
-temporary profile requires the pending user decision. Three focused safety
-tests and Python compilation pass; preparation beyond admission and hosted
-native Finance/queue/browser acceptance remain unverified. The earlier 24
-offline restored-copy BCA cases are distinct evidence, not hosted acceptance.
+The original 1,920 MiB profile failed admission before creating resources.
+The user subsequently approved the temporary serial profile: 1,312 MiB total
+requests, one backend worker/two threads and the unchanged 512 MiB reserve.
+Admission checks both actual and reserved memory, node health and CPU only
+after the matched backup is complete and both live applications are Ready.
+No live resource limits or placement are changed. Do not evict unrelated
+workloads or buy capacity. The earlier offline restored-copy cases remain
+distinct evidence from hosted Finance/queue/browser acceptance.
+
+Run `bca_qa_host.py prepare`, then `seed`, `certificate` and `publish` in order.
+Each action checkpoints its dispatch and refuses an uncertain replay. Sample
+fixtures use only the public reconstructed rows and the existing native Finance
+login. An isolated certificate/DNS route must pass its exact identity checks;
+existing live routes are preserved. Keep private operation receipts and sources
+outside Git, and stop the QA deployment after acceptance without deleting its
+database or retained sites claim.
 
 ## Manual recovery
 

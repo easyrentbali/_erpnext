@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bca_qa_host import admit, site_archive, DATABASE, NODE, SITE, QA_REQUEST_MI, QA_MEMORY
+from bca_qa_host import admit, site_archive, recovery_ready, fixture_program, DATABASE, NODE, SITE, QA_REQUEST_MI, QA_MEMORY
 
 
 class Cluster:
@@ -26,6 +26,25 @@ class Cluster:
 
 
 class HostedSafety(unittest.TestCase):
+    def test_seed_program_contains_public_samples_without_test_filesystem_imports(self):
+        program = fixture_program()
+        namespace = {}
+        exec(compile(program, '<qa-fixtures>', 'exec'), namespace)
+        self.assertEqual(len(namespace['ROWS']), 9)
+        self.assertEqual(namespace['CONTEXT']['company'], 'PT EBM')
+        self.assertTrue(namespace['pdf_fixture']().startswith(b'%PDF-1.4'))
+        self.assertIn(b'RECONSTRUCTED SAMPLE', namespace['csv_fixture']())
+        self.assertNotIn('__file__', program)
+        self.assertNotIn('importlib', program)
+
+    def test_quiesced_or_incomplete_recovery_cannot_admit_qa(self):
+        ready = {'complete': True, 'applications_resumed': True,
+            'application_runtime': {app: {'replicas': 1} for app in ('erpnext', 'odoo')}}
+        recovery_ready(ready)
+        for changes in [{'complete': False}, {'applications_resumed': False}, {'application_runtime': {}}]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                recovery_ready({**ready, **changes})
+
     def test_capacity_checks_reserved_actual_and_health(self):
         self.assertEqual(admit(Cluster())['reserve_mi'], 512)
         self.assertEqual(QA_REQUEST_MI, sum(QA_MEMORY.values()))

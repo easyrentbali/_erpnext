@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.14 — 2026-12-23
+
+Require completed matched recovery and resumed, Ready live applications before
+QA admission. Prepare reconstructed four-format fixtures without shipping test
+module imports; checkpoint seeding and the isolated TLS/route publication.
+Keep uncertain operations and private sample sources for exact readback.
+
 ## 1.0.13 — 2026-12-23
 
 Apply the explicitly approved temporary serial QA profile: 1,312 MiB total reservations with one backend worker and two threads. Retain the 512 MiB node margin, actual/reserved-memory admission, live workload placement and all source-persistence guards. Preserve the reviewed apps.txt manifest in the isolated sites bundle; use the existing image’s writable nginx mounts. No live workload resource limits change.
