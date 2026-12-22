@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 import argparse,gzip,hashlib,json,os,subprocess,tarfile
 from access import Kube,STATE,private_json
-from manifests import restore_pod,applications
+from manifests import restore_pod
 from readback import counts as cloud_counts
 from dump_copies import counts as local_counts
 from recovery import D,docker
@@ -11,6 +11,23 @@ from common import read_env,DEPLOYMENT_ENV
 
 def scale(k,app,name,n):
  path='/apis/apps/v1/namespaces/accounting-'+app+'/deployments/'+name;old=k.request(path);assert old['metadata']['labels']['app.kubernetes.io/managed-by']=='accounting-zeabur';k.request(path+'?fieldManager=accounting-zeabur','PATCH',{'spec':{'replicas':n}},content_type='application/merge-patch+json')
+def retain_application_runtime(k,app,receipt):
+ path='/apis/apps/v1/namespaces/accounting-'+app+'/deployments/'+app
+ current=k.request(path);assert current['metadata']['labels']['app.kubernetes.io/managed-by']=='accounting-zeabur'
+ digest=hashlib.sha256(json.dumps(current['spec']['template'],sort_keys=True).encode()).hexdigest()
+ runtime={'uid':current['metadata']['uid'],'replicas':current['spec']['replicas'],'template_sha256':digest,'image':current['spec']['template']['spec']['containers'][0]['image']}
+ retained=receipt.setdefault('application_runtime',{}).get(app)
+ if retained:
+  if any(runtime[key]!=retained[key]for key in ['uid','template_sha256','image']):raise ValueError('Application runtime changed during backup;preserve the checkpoint and inspect before resuming')
+  return retained
+ receipt['application_runtime'][app]=runtime
+ return runtime
+
+def resume_application_runtime(k,app,receipt):
+ if app not in receipt.get('application_runtime',{}):raise ValueError('Backup lacks the original application runtime checkpoint')
+ runtime=retain_application_runtime(k,app,receipt)
+ scale(k,app,app,runtime['replicas'])
+
 def save_command(k,args,file):
  if file.is_symlink():raise ValueError('Backup destination is a symlink')
  if file.exists():file.rename(file.with_name(file.name+'.interrupted-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')))
@@ -46,6 +63,9 @@ def run(resume=False):
  def checkpoint():private_json(out/'receipt.private.json',receipt);private_json(pointer,receipt)
  checkpoint();k=Kube();v=read_env(DEPLOYMENT_ENV,deployment=True);source=json.loads((STATE/'logical-receipt.private.json').read_text());recovery=json.loads((STATE/'recovery.private.json').read_text());placement=json.loads((STATE/'admission.private.json').read_text())['candidate_placement']
  try:
+  if resume and set(receipt.get('application_runtime',{}))!={'erpnext','odoo'}:raise ValueError('This checkpoint predates pinned runtime recovery;inspect it before migration')
+  for app in ['erpnext','odoo']:retain_application_runtime(k,app,receipt)
+  checkpoint()
   for app in ['erpnext','odoo']:scale(k,app,app,0)
   for app in ['erpnext','odoo']:
    expected={r['app']+':'+r['database']for r in source['databases'].values()if r['app']==app}
@@ -56,7 +76,7 @@ def run(resume=False):
    annotations=d['spec']['template']['metadata'].get('annotations',{});key='accounting.easyrentbali.com/persistence-run'
    if annotations.get(key)!=out.name:k.request(path+'?fieldManager=accounting-zeabur','PATCH',{'spec':{'template':{'metadata':{'annotations':{key:out.name}}}}},content_type='application/merge-patch+json')
    k.kubectl(['-n',ns,'rollout','status','deployment/'+dbname,'--timeout=180s'],capture_output=True);d=k.request(path);receipt.setdefault('database_restarts',{})[app]={'generation':d['metadata']['generation'],'run':out.name,'ready_after_controlled_restart':True};checkpoint()
-   image=json.loads((STATE/(app+'-image.private.json')).read_text())['image'];k.apply(restore_pod(app,image,placement[app+'-app']));k.kubectl(['-n',ns,'rollout','status','deployment/restore','--timeout=180s'],capture_output=True)
+   image=receipt['application_runtime'][app]['image'];k.apply(restore_pod(app,image,placement[app+'-app']));k.kubectl(['-n',ns,'rollout','status','deployment/restore','--timeout=180s'],capture_output=True)
    if app not in receipt['archives']:
     archive=out/(app+'-files.tar.gz');root='/restore/'+('sites'if app=='erpnext'else'filestore');remote='/tmp/accounting-'+out.name+'-files.tar.gz'
     code="import os,sys,tarfile,json,hashlib\np=sys.argv[1];root=sys.argv[2];tmp=p+'.partial'\nif not os.path.exists(p):\n t=tarfile.open(tmp,'w:gz');t.add(root,arcname='.');t.close();os.replace(tmp,p)\nwith open(p,'rb')as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()\nprint(json.dumps({'sha':sha,'size':os.path.getsize(p)}))\n"
@@ -69,7 +89,7 @@ def run(resume=False):
     volume='accounting-zeabur-final-'+out.name.lower()+'-'+app;docker('volume','create','--label','accounting.migration=20261221',volume)
     with archive.open('rb')as stream:subprocess.run([D,'run','--rm','-i','--network','none','--memory','256m','-v',volume+':/data','--entrypoint','tar','nginx:1.29-alpine','xzf','-','-C','/data'],stdin=stream,capture_output=True,check=True)
     from verify_files import CODE
-    imageid=json.loads((STATE/(app+'-image.private.json')).read_text())['local_image_id'];actual=json.loads(docker('run','--rm','--network','none','--memory','256m','-u','0','-v',volume+':/data:ro','--entrypoint','python3',imageid,'-c',CODE,'/data').stdout);assert expected==actual,'File scratch restore differs';record.update(scratch_restore_verified=True,file_and_link_count=len(expected),scratch_volume=volume);receipt['archives'][app]=record;checkpoint()
+    imageid=receipt['application_runtime'][app]['image'];actual=json.loads(docker('run','--rm','--network','none','--memory','256m','-u','0','-v',volume+':/data:ro','--entrypoint','python3',imageid,'-c',CODE,'/data').stdout);assert expected==actual,'File scratch restore differs';record.update(scratch_restore_verified=True,file_and_link_count=len(expected),scratch_volume=volume);receipt['archives'][app]=record;checkpoint()
    private_json(out/(app+'-runtime.private.json'),k.request('/api/v1/namespaces/'+ns+'/secrets/runtime'))
    for index,row in enumerate(r for r in source['databases'].values()if r['app']==app):
     db=row['database'];key=app+':'+db
@@ -100,9 +120,7 @@ def run(resume=False):
     after=local_counts(kind,container,scratch,v['ODOO_DB_USER']);assert before==after,'Database scratch restore differs';record.update(database=db,tables=before,scratch_restore_verified=True,scratch_database=scratch);receipt['databases'][key]=record;checkpoint();print(app+' final matched database '+str(index)+' scratch-restored',flush=True)
    scale(k,app,'restore',0)
   receipt['complete']=True;checkpoint();print('All four final databases and both file archives scratch-restored',flush=True)
-  for app in ['erpnext','odoo']:
-   image=json.loads((STATE/(app+'-image.private.json')).read_text())['image']
-   for manifest in applications(app,image,placement):k.apply(manifest)
+  for app in ['erpnext','odoo']:resume_application_runtime(k,app,receipt)
   for app in ['erpnext','odoo']:k.kubectl(['-n','accounting-'+app,'rollout','status','deployment/'+app,'--timeout=180s'],capture_output=True)
   receipt['applications_resumed']=True;receipt['application_and_database_recreation_verified']=True;receipt['pods_after']={app:[{'name':p['metadata']['name'],'uid':p['metadata']['uid']}for p in k.list('/api/v1/namespaces/accounting-'+app+'/pods')]for app in ['erpnext','odoo']};checkpoint()
  finally:k.close()

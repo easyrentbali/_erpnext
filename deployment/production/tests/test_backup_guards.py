@@ -48,6 +48,23 @@ class BackupGuards(unittest.TestCase):
    calls.append((path,method,body,kwargs));return old if method=='GET'else {'metadata':{'uid':'fixture'}}
   k.request=request;k.apply({'kind':'Deployment','apiVersion':'apps/v1','metadata':{'name':'restore','namespace':'accounting-odoo'},'spec':{'replicas':1}})
   self.assertEqual(calls[1][2],{'spec':{'replicas':1}});self.assertEqual(calls[1][3]['content_type'],'application/merge-patch+json');self.assertEqual(calls[2][3]['content_type'],'application/apply-patch+yaml')
+ def test_backup_resumes_exact_live_template_instead_of_new_build(self):
+  import copy
+  current={'metadata':{'uid':'retained-application','labels':{'app.kubernetes.io/managed-by':'accounting-zeabur'}},'spec':{'replicas':1,'template':{'spec':{'containers':[{'image':'retained@sha256:'+'a'*64}]}}}}
+  class Fake:
+   def __init__(self):self.changes=[]
+   def request(self,path,method='GET',body=None,**kwargs):
+    if method=='GET':return copy.deepcopy(current)
+    self.changes.append(body)
+  k=Fake();receipt={};retained=final_backup.retain_application_runtime(k,'odoo',receipt)
+  self.assertEqual(retained['replicas'],1);self.assertEqual(retained['image'],current['spec']['template']['spec']['containers'][0]['image'])
+  current['spec']['replicas']=0
+  final_backup.resume_application_runtime(k,'odoo',receipt)
+  self.assertEqual(k.changes,[{'spec':{'replicas':1}}])
+  current['spec']['template']['spec']['containers'][0]['image']='unreviewed-new-build'
+  with self.assertRaisesRegex(ValueError,'changed during backup'):final_backup.resume_application_runtime(k,'odoo',receipt)
+  self.assertEqual(len(k.changes),1)
+  with self.assertRaisesRegex(ValueError,'lacks'):final_backup.resume_application_runtime(k,'erpnext',receipt)
  def test_backup_destination_rejects_symlinks(self):
   class Unused:
    def kubectl(self,*args,**kwargs):raise AssertionError('must not execute')

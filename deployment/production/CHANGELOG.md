@@ -39,3 +39,7 @@
   preserving the original database scheduler preference and recurring template.
 - Include a mandatory pre-start safety overlay with the matched recovery package;
   verify the overlay on isolated restored files and preserve absent-key state.
+
+## 1.0.6 — 2026-12-23
+
+Pin matched backups to the observed live application image/template and original replica count. Resume only that unchanged deployment; rebuilding an image or editing generated manifests cannot silently deploy new code during a backup. Refuse template drift and older checkpoints missing runtime identity.
