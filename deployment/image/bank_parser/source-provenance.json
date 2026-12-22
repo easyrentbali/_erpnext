@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/easyrentbali/odoo",
+  "commit": "71bf86c571eaea724c7e24756dfa7600cd35d87e",
+  "source": "deployment/image/bank_parser",
+  "license": "MIT",
+  "files_sha256": {
+    "bca.py": "c86bd395afe862befbde90ce782b219ca38afb04ce9923e15553bcb1d80dce1b",
+    "cli.py": "604f3c3a5da9bd4331c660ac5a4e18d457a4f6b10f73bdcc8b7f80c09244c77e",
+    "LICENSE": "d818fc0b5f6cb43a38f5da5c1b3f98182d80e2aaa745b283a79e762f606182bb",
+    "README.md": "4ad87d8d1549d767b1502fce0e456776aa43156d1603817d053f2ff1bfc57464",
+    "requirements.txt": "a46585eb6cd27f65d881bad3e0479d04805473bb936ec4ab4206f6914f6fc4e7",
+    "dependencies.json": "8bdb68356d4d41290963c67520e68dd839b9608f9915d2aa00ba1105cfef32d2",
+    "dependency-audit.json": "cea6b88f65f0acbafda23a291c1b23f83cea9d54c78a7eb9757e380c2ec56d74"
+  },
+  "maintenance": "Change upstream helper in its owning Odoo fork, verify exact-source tests, then deliberately refresh these reviewed files."
+}

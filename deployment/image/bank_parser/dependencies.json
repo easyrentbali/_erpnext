@@ -1,0 +1,363 @@
+{
+  "observed_at": "2026-12-22T16:50:48.670747+00:00",
+  "packages": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "requires_python": ">=3.10",
+      "license_expression": "MIT-0",
+      "license_classifiers": [],
+      "project_urls": {
+        "Changelog": "https://cffi.readthedocs.io/en/latest/whatsnew.html",
+        "Contact": "https://groups.google.com/forum/#!forum/python-cffi",
+        "Documentation": "https://cffi.readthedocs.io/",
+        "Download": "https://github.com/python-cffi/cffi/releases",
+        "Issue Tracker": "https://github.com/python-cffi/cffi/issues",
+        "Source Code": "https://github.com/python-cffi/cffi"
+      },
+      "wheels": [
+        {
+          "filename": "cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "194cffa889098ced9976c3fc6340305e43f6303657d298da55366907c05c22d6"
+        },
+        {
+          "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632"
+        },
+        {
+          "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+        },
+        {
+          "filename": "cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2"
+        },
+        {
+          "filename": "cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96"
+        },
+        {
+          "filename": "cffi-2.1.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "51b31d1c98274844cfd7838ce00bfc27c7423a4dc00fc0772fc3331c2cc90676"
+        },
+        {
+          "filename": "cffi-2.1.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "aeae0e330c9f6acd681f647d46cefd30c29f93e3392882e792e82080c9691399"
+        },
+        {
+          "filename": "cffi-2.1.1-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "363e05fa78e15116c3c32c210ee36884fd6b9afa6d440e47112c3bd511d64cb6"
+        }
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "requires_python": ">=3.7",
+      "license_expression": null,
+      "license_classifiers": [],
+      "project_urls": {
+        "Changelog": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+        "Code": "https://github.com/jawah/charset_normalizer",
+        "Documentation": "https://charset-normalizer.readthedocs.io/",
+        "Issue tracker": "https://github.com/jawah/charset_normalizer/issues"
+      },
+      "wheels": [
+        {
+          "filename": "charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "b6dad86d938104f9d43404029e5fc8392f82762d171933be4f192a6008bffa53"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "2a6f937e0b70133d1f826d0a253331b6fe1a4c874808cc12e16f2fb8177042f4"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "ee9de080e8d6221bbe4ba2667367b1cee0f47a53f60ffc5e431b698cd2f2b214"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp314-cp314t-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "7a7e5bb8974842ad747d4a2b9fb928f84c3cdbe2c2fd7e405197fc1a1badaeaa"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "ef8b925f2b331a1f17d6fb32625e09fd571cf41844f578379f934dab0067cf0d"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp315-cp315t-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "da606e3015dbd4b9a31c0468898a0c4c998846197ddfda78308821dc8c9e9be3"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "26c6ad87bb79628954b52f8f7b9e18ab5cd9667546712ded9689fb7677e630d6"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "sha256": "39229c222445415db07a0be4dff8ad1addc3126644d7aa72d73f1575b637d69e"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+          "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+        }
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "requires_python": "!=3.9.0,!=3.9.1,>=3.9",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_classifiers": [],
+      "project_urls": {
+        "changelog": "https://cryptography.io/en/latest/changelog/",
+        "documentation": "https://cryptography.io/",
+        "homepage": "https://github.com/pyca/cryptography",
+        "issues": "https://github.com/pyca/cryptography/issues",
+        "source": "https://github.com/pyca/cryptography/"
+      },
+      "wheels": [
+        {
+          "filename": "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "752469503cefd78c5bf8a3fce5891c33e7a8599ea24975baf3a1625c965b72cc"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp314-cp314t-manylinux_2_28_x86_64.whl",
+          "sha256": "d5de04ef28dd58d97305f2f654da669357e47c60c8f2e4fdb2c5f7dd810e8f91"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp314-cp314t-manylinux_2_34_x86_64.whl",
+          "sha256": "cbb33b9310d5e7e6a7d3858f5f28d623086f30cecfa96f6907fa140c777384d7"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "5ed059e81573cec7d19f9e98d64579e80350a4ba02d492d4c3de5a9cfd2a961d"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl",
+          "sha256": "3129a043c0e81426c840e6f0c2d7d90a7e316fe7eef4491338f3d78850d94fdc"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl",
+          "sha256": "8a16167d118419d8d0e1a1b9121259f29eed950cb850f09842f917f8e1922e04"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "b5490f60ed5d4f30ac82248c09ed32fbf9c6db71d1bf71037063e4bbd7fce94f"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "a9ce87e3b7c2c61e1372b350b2456e8944704f816fb1d9c16e884e783bf013e3"
+        },
+        {
+          "filename": "cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "0555f595f0c11827b2560d7f426cb8e7f149647fea4c51c459145864aca46d4c"
+        },
+        {
+          "filename": "cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_28_x86_64.whl",
+          "sha256": "d22a62b50dd47cdc029f83a577a3323c93b68a7f739cc2dce48802e39b86f55c"
+        },
+        {
+          "filename": "cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_34_x86_64.whl",
+          "sha256": "1f4ade0139eedcecb3777744c75b200b1886ca5d039f817030f5b6f49fdc40b8"
+        }
+      ]
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "requires_python": ">=3.8",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "project_urls": {
+        "Documentation": "https://openpyxl.pages.heptapod.net/et_xmlfile/",
+        "Homepage": "https://foss.heptapod.net/openpyxl/et_xmlfile",
+        "Source": "https://foss.heptapod.net/openpyxl/et_xmlfile",
+        "Tracker": "https://foss.heptapod.net/openpyxl/et_xmfile/-/issues"
+      },
+      "wheels": [
+        {
+          "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+        }
+      ]
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "requires_python": ">=3.8",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "project_urls": {
+        "Documentation": "https://openpyxl.readthedocs.io/en/stable/",
+        "Homepage": "https://openpyxl.readthedocs.io",
+        "Source": "https://foss.heptapod.net/openpyxl/openpyxl",
+        "Tracker": "https://foss.heptapod.net/openpyxl/openpyxl/-/issues"
+      },
+      "wheels": [
+        {
+          "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+        }
+      ]
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "requires_python": ">=3.10",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "project_urls": {
+        "Homepage": "https://github.com/pdfminer/pdfminer.six"
+      },
+      "wheels": [
+        {
+          "filename": "pdfminer_six-20260107-py3-none-any.whl",
+          "sha256": "366585ba97e80dffa8f00cebe303d2f381884d8637af4ce422f1df3ef38111a9"
+        }
+      ]
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.11",
+      "requires_python": ">=3.8",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "project_urls": {
+        "Homepage": "https://github.com/jsvine/pdfplumber"
+      },
+      "wheels": [
+        {
+          "filename": "pdfplumber-0.11.11-py3-none-any.whl",
+          "sha256": "81fd7c493ac69a0645a68da49320e4e2cace05d99824439accc7b5b3d955f3bc"
+        }
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "requires_python": ">=3.11",
+      "license_expression": "MIT-CMU",
+      "license_classifiers": [],
+      "project_urls": {
+        "Changelog": "https://github.com/python-pillow/Pillow/releases",
+        "Documentation": "https://pillow.readthedocs.io",
+        "Funding": "https://tidelift.com/lifter/search/pypi/pillow",
+        "Homepage": "https://python-pillow.org",
+        "Mastodon": "https://fosstodon.org/@pillow",
+        "Release notes": "https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
+        "Security": "https://pillow.readthedocs.io/en/stable/handbook/security.html",
+        "Source": "https://github.com/python-pillow/Pillow"
+      },
+      "wheels": [
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "6bce6a29c3898191f4c9998e4d4e8f69790caeabde46e54da4bc235ce5bde683"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "8f36aa77f74b14a2103622b196402c71330e4e7cf4122ee45c854e9a01e0eecf"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "ffea6b2986a797c84b6d1d27d4f43e0b83c73fc16281a930891cd237cf0d08fe"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "83b37abd87b590acd8f47ca8a61f70893322b11834d36e07c2298dacad4d14d2"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e65dd6e75de67b2362a4fa3e16aa627595f65054dc4ec73d64680c84d592fa61"
+        }
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "requires_python": ">=3.11",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "project_urls": {
+        "Homepage": "https://github.com/eliben/pycparser"
+      },
+      "wheels": [
+        {
+          "filename": "pycparser-3.12-py3-none-any.whl",
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        }
+      ]
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.16.0",
+      "requires_python": ">=3.6",
+      "license_expression": null,
+      "license_classifiers": [],
+      "project_urls": {
+        "Changelog": "https://pypdfium2.readthedocs.io/en/stable/changelog.html",
+        "Documentation": "https://pypdfium2.readthedocs.io",
+        "Homepage": "https://github.com/pypdfium2-team/pypdfium2",
+        "Source": "https://github.com/pypdfium2-team/pypdfium2",
+        "Tracker": "https://github.com/pypdfium2-team/pypdfium2/issues"
+      },
+      "wheels": [
+        {
+          "filename": "pypdfium2-5.16.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "0e3db86fab2a61f32fee081bad893fd7935bf2ff48f1dadd4d38d53d27058e75"
+        }
+      ]
+    }
+  ],
+  "licenses_source": "Official PyPI metadata plus upstream project licenses",
+  "tested_python": [
+    "3.14; native image3.12 qualification pending"
+  ],
+  "ocr": {
+    "ubuntu24.04": "tesseract-ocr=5.3.4-1build5",
+    "debian13": "tesseract-ocr=5.5.0-1+b1",
+    "english_data": "tesseract-ocr-eng=1:4.1.0-2",
+    "license": "Apache-2.0",
+    "source": "https://github.com/tesseract-ocr/tesseract"
+  }
+}

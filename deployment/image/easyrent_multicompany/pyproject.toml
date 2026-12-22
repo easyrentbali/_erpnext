@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "easyrent_multicompany"
-version = "0.3.0"
+version = "0.4.0"
 description = "Permission-preserving accounting company scope for the Easy Rent trial"
 requires-python = ">=3.10"
 license = {text = "MIT"}

@@ -24,6 +24,7 @@ app_include_css = [f'/assets/easyrent_multicompany/css/company_scope.css?v={_sty
 boot_session = "easyrent_multicompany.api.boot_session"
 after_install = "easyrent_multicompany.install.setup"
 after_migrate = "easyrent_multicompany.install.setup"
+doctype_js = {'ERB BCA Review': 'public/js/bca_review.js'}
 override_whitelisted_methods = {
     "frappe.desk.reportview.get": "easyrent_multicompany.api.list_get",
     "frappe.desk.reportview.get_count": "easyrent_multicompany.api.list_count",
@@ -31,6 +32,8 @@ override_whitelisted_methods = {
 }
 
 doc_events = {
+    'File': {'before_validate': 'easyrent_multicompany.bca_statement.protect_source_file', 'on_trash': 'easyrent_multicompany.bca_statement.protect_source_file'},
+    'ERB BCA Review': {'validate': 'easyrent_multicompany.bca_statement.protect_review', 'on_trash': 'easyrent_multicompany.bca_statement.protect_source_delete'},
     'ERB Booking Sync': {'validate': 'easyrent_multicompany.booking_sync.protect_operation', 'on_trash': 'easyrent_multicompany.booking_sync.protect_operation'},
     'ERB Sync Mapping': {'validate': 'easyrent_multicompany.booking_sync.protect_mapping'},
     "ERB Intercompany Rule": {"validate": "easyrent_multicompany.intercompany.validate_rule"},
