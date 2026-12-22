@@ -90,3 +90,7 @@ original database setting, while the destination file flag pauses execution.
 For a running destination, the narrow command
 `configure_destination.py erpnext --pause-live-schedulers` changes these two
 configuration flags only. Do not enable unattended jobs during recovery.
+
+### Draft connector access
+
+After module installation, run `python3 deployment/production/sync_access.py erpnext` from this fork. It checks the ready immutable image and full-data database, creates only a dedicated PT EBM draft-only account, and leaves company submissions disabled. Existing Finance/admin credentials are never rotated. The private native checkpoint and operator state retain the one-time credential; a retry verifies the existing identity/key instead of issuing another key. An inconsistent checkpoint is a recovery gate. Odoo keys expire after 90 days; renewal is an explicit operator action, not an unattended job. Do not commit or copy the private checkpoints into images.

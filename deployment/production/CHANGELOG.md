@@ -47,3 +47,7 @@ Pin matched backups to the observed live application image/template and original
 ## 1.0.7 — 2026-12-23
 
 Add exact-image native addon/schema upgrade with fresh matched-backup admission, checkpointed stages and unchanged financial-row controls. Preserve financial imports/posting and stop on uncertain installation effects.
+
+## 1.0.8 — 2026-12-23
+
+Provision a dedicated draft-only connector identity on the exact ready image. Preserve existing users, company admission and financial records; verify retained native credentials before any retry. Store one-time credentials only in private mode-0600 checkpoints.
