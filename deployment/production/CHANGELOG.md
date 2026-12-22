@@ -59,3 +59,7 @@ Allow an explicitly named later module-upgrade operation without overwriting ear
 ## 1.0.10 — 2026-12-23
 
 Transfer retained SQL/PG archives in independently checked 1 MiB chunks. Reject truncated exec streams, preserve failed local files, verify the complete remote checksum and length, and scratch-restore before accepting the backup. Resume the same remote archive without rerunning financial operations.
+
+## 1.0.11 — 2026-12-23
+
+Keep outbound cash refunds separate from invoice credit notes. Require an exact posted incoming receipt, native company/currency/party checks and independent Finance approval; lock the original receipt and reserve earlier refunds to prevent over-refunding. Cash refunds do not implicitly change invoice allocations or balances.

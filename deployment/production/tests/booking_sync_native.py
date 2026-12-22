@@ -123,6 +123,23 @@ try:
     assert created['state'] == 'draft' and not unallocated.references
     frappe.set_user('Administrator'); invoice.reload(); assert invoice.outstanding_amount == 60000
     cases.append('genuine_unallocated_receipt_draft_without_implicit_allocation')
+    mapped, payload, key = mapped_document('refund', 'cash-refund', 1234, bank_account=bank,
+        original_doctype='Payment Entry', original_name=payment.name)
+    payload.update(refundMode='cash', originalDocumentId='isolated:line:partial-payment')
+    frappe.set_user(bot_email); created = service.create_draft(key, payload, company, 'a' * 64, SITE)
+    cash_refund = frappe.get_doc('Payment Entry', created['destinationId'])
+    assert created['state'] == 'draft' and cash_refund.payment_type == 'Pay' and not cash_refund.references
+    frappe.set_user('Administrator'); cash_refund.submit(); invoice.reload(); assert invoice.outstanding_amount == 60000
+    assert service.readback(key, payload['sourceId'], company, SITE)['state'] == 'posted'
+    ledger = frappe.get_list('GL Entry', filters={'voucher_type': 'Payment Entry', 'voucher_no': cash_refund.name, 'is_cancelled': 0}, fields=['debit', 'credit'], limit_page_length=100)
+    assert sum(row.debit for row in ledger) == sum(row.credit for row in ledger)
+    mapped, too_much, other_key = mapped_document('refund', 'cash-over-refund', 39000, bank_account=bank,
+        original_doctype='Payment Entry', original_name=payment.name)
+    too_much.update(refundMode='cash', originalDocumentId='isolated:line:partial-payment')
+    frappe.set_user(bot_email)
+    assert service.create_draft(other_key, too_much, company, 'a' * 64, SITE)['review_code'] == 'SETTLEMENT_REQUIRED'
+    frappe.set_user('Administrator')
+    cases.extend(['separate_cash_refund_preserves_invoice', 'native_outbound_refund_readback', 'cash_over_refund_denial'])
 
     mapped, payload, key = mapped_document('refund', 'credit-note', 10000, original_doctype='Sales Invoice', original_name=invoice.name)
     frappe.set_user(bot_email); created = service.create_draft(key, payload, company, 'a' * 64, SITE)

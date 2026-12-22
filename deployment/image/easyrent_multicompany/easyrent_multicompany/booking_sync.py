@@ -61,6 +61,8 @@ def _document(document, revision):
         frappe.throw('Source description exceeds the reviewed limit')
     if not re.fullmatch(r'[a-f0-9]{64}', str(revision)) or document.get('kind') not in KINDS:
         frappe.throw('Invalid source revision or kind')
+    if document.get('refundMode') is not None and (document['kind'] != 'refund' or document['refundMode'] not in ('cash', 'credit_note')):
+        frappe.throw('Invalid refund classification')
     if date.fromisoformat(document.get('sourceDate', '')).isoformat() != document['sourceDate']:
         frappe.throw('A valid source accounting date is required')
     decimals = document.get('currencyDecimals')
@@ -117,7 +119,8 @@ def _result(operation):
         return {'review_code': 'SOURCE_CHANGED'}
     if operation.native_doctype == 'Sales Invoice' and native.customer != mapping.customer:
         return {'review_code': 'SOURCE_CHANGED'}
-    if operation.native_doctype == 'Payment Entry' and (native.payment_type != 'Receive' or native.party_type != 'Customer' or native.party != mapping.customer):
+    expected_direction = 'Pay' if source.get('refundMode') == 'cash' else 'Receive'
+    if operation.native_doctype == 'Payment Entry' and (native.payment_type != expected_direction or native.party_type != 'Customer' or native.party != mapping.customer):
         return {'review_code': 'SOURCE_CHANGED'}
     result = {'operationKey': operation.operation_key, 'sourceId': operation.source_id,
         'state': {0: 'draft', 1: 'posted'}.get(native.docstatus, 'needs_review'), 'destinationId': native.name,
@@ -218,7 +221,7 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
             return {'review_code': 'LEGACY_REVIEW'}
         if document['kind'] in ('deposit_receipt', 'deposit_release') and (native.doctype != 'Journal Entry' or not any(row.party_type == 'Customer' and row.party == mapping.customer for row in native.accounts)):
             return {'review_code': 'LEGACY_REVIEW'}
-    elif document['kind'] in ('invoice', 'refund'):
+    elif document['kind'] == 'invoice' or document['kind'] == 'refund' and document.get('refundMode') != 'cash':
         labels = _legacy_reference_candidates(document['reference'])
         candidates = frappe.get_list('Sales Invoice', filters={'company': company, 'docstatus': ['!=', 2]},
             or_filters={'name': ['in', labels], 'custom_gdb_reference': ['in', labels], 'remarks': 'Zahir source ' + document['reference']},
@@ -250,12 +253,28 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
         if original:
             values.update(is_return=1, return_against=original.name)
         native = frappe.get_doc(values).insert()
-    elif document['kind'] == 'payment':
+    elif document['kind'] == 'payment' or document['kind'] == 'refund' and document.get('refundMode') == 'cash':
+        cash_refund = document.get('refundMode') == 'cash'
         original = _original(mapping, document) if document.get('originalDocumentId') else None
-        if document.get('originalDocumentId') and (not original or original.doctype != 'Sales Invoice' or original.customer != mapping.customer):
+        if document.get('originalDocumentId') and (not original or (not cash_refund and (original.doctype != 'Sales Invoice' or original.customer != mapping.customer))):
             return {'review_code': 'POSTING_REQUIRED'}
         if not _account(mapping.receivable_account, company, account_type='Receivable') or not _account(mapping.bank_account, company, account_type='Bank'):
             return {'review_code': 'MAPPING_REQUIRED'}
+        if cash_refund:
+            if not original or original.doctype != 'Payment Entry' or original.payment_type != 'Receive' or original.party_type != 'Customer' or original.party != mapping.customer or original.paid_from_account_currency != mapping.currency:
+                return {'review_code': 'SETTLEMENT_REQUIRED'}
+            frappe.db.sql('SELECT name FROM `tabPayment Entry` WHERE name=%s FOR UPDATE', (original.name,))
+            refunds = frappe.get_list('ERB Booking Sync', filters={'company': company, 'kind': 'refund', 'original_name': original.name},
+                fields=['source_payload', 'native_doctype', 'native_name'], limit_page_length=1001)
+            if len(refunds) > 1000:
+                return {'review_code': 'SETTLEMENT_REQUIRED'}
+            reserved = Decimal(0)
+            for refund in refunds:
+                old = json.loads(refund.source_payload)
+                if old.get('refundMode') == 'cash' and frappe.db.get_value(refund.native_doctype, refund.native_name, 'docstatus') != 2:
+                    reserved += Decimal(old['amountMinor']).scaleb(-old['currencyDecimals'])
+            if amount + reserved > Decimal(str(original.paid_amount)):
+                return {'review_code': 'SETTLEMENT_REQUIRED'}
         if frappe.get_list('Payment Entry', filters={'company': company, 'reference_no': document['reference']}, pluck='name', limit_page_length=1):
             return {'review_code': 'LEGACY_REVIEW'}
         if frappe.get_list('Payment Entry', filters={'company': company, 'docstatus': ['!=', 2],
@@ -264,8 +283,8 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
             'paid_amount': float(amount)}, pluck='name', limit_page_length=1):
             return {'review_code': 'LEGACY_REVIEW'}
         # Allocation is deliberately deferred to native Finance review; no manual paid flag creates it.
-        native = frappe.get_doc({'doctype': 'Payment Entry', 'payment_type': 'Receive', 'party_type': 'Customer', 'party': mapping.customer,
-            'company': company, 'posting_date': document['sourceDate'], 'paid_from': mapping.receivable_account, 'paid_to': mapping.bank_account,
+        native = frappe.get_doc({'doctype': 'Payment Entry', 'payment_type': 'Pay' if cash_refund else 'Receive', 'party_type': 'Customer', 'party': mapping.customer,
+            'company': company, 'posting_date': document['sourceDate'], 'paid_from': mapping.bank_account if cash_refund else mapping.receivable_account, 'paid_to': mapping.receivable_account if cash_refund else mapping.bank_account,
             'paid_from_account_currency': mapping.currency, 'paid_to_account_currency': mapping.currency, 'paid_amount': float(amount),
             'received_amount': float(amount), 'source_exchange_rate': 1, 'target_exchange_rate': 1,
             'reference_no': document['reference'], 'reference_date': document['sourceDate'], 'custom_erb_sync_operation': operation_key,

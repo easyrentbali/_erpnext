@@ -9,7 +9,7 @@ RUN env/bin/pip install --no-deps --require-hashes --only-binary=:all: -r /tmp/a
 COPY --chown=frappe:frappe easyrent_multicompany /home/frappe/frappe-bench/apps/easyrent_multicompany
 COPY --chown=frappe:frappe erpnext_indonesia_localization /home/frappe/frappe-bench/apps/erpnext_indonesia_localization
 RUN env/bin/pip install --no-deps -e apps/easyrent_multicompany -e apps/erpnext_indonesia_localization && ls -1 apps > sites/apps.txt && bench build --apps easyrent_multicompany,erpnext_indonesia_localization && ln -sfn /home/frappe/frappe-bench/apps/easyrent_multicompany/easyrent_multicompany/public /home/frappe/frappe-bench/assets/easyrent_multicompany && ln -sfn /home/frappe/frappe-bench/apps/erpnext_indonesia_localization/erpnext_indonesia_localization/public /home/frappe/frappe-bench/assets/erpnext_indonesia_localization
-LABEL org.easyrent.custom-app="easyrent_multicompany0.4.1" org.easyrent.indonesia-revision="4c5273d14370920f3517fa75780fa497a0787c02"
+LABEL org.easyrent.custom-app="easyrent_multicompany0.4.2" org.easyrent.indonesia-revision="4c5273d14370920f3517fa75780fa497a0787c02"
 
 ARG EASYRENT_SOURCE_COMMIT
 LABEL org.opencontainers.image.source="https://github.com/easyrentbali/erpnext" org.opencontainers.image.revision="$EASYRENT_SOURCE_COMMIT" org.easyrent.migration="zeabur-20261221"
