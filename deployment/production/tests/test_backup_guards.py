@@ -5,6 +5,21 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import access,final_backup
 class BackupGuards(unittest.TestCase):
+ def test_database_download_chunks_preserve_failed_file_and_reject_short_or_changed_bytes(self):
+  import base64
+  payload=b'A'*(1024*1024)+b'last database archive bytes'
+  class Source:
+   def __init__(self,truncate=False):self.calls=[];self.truncate=truncate
+   def kubectl(self,args,**kwargs):
+    self.calls.append(args);offset=int(args[-1])*1024*1024;chunk=payload[offset:offset+1024*1024]
+    return subprocess.CompletedProcess(args,0,base64.b64encode(chunk[:-1]if self.truncate else chunk),b'')
+  with tempfile.TemporaryDirectory()as tmp:
+   file=Path(tmp)/'database.sql.gz';file.write_bytes(b'previous truncated archive')
+   source=Source();receipt=final_backup.download_database(source,'accounting-erpnext','mariadb','/tmp/retained.sql.gz',file,hashlib.sha256(payload).hexdigest(),len(payload))
+   self.assertEqual(len(source.calls),2);self.assertEqual(file.read_bytes(),payload);self.assertEqual(file.stat().st_mode&0o777,0o600)
+   old=list(Path(tmp).glob('database.sql.gz.interrupted-*'));self.assertEqual(old[0].read_bytes(),b'previous truncated archive');self.assertTrue(receipt['bounded_chunk_transfer'])
+   with self.assertRaisesRegex(ValueError,'Incomplete'):final_backup.download_database(Source(True),'accounting-erpnext','mariadb','/tmp/retained.sql.gz',file,hashlib.sha256(payload).hexdigest(),len(payload))
+   with self.assertRaisesRegex(ValueError,'checksum'):final_backup.download_database(Source(),'accounting-erpnext','mariadb','/tmp/retained.sql.gz',file,'0'*64,len(payload))
  def test_verified_exec_uses_stable_stream_transport(self):
   with tempfile.TemporaryDirectory()as tmp:
    root=Path(tmp);(root/'tools').mkdir();tool=root/'tools/kubectl';tool.write_bytes(b'fixture-reviewed-tool');(root/'tools/kubectl-provenance.json').write_text(json.dumps({'sha256':hashlib.sha256(tool.read_bytes()).hexdigest()}))

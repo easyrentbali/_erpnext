@@ -55,3 +55,7 @@ Provision a dedicated draft-only connector identity on the exact ready image. Pr
 ## 1.0.9 — 2026-12-23
 
 Allow an explicitly named later module-upgrade operation without overwriting earlier checkpoints. Check GDB reference prefixes, parent invoice families and imported party/date/amount overlaps before creation. Preserve unallocated genuine receipt drafts without inferring an invoice allocation. Native Finance approval remains mandatory.
+
+## 1.0.10 — 2026-12-23
+
+Transfer retained SQL/PG archives in independently checked 1 MiB chunks. Reject truncated exec streams, preserve failed local files, verify the complete remote checksum and length, and scratch-restore before accepting the backup. Resume the same remote archive without rerunning financial operations.

@@ -52,6 +52,25 @@ def download(k,namespace,deployment,remote,file,expected_sha,expected_size):
  with file.open('rb')as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()
  assert sha==expected_sha and file.stat().st_size==expected_size,'Transferred backup checksum differs'
  return {'path':str(file),'sha256':sha,'bytes':expected_size,'bounded_chunk_transfer':True}
+def download_database(k,namespace,deployment,remote,file,expected_sha,expected_size):
+ """Avoid unframed multi-MiB exec streams; each chunk and final hash must match."""
+ import base64
+ if file.is_symlink():raise ValueError('Backup destination is a symlink')
+ if file.exists():file.rename(file.with_name(file.name+'.interrupted-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')))
+ if not isinstance(expected_size,int)or expected_size<=0 or len(expected_sha)!=64:raise ValueError('Invalid retained remote archive identity')
+ chunk_size=1024*1024
+ script='set -o pipefail; dd if="$1" bs=1048576 skip="$2" count=1 status=none | base64 -w0'
+ with file.open('wb')as stream:
+  os.fchmod(stream.fileno(),0o600)
+  for offset in range(0,expected_size,chunk_size):
+   result=k.kubectl(['-n',namespace,'exec','deployment/'+deployment,'--','bash','-c',script,'sh',remote,str(offset//chunk_size)],capture_output=True)
+   chunk=base64.b64decode(result.stdout.strip(),validate=True)
+   if len(chunk)!=min(chunk_size,expected_size-offset):raise ValueError('Incomplete database archive transfer chunk;preserve checkpoint')
+   stream.write(chunk)
+ with file.open('rb')as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
+ if actual!=expected_sha or file.stat().st_size!=expected_size:raise ValueError('Database archive checksum differs;preserve checkpoint')
+ return {'path':str(file),'sha256':actual,'bytes':expected_size,'bounded_chunk_transfer':True}
+
 def run(resume=False):
  pointer=STATE/'final-backup-current.private.json'
  if resume:
@@ -99,14 +118,18 @@ def run(resume=False):
      remote='/tmp/accounting-'+out.name+'-'+str(index)+'.sql.gz'
      # Compress next to the database before transfer; preserve any failed local
      # uncompressed stream from earlier attempts, never overwrite or adopt it.
-     script='set -o pipefail; umask 077; if [ ! -f "$2" ]; then MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -u root --single-transaction --routines --triggers --events "$1" | gzip -c > "$2.partial" && mv "$2.partial" "$2"; fi; sha256sum "$2"'
-     result=k.kubectl(['-n',ns,'exec','deployment/mariadb','--','bash','-c',script,'sh',db,remote],capture_output=True,text=True);remote_sha=result.stdout.split()[0]
-     record=save_command(k,['-n',ns,'exec','deployment/mariadb','--','cat',remote],file);assert record['sha256']==remote_sha
+     script='set -o pipefail; umask 077; if [ ! -f "$2" ]; then MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -u root --single-transaction --routines --triggers --events "$1" | gzip -c > "$2.partial" && mv "$2.partial" "$2"; fi; sha256sum "$2";wc -c < "$2"'
+     result=k.kubectl(['-n',ns,'exec','deployment/mariadb','--','bash','-c',script,'sh',db,remote],capture_output=True,text=True);identity=result.stdout.split()
+     record=download_database(k,ns,'mariadb',remote,file,identity[0],int(identity[-1]))
      with gzip.open(file,'rb')as f:
       tail=b''
       for chunk in iter(lambda:f.read(1024*1024),b''):tail=(tail+chunk)[-1024:]
       assert b'-- Dump completed on' in tail,'SQL dump footer missing'
-    else:record=save_command(k,['-n',ns,'exec','deployment/postgres','--','pg_dump','-U',v['ODOO_DB_USER'],'-Fc',db],file)
+    else:
+     remote='/tmp/accounting-'+out.name+'-'+str(index)+'.pgdump'
+     script='set -o pipefail;umask 077;if [ ! -f "$3" ];then pg_dump -U "$1" -Fc "$2" > "$3.partial" && mv "$3.partial" "$3";fi;sha256sum "$3";wc -c < "$3"'
+     result=k.kubectl(['-n',ns,'exec','deployment/postgres','--','bash','-c',script,'sh',v['ODOO_DB_USER'],db,remote],capture_output=True,text=True);identity=result.stdout.split()
+     record=download_database(k,ns,'postgres',remote,file,identity[0],int(identity[-1]))
     scratch='zeabur_final_'+out.name.lower().replace('t','_').replace('z','')+'_'+str(index);kind='mariadb'if app=='erpnext'else'postgres';container=recovery['containers'][kind]
     if app=='erpnext':
      docker('exec',container,'sh','-c','MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -u root -e "CREATE DATABASE $1"','sh',scratch);command=[D,'exec','-i',container,'sh','-c','MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -u root "$1"','sh',scratch]
