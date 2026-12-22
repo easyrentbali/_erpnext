@@ -4,8 +4,8 @@
   "application_images": {
     "erpnext": {
       "repository": "https://github.com/easyrentbali/erpnext",
-      "source_commit": "a90c3e51f570228e147193ce9a633ee40bfffbd9",
-      "image": "ghcr.io/easyrentbali/erpnext@sha256:2506a65102c9ca96c4c3ca4149c2c36970b5ff956eb2b6a4d7d4b1fc2a06dfe5"
+      "source_commit": "a25475b3fbed58d976ccf4068852863a1c79dae7",
+      "image": "ghcr.io/easyrentbali/erpnext@sha256:e3e1013509b3d6570489144d1b399434061106eaa0aa101b57c6b6d1db4b09fb"
     },
     "odoo": {
       "repository": "https://github.com/easyrentbali/odoo",

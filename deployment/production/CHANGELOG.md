@@ -43,3 +43,7 @@
 ## 1.0.6 — 2026-12-23
 
 Pin matched backups to the observed live application image/template and original replica count. Resume only that unchanged deployment; rebuilding an image or editing generated manifests cannot silently deploy new code during a backup. Refuse template drift and older checkpoints missing runtime identity.
+
+## 1.0.7 — 2026-12-23
+
+Add exact-image native addon/schema upgrade with fresh matched-backup admission, checkpointed stages and unchanged financial-row controls. Preserve financial imports/posting and stop on uncertain installation effects.
