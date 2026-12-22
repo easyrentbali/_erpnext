@@ -24,6 +24,10 @@ HOST = 'bca-qa-erpnext.intra.easyrentbali.com'
 NODE = 'hostdzire-worker-3'
 CHECKPOINT = STATE.parent / 'sync-20261222/erpnext-bca-hosted-qa.private.json'
 BENCH = '/home/frappe/frappe-bench'
+# User-approved temporary serial QA profile. Live workloads are unchanged.
+QA_MEMORY = {'backend': 768, 'frontend': 64, 'websocket': 64, 'queue': 256, 'cache': 64, 'redis-queue': 96}
+QA_REQUEST_MI = sum(QA_MEMORY.values())
+QA_CPU = .55
 
 
 def admit(k):
@@ -42,9 +46,10 @@ def admit(k):
                 max([quantity(c.get('resources', {}).get('requests', {}).get(key, 0)) for c in pod['spec'].get('initContainers', [])] + [0]))
     actual = k.request('/apis/metrics.k8s.io/v1beta1/nodes/' + NODE)['usage']
     free = quantity(node['status']['allocatable']['memory']) - max(reserved['memory'], quantity(actual['memory']))
-    if free < (1920 + 512) * 1024**2 or quantity(node['status']['allocatable']['cpu']) - reserved['cpu'] < .85:
+    if free < (QA_REQUEST_MI + 512) * 1024**2 or quantity(node['status']['allocatable']['cpu']) - reserved['cpu'] < QA_CPU:
         raise ValueError('QA capacity requires a specific decision; no unrelated eviction or extra spending')
-    return {'node': NODE, 'free_mi': int(free / 1024**2), 'request_mi': 1920, 'reserve_mi': 512}
+    return {'node': NODE, 'free_mi': int(free / 1024**2), 'request_mi': QA_REQUEST_MI, 'reserve_mi': 512,
+        'profile': 'approved-temporary-serial', 'cpu': QA_CPU}
 
 
 def site_archive(source, config):
@@ -53,6 +58,14 @@ def site_archive(source, config):
     with tarfile.open(source, 'r:gz') as original, tarfile.open(fileobj=output, mode='w:gz') as target:
         for member in original:
             name = member.name.removeprefix('./')
+            if name == 'apps.txt' and member.isfile():
+                data = original.extractfile(member).read(4096)
+                apps = data.decode().splitlines()
+                if not apps or any(not value.replace('_', '').isalnum() for value in apps if value):
+                    raise ValueError('Unexpected installed-apps manifest')
+                member.name = name; member.uid = member.gid = 1000
+                target.addfile(member, io.BytesIO(data))
+                continue
             if not name.startswith('assets/') or '..' in Path(name).parts or member.islnk():
                 continue
             if not (member.isfile() or member.isdir() or member.issym()):
@@ -127,21 +140,21 @@ def prepare():
         mount = [{'name': 'sites', 'mountPath': BENCH + '/sites'}]
         wait = 'while ! test -f sites/.qa-ready; do sleep 1; done; exec '
         commands = {
-            'backend': (wait + BENCH + '/env/bin/gunicorn --chdir=' + BENCH + '/sites --bind=0.0.0.0:8000 --workers=1 --threads=4 --worker-class=gthread --timeout=120 frappe.app:application', '500m', '1Gi', '2Gi'),
-            'frontend': ('nginx -g "daemon off;"', '50m', '128Mi', '256Mi'),
-            'websocket': (wait + 'node apps/frappe/socketio.js', '50m', '128Mi', '384Mi'),
-            'queue': (wait + 'bench worker --queue short,default,long', '150m', '320Mi', '1Gi')}
+            'backend': (wait + BENCH + '/env/bin/gunicorn --chdir=' + BENCH + '/sites --bind=0.0.0.0:8000 --workers=1 --threads=2 --worker-class=gthread --timeout=120 frappe.app:application', '300m', '768Mi', '2Gi'),
+            'frontend': ('nginx -g "daemon off;"', '50m', '64Mi', '256Mi'),
+            'websocket': (wait + 'node apps/frappe/socketio.js', '50m', '64Mi', '384Mi'),
+            'queue': (wait + 'bench worker --queue short,default,long', '150m', '256Mi', '1Gi')}
         containers = []
         for name, (command, cpu, memory, limit) in commands.items():
             container = {'name': name, 'image': image['image'], 'workingDir': BENCH, 'command': ['sh', '-c', command],
                 'volumeMounts': list(mount), 'resources': resources(cpu, memory, limit, '2')}
             if name == 'frontend':
                 container['volumeMounts'] += [{'name': 'config', 'mountPath': '/etc/nginx/conf.d/frappe.conf', 'subPath': 'nginx.conf', 'readOnly': True},
-                    *[{'name': name, 'mountPath': path} for name, path in [('nginx-body', '/var/cache/nginx'), ('nginx-log', '/var/log/nginx'), ('nginx-run', '/var/run')]]]
+                    *[{'name': name, 'mountPath': path} for name, path in [('nginx-body', '/var/lib/nginx'), ('nginx-log', '/var/log/nginx'), ('nginx-run', '/run')]]]
                 container['ports'] = [{'containerPort': 8080}]
                 container['readinessProbe'] = {'httpGet': {'path': '/login', 'port': 8080}, 'periodSeconds': 5, 'failureThreshold': 12}
             containers.append(container)
-        for name, port, mem in [('cache', 6379, '128Mi'), ('redis-queue', 6380, '192Mi')]:
+        for name, port, mem in [('cache', 6379, '64Mi'), ('redis-queue', 6380, '96Mi')]:
             containers.append({'name': name, 'image': redis_image, 'args': ['redis-server', '--port', str(port), '--bind', '127.0.0.1', '--save', '', '--appendonly', 'no'],
                 'resources': resources('0', mem, '384Mi', '500m')})
         k.apply(deployment('erpnext', NAME, containers, volumes, NODE, {'runAsUser': 1000, 'runAsGroup': 1000, 'fsGroup': 1000}))

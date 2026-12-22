@@ -1,5 +1,9 @@
 # Accounting deployment tooling
 
+## 1.0.13 — 2026-12-23
+
+Apply the explicitly approved temporary serial QA profile: 1,312 MiB total reservations with one backend worker and two threads. Retain the 512 MiB node margin, actual/reserved-memory admission, live workload placement and all source-persistence guards. Preserve the reviewed apps.txt manifest in the isolated sites bundle; use the existing image’s writable nginx mounts. No live workload resource limits change.
+
 ## 1.0.12 — 2026-12-23
 
 - Prepare capacity-checked isolated hosted BCA QA with a distinct schema/user,

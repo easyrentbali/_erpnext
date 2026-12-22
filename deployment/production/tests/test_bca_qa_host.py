@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bca_qa_host import admit, site_archive, DATABASE, NODE, SITE
+from bca_qa_host import admit, site_archive, DATABASE, NODE, SITE, QA_REQUEST_MI, QA_MEMORY
 
 
 class Cluster:
@@ -28,6 +28,9 @@ class Cluster:
 class HostedSafety(unittest.TestCase):
     def test_capacity_checks_reserved_actual_and_health(self):
         self.assertEqual(admit(Cluster())['reserve_mi'], 512)
+        self.assertEqual(QA_REQUEST_MI, sum(QA_MEMORY.values()))
+        self.assertEqual(QA_REQUEST_MI, 1312)
+        self.assertEqual(admit(Cluster())['request_mi'], 1312)
         for cluster in [Cluster(used='3Gi'), Cluster(reserved='3Gi'), Cluster(healthy=False)]:
             with self.subTest(cluster=cluster), self.assertRaises(ValueError): admit(cluster)
 
@@ -52,3 +55,16 @@ class HostedSafety(unittest.TestCase):
             with tarfile.open(source, 'w:gz') as tar:
                 member = tarfile.TarInfo('assets/outside'); member.type = tarfile.SYMTYPE; member.linkname = '/etc/passwd'; tar.addfile(member)
             with self.assertRaises(ValueError): site_archive(source, {})
+
+    def test_installed_apps_manifest_is_preserved_but_rejects_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'apps.tar.gz'
+            for data in [b'frappe\nerpnext\neasyrent_multicompany\n', b'frappe\n../../private\n']:
+                with tarfile.open(source, 'w:gz') as tar:
+                    member = tarfile.TarInfo('apps.txt'); member.size = len(data)
+                    tar.addfile(member, io.BytesIO(data))
+                if b'..' in data:
+                    with self.assertRaises(ValueError): site_archive(source, {})
+                else:
+                    with tarfile.open(fileobj=io.BytesIO(site_archive(source, {}))) as tar:
+                        self.assertEqual(tar.extractfile('apps.txt').read(), data)
