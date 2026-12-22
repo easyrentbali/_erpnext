@@ -12,9 +12,12 @@ from bca_qa_host import admit, site_archive, recovery_ready, fixture_program, DA
 
 
 class Cluster:
-    def __init__(self, used='1Gi', reserved='512Mi', healthy=True):
-        self.used, self.reserved, self.healthy = used, reserved, healthy
+    def __init__(self, used='1Gi', reserved='512Mi', healthy=True, disk_gi=25):
+        self.used, self.reserved, self.healthy, self.disk_gi = used, reserved, healthy, disk_gi
     def request(self, path):
+        if path.endswith('/proxy/stats/summary'):
+            fs = {'capacityBytes': 50 * 1024**3, 'availableBytes': self.disk_gi * 1024**3}
+            return {'node': {'fs': fs, 'runtime': {'imageFs': fs}}}
         if path.startswith('/api/v1/nodes/'):
             return {'status': {'conditions': [{'type': key, 'status': value} for key, value in
                 [('Ready', 'True' if self.healthy else 'False'), ('DiskPressure', 'False'), ('MemoryPressure', 'False'), ('PIDPressure', 'False')]],
@@ -50,7 +53,7 @@ class HostedSafety(unittest.TestCase):
         self.assertEqual(QA_REQUEST_MI, sum(QA_MEMORY.values()))
         self.assertEqual(QA_REQUEST_MI, 1312)
         self.assertEqual(admit(Cluster())['request_mi'], 1312)
-        for cluster in [Cluster(used='3Gi'), Cluster(reserved='3Gi'), Cluster(healthy=False)]:
+        for cluster in [Cluster(used='3Gi'), Cluster(reserved='3Gi'), Cluster(healthy=False), Cluster(disk_gi=7)]:
             with self.subTest(cluster=cluster), self.assertRaises(ValueError): admit(cluster)
 
     def test_bundle_does_not_copy_live_site_files_config_or_sessions(self):

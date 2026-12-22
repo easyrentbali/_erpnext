@@ -30,6 +30,9 @@ BENCH = '/home/frappe/frappe-bench'
 QA_MEMORY = {'backend': 768, 'frontend': 64, 'websocket': 64, 'queue': 256, 'cache': 64, 'redis-queue': 96}
 QA_REQUEST_MI = sum(QA_MEMORY.values())
 QA_CPU = .55
+# Reserve image pull/unpack and temporary QA files before kubelet's 10% disk
+# eviction threshold. A healthy DiskPressure condition alone is retrospective.
+QA_DISK_GROWTH_BYTES = 6 * 1024**3
 
 
 def recovery_ready(recovery):
@@ -57,8 +60,18 @@ def admit(k):
     free = quantity(node['status']['allocatable']['memory']) - max(reserved['memory'], quantity(actual['memory']))
     if free < (QA_REQUEST_MI + 512) * 1024**2 or quantity(node['status']['allocatable']['cpu']) - reserved['cpu'] < QA_CPU:
         raise ValueError('QA capacity requires a specific decision; no unrelated eviction or extra spending')
+    storage = k.request('/api/v1/nodes/' + NODE + '/proxy/stats/summary')['node']
+    disk = {}
+    for label, fs in [('node', storage.get('fs')), ('images', storage.get('runtime', {}).get('imageFs'))]:
+        if not fs or not fs.get('capacityBytes') or 'availableBytes' not in fs:
+            raise ValueError('Current node and image filesystem headroom required before QA')
+        threshold = max(fs['capacityBytes'] // 10, 1024**3)
+        if fs['availableBytes'] < threshold + QA_DISK_GROWTH_BYTES:
+            raise ValueError('QA disk admission failed; preserve workloads and request a specific capacity decision')
+        disk[label] = {'available_bytes': fs['availableBytes'], 'threshold_bytes': threshold,
+            'qa_growth_budget_bytes': QA_DISK_GROWTH_BYTES}
     return {'node': NODE, 'free_mi': int(free / 1024**2), 'request_mi': QA_REQUEST_MI, 'reserve_mi': 512,
-        'profile': 'approved-temporary-serial', 'cpu': QA_CPU}
+        'profile': 'approved-temporary-serial', 'cpu': QA_CPU, 'disk': disk}
 
 
 def site_archive(source, config):
@@ -139,10 +152,6 @@ def prepare():
         record('restore_dispatched')
         db('set -o pipefail; gzip -dc ' + remote + ' | MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -u root ' + DATABASE)
         record('restored')
-        config = {'db_name': DATABASE, 'db_user': DATABASE, 'db_password': password, 'db_type': 'mariadb', 'db_host': 'mariadb',
-            'host_name': 'https://' + HOST, 'pause_scheduler': 1, 'mute_emails': 1, 'disable_website_cache': 1,
-            'developer_mode': 0, 'allow_tests': 0, 'erb_bca_allow_samples': 1}
-        archive = site_archive(files['path'], config)
         nginx = 'server { listen 8080; server_name _; absolute_redirect off; client_max_body_size 12m; root ' + BENCH + '/sites; location /assets {try_files $uri =404;} location / {proxy_pass http://127.0.0.1:8000;proxy_set_header X-Frappe-Site-Name ' + SITE + ';proxy_set_header Host $host;proxy_set_header X-Forwarded-Proto https;} }'
         k.apply(obj('erpnext', 'ConfigMap', NAME, {'data': {'nginx.conf': nginx}}))
         redis_image = k.request('/apis/apps/v1/namespaces/accounting-erpnext/deployments/redis-cache')['spec']['template']['spec']['containers'][0]['image']
@@ -173,10 +182,39 @@ def prepare():
                 'resources': resources('0', mem, '384Mi', '500m')})
         k.apply(deployment('erpnext', NAME, containers, volumes, NODE, {'runAsUser': 1000, 'runAsGroup': 1000, 'fsGroup': 1000}))
         k.apply(service('erpnext', NAME, 8080)); record('pod_prepared')
-        k.kubectl(['-n', 'accounting-erpnext', 'wait', '--for=jsonpath={.status.phase}=Running', 'pod', '-l', 'app.kubernetes.io/name=' + NAME, '--timeout=90s'], capture_output=True)
-        k.kubectl(['-n', 'accounting-erpnext', 'exec', '-i', 'deployment/' + NAME, '-c', 'backend', '--', 'tar', 'xzf', '-', '-C', BENCH + '/sites'], input=archive, capture_output=True)
-        record('site_prepared')
-        print('Isolated ERPNext QA schema, role, sites, Redis and workers prepared; seed before enabling HTTP')
+        print('Isolated QA resources retained; use finish-site after the exact pod reaches Running')
+    finally:
+        k.close()
+
+
+def finish_site():
+    receipt = json.loads(CHECKPOINT.read_text())
+    if receipt['site'] != SITE or receipt['database'] != DATABASE or receipt['stage'] != 'pod_prepared':
+        raise ValueError('Only the exact unseeded QA pod checkpoint may receive its site files')
+    recovery = json.loads((STATE / 'final-backup-current.private.json').read_text())
+    recovery_ready(recovery)
+    if recovery['databases']['erpnext:accounting_full_gdb_20261218']['sha256'] != receipt['backup_sha256']:
+        raise ValueError('Retained recovery identity differs; do not recopy or recreate anything')
+    files = recovery['archives']['erpnext']
+    if not files['scratch_restore_verified'] or hashlib.sha256(Path(files['path']).read_bytes()).hexdigest() != files['sha256']:
+        raise ValueError('Retained source bundle differs')
+    k = Kube()
+    try:
+        pods = [p for p in k.list('/api/v1/namespaces/accounting-erpnext/pods?labelSelector=app.kubernetes.io/name%3D' + NAME)
+            if p['status']['phase'] not in ('Failed', 'Succeeded')]
+        if len(pods) != 1 or pods[0]['status']['phase'] != 'Running':
+            raise ValueError('Exact QA pod is not Running; retain it and inspect events instead of recreating resources')
+        if any(c['image'] not in (receipt['image'],) for c in pods[0]['spec']['containers'] if c['name'] not in ('cache', 'redis-queue')):
+            raise ValueError('QA application image differs')
+        config = {'db_name': DATABASE, 'db_user': DATABASE, 'db_password': receipt['qa_password'], 'db_type': 'mariadb', 'db_host': 'mariadb',
+            'host_name': 'https://' + HOST, 'pause_scheduler': 1, 'mute_emails': 1, 'disable_website_cache': 1,
+            'developer_mode': 0, 'allow_tests': 0, 'erb_bca_allow_samples': 1}
+        archive = site_archive(files['path'], config)
+        receipt['stage'] = 'site_copy_dispatched'; private_json(CHECKPOINT, receipt)
+        k.kubectl(['-n', 'accounting-erpnext', 'exec', '-i', 'deployment/' + NAME, '-c', 'backend', '--',
+            'tar', 'xzf', '-', '-C', BENCH + '/sites'], input=archive, capture_output=True)
+        receipt['stage'] = 'site_prepared'; private_json(CHECKPOINT, receipt)
+        print('Exact retained QA pod received isolated site files; seed before enabling HTTP')
     finally:
         k.close()
 
@@ -270,5 +308,5 @@ def publish():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare', 'seed', 'certificate', 'publish'])
-    args = parser.parse_args(); {'prepare': prepare, 'seed': seed, 'certificate': certificate, 'publish': publish}[args.action]()
+    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare', 'finish-site', 'seed', 'certificate', 'publish'])
+    args = parser.parse_args(); {'prepare': prepare, 'finish-site': finish_site, 'seed': seed, 'certificate': certificate, 'publish': publish}[args.action]()

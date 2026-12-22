@@ -1,5 +1,13 @@
 # Accounting deployment tooling
 
+## 1.0.15 — 2026-12-23
+
+Check current node/image filesystem headroom before QA provisioning after the
+approved smaller profile encountered kubelet ephemeral-storage eviction. Keep
+the isolated deployment stopped and retain its schema, role, PVC and evidence;
+both live applications remained Ready. Separate site configuration from resource
+creation so a startup timeout never authorizes a repeated restore.
+
 ## 1.0.14 — 2026-12-23
 
 Require completed matched recovery and resumed, Ready live applications before

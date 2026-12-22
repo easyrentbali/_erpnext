@@ -61,13 +61,24 @@ No live resource limits or placement are changed. Do not evict unrelated
 workloads or buy capacity. The earlier offline restored-copy cases remain
 distinct evidence from hosted Finance/queue/browser acceptance.
 
-Run `bca_qa_host.py prepare`, then `seed`, `certificate` and `publish` in order.
+Run `bca_qa_host.py prepare`, then `finish-site`, `seed`, `certificate` and `publish` in order.
 Each action checkpoints its dispatch and refuses an uncertain replay. Sample
 fixtures use only the public reconstructed rows and the existing native Finance
 login. An isolated certificate/DNS route must pass its exact identity checks;
 existing live routes are preserved. Keep private operation receipts and sources
 outside Git, and stop the QA deployment after acceptance without deleting its
 database or retained sites claim.
+
+The smaller profile passed memory admission with 2,439 MiB available, but the
+QA pod was evicted during initial image startup for ephemeral-storage pressure.
+It was scaled to zero before site configuration, seeding or sample imports.
+Both live applications remained Ready. No other node met the required 1,824 MiB
+memory admission. Preserve the QA schema, role, PVC and failed-pod evidence.
+Hosted bank acceptance remains blocked; do not retry preparation or silently
+reduce the profile again. Disk admission now checks current node/image filesystems
+and reserves 6 GiB for image pull/unpack and temporary files above the 10%
+eviction threshold. A new capacity decision and fresh admission are required
+before resuming this retained operation.
 
 ## Manual recovery
 
