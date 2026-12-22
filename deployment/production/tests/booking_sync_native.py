@@ -30,6 +30,9 @@ try:
     assert frappe.conf.pause_scheduler and frappe.conf.mute_emails
     frappe.set_user('Administrator')
     setup()
+    from easyrent_multicompany.bca_install import setup as setup_bank_review
+    from easyrent_multicompany.navigation import setup_sidebar
+    setup_bank_review(); setup_sidebar()
     frappe.db.commit()  # Additive module metadata in this isolated restore only.
     company = 'PT EBM'
     income = frappe.get_list('Account', filters={'company': company, 'root_type': 'Income', 'is_group': 0}, pluck='name', limit_page_length=1)[0]
@@ -55,6 +58,7 @@ try:
     assert service.readback(operation, mapping.source_id, company, SITE) is None
     result = service.create_draft(operation, source, company, 'a' * 64, SITE)
     assert result['state'] == 'draft' and result['amountMinor'] == source['amountMinor'], result
+    assert result['destinationUrl'].startswith('https://erpnext.intra.easyrentbali.com/full-data-document/'), result
     assert service.create_draft(operation, source, company, 'a' * 64, SITE)['destinationId'] == result['destinationId']
     assert service.create_draft(operation, {**source, 'amountMinor': '1'}, company, 'a' * 64, SITE)['review_code'] == 'SOURCE_CHANGED'
     invoice = frappe.get_doc('Sales Invoice', result['destinationId'])

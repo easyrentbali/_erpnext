@@ -121,7 +121,7 @@ def _result(operation):
         return {'review_code': 'SOURCE_CHANGED'}
     result = {'operationKey': operation.operation_key, 'sourceId': operation.source_id,
         'state': {0: 'draft', 1: 'posted'}.get(native.docstatus, 'needs_review'), 'destinationId': native.name,
-        'destinationUrl': 'https://erpnext.intra.easyrentbali.com/desk/' + frappe.scrub(operation.native_doctype).replace('_', '-') + '/' + quote(native.name, safe=''),
+        'destinationUrl': 'https://erpnext.intra.easyrentbali.com/full-data-document/' + frappe.scrub(operation.native_doctype).replace('_', '-') + '/' + quote(native.name, safe=''),
         'amountMinor': source['amountMinor'], 'currency': currency}
     if operation.native_doctype == 'Sales Invoice':
         result['residualMinor'] = _minor(abs(Decimal(str(native.outstanding_amount))), source['currencyDecimals'])

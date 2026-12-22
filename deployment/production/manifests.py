@@ -29,6 +29,12 @@ server {
  client_max_body_size 100m;
  location = /original-trial {add_header Set-Cookie "accounting_site=erpnext-trial.easyrentbali.com; Path=/; HttpOnly; Secure; SameSite=Lax" always;add_header Set-Cookie "sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" always;return 302 /login;}
  location = /full-data {add_header Set-Cookie "accounting_site=full-gdb-20261218; Path=/; HttpOnly; Secure; SameSite=Lax" always;add_header Set-Cookie "sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" always;return 302 /login;}
+ location ~ ^/full-data-document/(?<sync_kind>sales-invoice|payment-entry|journal-entry)/(?<sync_name>[A-Za-z0-9_.~-]+)$ {
+  if ($cookie_accounting_site = "full-gdb-20261218") {return 302 /desk/$sync_kind/$sync_name;}
+  add_header Set-Cookie "accounting_site=full-gdb-20261218; Path=/; HttpOnly; Secure; SameSite=Lax" always;
+  add_header Set-Cookie "sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" always;
+  return 302 /login?redirect-to=%2Fdesk%2F$sync_kind%2F$sync_name;
+ }
  location /assets {try_files $uri =404;}
  location ~ ^/protected/(.*) {internal;try_files /$accounting_site/$1 =404;}
  location /socket.io {proxy_pass http://127.0.0.1:9000;proxy_http_version 1.1;proxy_set_header Upgrade $http_upgrade;proxy_set_header Connection "upgrade";proxy_set_header X-Frappe-Site-Name $accounting_site;proxy_set_header Origin $scheme://$http_host;proxy_set_header Host $http_host;}

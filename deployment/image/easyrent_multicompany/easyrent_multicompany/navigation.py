@@ -30,7 +30,7 @@ def setup_sidebar():
     from frappe.desk.doctype.custom_sidebar.custom_sidebar import add_site_sidebar_item
     # The native site layer preserves upstream/sidebar and user customizations;
     # the supported helper deduplicates and filters additions by permissions.
-    for kind, label, target in [
+    entries = [
         ("Page", "Company Accounting", "erb-company-accounting"),
         ("DocType", "Automatic Intercompany Pairs", "ERB Intercompany Rule"),
         ("DocType", "Bank Transactions", "Bank Transaction"),
@@ -41,7 +41,12 @@ def setup_sidebar():
         ("DocType", "Accounting Periods", "Accounting Period"),
         ("DocType", "Period Closing", "Period Closing Voucher"),
         ("DocType", "Coretax XML Export", "Coretax XML Exporter"),
-    ]:
+    ]
+    for label, target in [("Booking sync operations", "ERB Booking Sync"), ("ERP sync mappings", "ERB Sync Mapping"),
+                          ("ERP sync companies", "ERB Sync Company"), ("Review e-Statement BCA", "ERB BCA Review")]:
+        if frappe.db.exists("DocType", target):
+            entries.append(("DocType", label, target))
+    for kind, label, target in entries:
         add_site_sidebar_item("Accounts", {"label": label, "item_type": kind,
             "link_type": kind, "link_doctype": kind, "link_to": target,
             "type": "Link", "icon": "landmark"})
