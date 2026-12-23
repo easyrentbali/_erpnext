@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.18 — 2026-12-23
+
+Resolve the retained shared browser-cleanup helper explicitly and defer PDF
+credential tooling until after QA target validation. The two isolation/readback
+guards now pass under system Python without requiring PDF dependencies.
+Hosted bank acceptance remains blocked by the retained disk-capacity gate.
+
 ## 1.0.17 — 2026-12-23
 
 Retain a guarded native Finance hosted import regression with isolated-site

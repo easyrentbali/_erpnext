@@ -13,7 +13,8 @@ import time
 PRODUCTION = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PRODUCTION))
 from bca_qa_host import CHECKPOINT, DATABASE, HOST, SITE
-from access import STATE, private_json
+from access import STATE, TRIAL, private_json
+sys.path.insert(0, str(TRIAL / 'tests'))
 from owned_browser_cleanup import close_owned
 
 SESSION = 'bca-erpnext-browser-20261223'
