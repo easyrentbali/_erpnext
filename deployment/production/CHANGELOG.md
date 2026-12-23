@@ -1,5 +1,13 @@
 # Accounting deployment tooling
 
+## 1.0.21 — 2026-12-23
+
+Permit only an unchanged retained, unseeded QA deployment to resume after
+current disk/memory admission and both live workloads are Ready. Pin site
+asset transfer to the original verified recovery receipt, preserve failed-pod
+evidence and reject changed requests, image, placement or sites claim. Seven
+focused guards pass, including rejection before scaling an altered profile.
+
 ## 1.0.20 — 2026-12-23
 
 Transfer matching file archives in one MiB frames after a four MiB exec response

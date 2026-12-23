@@ -127,7 +127,7 @@ def prepare():
         password = secrets.token_hex(32)
         receipt = {'operation_id': NAME, 'database': DATABASE, 'site': SITE, 'host': HOST,
             'image': image['image'], 'image_source': image['source_commit'], 'capacity': capacity,
-            'backup_sha256': sql['sha256'], 'created_at': datetime.now(timezone.utc).isoformat(),
+            'backup_sha256': sql['sha256'], 'backup_path': recovery['path'], 'created_at': datetime.now(timezone.utc).isoformat(),
             'incremental_cost_forecast_usd': .10, 'live_financial_writes': False, 'stage': 'prepared', 'qa_password': password}
         def record(stage):
             receipt['stage'] = stage; private_json(CHECKPOINT, receipt)
@@ -191,7 +191,7 @@ def finish_site():
     receipt = json.loads(CHECKPOINT.read_text())
     if receipt['site'] != SITE or receipt['database'] != DATABASE or receipt['stage'] != 'pod_prepared':
         raise ValueError('Only the exact unseeded QA pod checkpoint may receive its site files')
-    recovery = json.loads((STATE / 'final-backup-current.private.json').read_text())
+    recovery = json.loads((Path(receipt['backup_path']) / 'receipt.private.json').read_text())
     recovery_ready(recovery)
     if recovery['databases']['erpnext:accounting_full_gdb_20261218']['sha256'] != receipt['backup_sha256']:
         raise ValueError('Retained recovery identity differs; do not recopy or recreate anything')
@@ -215,6 +215,40 @@ def finish_site():
             'tar', 'xzf', '-', '-C', BENCH + '/sites'], input=archive, capture_output=True)
         receipt['stage'] = 'site_prepared'; private_json(CHECKPOINT, receipt)
         print('Exact retained QA pod received isolated site files; seed before enabling HTTP')
+    finally:
+        k.close()
+
+
+def resume_pod():
+    """Only resume the unchanged retained pre-seed pod after fresh admission."""
+    receipt = json.loads(CHECKPOINT.read_text())
+    if receipt['stage'] != 'stopped_startup_pressure' or receipt.get('stage_before_stop') != 'pod_prepared' or receipt['site'] != SITE:
+        raise ValueError('Exact stopped, unseeded startup checkpoint required')
+    recovery = json.loads((STATE / 'final-backup-current.private.json').read_text())
+    recovery_ready(recovery)
+    k = Kube()
+    try:
+        for app in ('erpnext', 'odoo'):
+            live = k.request('/apis/apps/v1/namespaces/accounting-' + app + '/deployments/' + app)
+            if live['spec']['replicas'] != 1 or live.get('status', {}).get('readyReplicas') != 1:
+                raise ValueError('Live workloads must be Ready before retained QA can resume')
+        capacity = admit(k)
+        path = '/apis/apps/v1/namespaces/accounting-erpnext/deployments/' + NAME
+        deployment = k.request(path)
+        spec = deployment['spec']['template']['spec']
+        if deployment['spec']['replicas'] != 0 or spec.get('nodeSelector', {}).get('kubernetes.io/hostname') != NODE:
+            raise ValueError('Retained QA placement/scale differs')
+        containers = spec['containers']
+        if {c['name']: int(quantity(c['resources']['requests']['memory']) / 1024**2) for c in containers} != QA_MEMORY:
+            raise ValueError('Retained QA requests differ from the approved smaller profile')
+        if any(c['image'] != receipt['image'] for c in containers if c['name'] not in ('cache', 'redis-queue')):
+            raise ValueError('Retained QA source image differs')
+        if not any(v.get('persistentVolumeClaim', {}).get('claimName') == NAME + '-sites' for v in spec['volumes']):
+            raise ValueError('Dedicated retained QA sites claim required')
+        receipt['resume_capacity'] = capacity; receipt['stage'] = 'resume_pod_dispatched'; private_json(CHECKPOINT, receipt)
+        k.request(path, 'PATCH', {'spec': {'replicas': 1}}, content_type='application/merge-patch+json')
+        receipt['stage'] = 'pod_prepared'; private_json(CHECKPOINT, receipt)
+        print('Exact retained QA deployment resumed after fresh memory/disk admission; no schema restore replayed')
     finally:
         k.close()
 
@@ -308,5 +342,5 @@ def publish():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare', 'finish-site', 'seed', 'certificate', 'publish'])
-    args = parser.parse_args(); {'prepare': prepare, 'finish-site': finish_site, 'seed': seed, 'certificate': certificate, 'publish': publish}[args.action]()
+    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare', 'resume-pod', 'finish-site', 'seed', 'certificate', 'publish'])
+    args = parser.parse_args(); {'prepare': prepare, 'resume-pod': resume_pod, 'finish-site': finish_site, 'seed': seed, 'certificate': certificate, 'publish': publish}[args.action]()

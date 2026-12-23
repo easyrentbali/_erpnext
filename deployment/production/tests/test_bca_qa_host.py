@@ -6,8 +6,10 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import bca_qa_host as qa
 from bca_qa_host import admit, site_archive, recovery_ready, fixture_program, DATABASE, NODE, SITE, QA_REQUEST_MI, QA_MEMORY
 
 
@@ -29,6 +31,35 @@ class Cluster:
 
 
 class HostedSafety(unittest.TestCase):
+    def test_resume_only_scales_reviewed_retained_preseed_pod(self):
+        import copy
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); checkpoint = root / 'qa.json'
+            ready = {'complete': True, 'applications_resumed': True, 'application_runtime': {app: {'replicas': 1} for app in ('erpnext', 'odoo')}}
+            (root / 'final-backup-current.private.json').write_text(json.dumps(ready))
+            template = {'spec': {'replicas': 0, 'template': {'spec': {
+                'nodeSelector': {'kubernetes.io/hostname': NODE},
+                'volumes': [{'persistentVolumeClaim': {'claimName': qa.NAME + '-sites'}}],
+                'containers': [{'name': name, 'image': 'reviewed', 'resources': {'requests': {'memory': str(value) + 'Mi'}}} for name, value in QA_MEMORY.items()]}}}}
+            class Target:
+                changes = []
+                current = template
+                def request(self, path, method='GET', body=None, **kwargs):
+                    if method == 'PATCH': self.changes.append(body); return {}
+                    return self.current if path.endswith('/' + qa.NAME) else {'spec': {'replicas': 1}, 'status': {'readyReplicas': 1}}
+                def close(self): pass
+            for changed in (False, True):
+                target = Target(); target.changes = []; target.current = copy.deepcopy(template)
+                if changed: target.current['spec']['template']['spec']['containers'][0]['resources']['requests']['memory'] = '500Mi'
+                checkpoint.write_text(json.dumps({'stage': 'stopped_startup_pressure', 'stage_before_stop': 'pod_prepared', 'site': SITE, 'image': 'reviewed'}))
+                with patch.object(qa, 'CHECKPOINT', checkpoint), patch.object(qa, 'STATE', root), patch.object(qa, 'Kube', return_value=target), patch.object(qa, 'admit', return_value={'reserve_mi': 512}):
+                    if changed:
+                        with self.assertRaisesRegex(ValueError, 'requests differ'): qa.resume_pod()
+                        self.assertEqual(target.changes, [])
+                    else:
+                        qa.resume_pod()
+                        self.assertEqual(target.changes, [{'spec': {'replicas': 1}}])
+                        self.assertEqual(json.loads(checkpoint.read_text())['stage'], 'pod_prepared')
     def test_seed_program_contains_public_samples_without_test_filesystem_imports(self):
         program = fixture_program()
         namespace = {}
