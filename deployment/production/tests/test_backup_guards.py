@@ -5,6 +5,22 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import access,final_backup
 class BackupGuards(unittest.TestCase):
+ def test_file_archive_resumes_exact_prefix_in_one_mib_frames(self):
+  import base64
+  payload=b'A'*(2*1024*1024)+b'archive end'
+  class Source:
+   def __init__(self,short=False):self.calls=[];self.short=short
+   def kubectl(self,args,**kwargs):
+    offset,size=map(int,args[-2:]);self.calls.append((offset,size));chunk=payload[offset:offset+size]
+    return subprocess.CompletedProcess(args,0,base64.b64encode(chunk[:-1]if self.short else chunk),b'')
+  with tempfile.TemporaryDirectory()as tmp:
+   file=Path(tmp)/'files.tar.gz';file.write_bytes(payload[:1024*1024]);source=Source()
+   result=final_backup.download(source,'accounting-erpnext','restore','/tmp/retained.tar.gz',file,hashlib.sha256(payload).hexdigest(),len(payload))
+   self.assertEqual(source.calls,[(1024*1024,1024*1024),(2*1024*1024,len(b'archive end'))]);self.assertEqual(file.read_bytes(),payload);self.assertTrue(result['bounded_chunk_transfer'])
+   self.assertEqual(next(Path(tmp).glob('files.tar.gz.checkpoint-*')).read_bytes(),payload[:1024*1024])
+   file.write_bytes(payload[:1024*1024])
+   with self.assertRaisesRegex(AssertionError,'Incomplete'):final_backup.download(Source(True),'accounting-erpnext','restore','/tmp/retained.tar.gz',file,hashlib.sha256(payload).hexdigest(),len(payload))
+   self.assertEqual(file.read_bytes(),payload[:1024*1024])
  def test_database_download_chunks_preserve_failed_file_and_reject_short_or_changed_bytes(self):
   import base64
   payload=b'A'*(1024*1024)+b'last database archive bytes'

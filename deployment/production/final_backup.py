@@ -39,6 +39,7 @@ def save_command(k,args,file):
  return {'path':str(file),'sha256':hashlib.file_digest(file.open('rb'),'sha256').hexdigest(),'bytes':file.stat().st_size}
 def download(k,namespace,deployment,remote,file,expected_sha,expected_size):
  import base64
+ if file.is_symlink():raise ValueError('Backup destination is a symlink')
  if file.exists():
   import shutil
   preserved=file.with_name(file.name+'.checkpoint-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'));shutil.copyfile(file,preserved);preserved.chmod(0o600)
@@ -47,8 +48,8 @@ def download(k,namespace,deployment,remote,file,expected_sha,expected_size):
  code="import sys,base64;f=open(sys.argv[1],'rb');f.seek(int(sys.argv[2]));print(base64.b64encode(f.read(int(sys.argv[3]))).decode())"
  with file.open('ab')as stream:
   os.fchmod(stream.fileno(),0o600)
-  for offset in range(offset_start,expected_size,4*1024*1024):
-   size=min(4*1024*1024,expected_size-offset);r=k.kubectl(['-n',namespace,'exec','deployment/'+deployment,'--','python3','-c',code,remote,str(offset),str(size)],capture_output=True);chunk=base64.b64decode(r.stdout.strip(),validate=True);assert len(chunk)==size,'Incomplete bounded transfer chunk';stream.write(chunk)
+  for offset in range(offset_start,expected_size,1024*1024):
+   size=min(1024*1024,expected_size-offset);r=k.kubectl(['-n',namespace,'exec','deployment/'+deployment,'--','python3','-c',code,remote,str(offset),str(size)],capture_output=True);chunk=base64.b64decode(r.stdout.strip(),validate=True);assert len(chunk)==size,'Incomplete bounded transfer chunk';stream.write(chunk)
  with file.open('rb')as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()
  assert sha==expected_sha and file.stat().st_size==expected_size,'Transferred backup checksum differs'
  return {'path':str(file),'sha256':sha,'bytes':expected_size,'bounded_chunk_transfer':True}

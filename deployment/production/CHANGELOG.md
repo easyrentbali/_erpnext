@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.20 — 2026-12-23
+
+Transfer matching file archives in one MiB frames after a four MiB exec response
+was truncated. Preserve the exact prefix before resuming, reject short frames
+before appending and require final source SHA256/length. Ten backup guard tests
+include exact-prefix resume and preservation of an interrupted file archive.
+
 ## 1.0.19 — 2026-12-23
 
 Distinguish an exact, verified connector-created sibling invoice from an
