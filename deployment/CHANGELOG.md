@@ -23,3 +23,10 @@ Preserve original Easy Rent history in a recovery tag, integrate the matching up
 ## Source maintenance1.1.0-default.1 /2026-12-23
 
 Correct default to upstream develop, preserve all Easy Rent history and overlays, resolve release-core conflicts in favor of upstream default core. Supported16 main/version branches and runtime pins retained.
+
+## Source maintenance 1.2.0-clean.1 /2026-12-23
+
+Create the separate `_erpnext` fork from the official `develop` default and
+replay the 39 Easy Rent-authored commits as a linear, zero-behind branch. Keep
+the prior `erpnext` fork and deployed ERPNext 16 runtime unchanged. Open this
+source for review against `develop`; no runtime or database migration is implied.
