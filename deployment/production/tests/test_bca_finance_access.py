@@ -51,7 +51,8 @@ class FinanceAccess(unittest.TestCase):
             self.assertEqual(result['rights'], ['read', 'write', 'create'])
             self.assertFalse(result['system_manager_granted'])
             calls = permissions.update_permission_property.call_args_list
-            self.assertEqual({call.args[3] for call in calls if call.args[4]}, {'read', 'write', 'create'})
+            self.assertEqual({call.args[3] for call in calls if call.args[4] and call.args[0] == 'Bank Statement Import'}, {'read', 'write', 'create'})
+            self.assertEqual({call.args[3] for call in calls if call.args[4] and call.args[0] == 'Bank Reconciliation Tool'}, {'read'})
             self.assertTrue({'email', 'print', 'export', 'delete', 'share'}.issubset({call.args[3] for call in calls if not call.args[4]}))
             self.assertEqual(native.get_doc.return_value.append.call_count, 0 if assigned else 1)
             native.set_user.assert_any_call('Administrator')

@@ -51,7 +51,7 @@ Finance reviewer therefore needs explicit narrow delegation before import.
 `bca_finance_access.grant_finance_importer(user)` runs only under native
 Administrator in the exact paused full-GDB or isolated QA site. It grants
 the dedicated ERB Bank Statement Importer role read/create/write on that
-DocType, checks the user's existing native Bank Transaction rights, and
+DocType plus read-only access to Bank Reconciliation Tool, checks the user's existing native Bank Transaction rights, and
 preserves other role/company permissions. It does not grant System Manager,
 post documents or enable a scheduler. Run inside a reviewed transaction,
 verify unchanged financial counts, and commit only after exact readback;

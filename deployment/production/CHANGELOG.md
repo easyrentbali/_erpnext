@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.33 — 2026-12-23
+
+Allow the same selected Finance manager to read the native single Bank
+Reconciliation Tool, also System-Manager-only upstream. Grant no tool-setting
+write/create/delete rights. Matching still requires the user's existing native
+bank-transaction and voucher permissions; no reconciliation is automated.
+
 ## 1.0.32 — 2026-12-23
 
 Wait for the requested native review list link and loading-overlay completion

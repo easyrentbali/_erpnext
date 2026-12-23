@@ -7,6 +7,7 @@ import frappe
 
 ROLE = 'ERB Bank Statement Importer'
 DOCTYPE = 'Bank Statement Import'
+RECONCILIATION = 'Bank Reconciliation Tool'
 TARGETS = {'bca-qa-20261223-hosted': 'accounting_bca_qa_20261223',
            'full-gdb-20261218': 'accounting_full_gdb_20261218'}
 RIGHTS = ('read', 'write', 'create', 'delete', 'submit', 'cancel', 'amend',
@@ -24,28 +25,29 @@ def grant_finance_importer(user):
             or not frappe.db.get_value('User', user, 'enabled')):
         raise ValueError('Select an existing enabled Finance manager, not a bot or administrator')
 
-    def permissions():
+    def permissions(doctype):
         return sorted((row.role, row.permlevel or 0, row.if_owner or 0,
                        tuple(int(row.get(right) or 0) for right in RIGHTS))
-                      for row in frappe.get_meta(DOCTYPE).permissions if row.role != ROLE)
+                      for row in frappe.get_meta(doctype).permissions if row.role != ROLE)
 
-    before = permissions()
     if not frappe.db.exists('Role', ROLE):
         frappe.get_doc({'doctype': 'Role', 'role_name': ROLE, 'desk_access': 0}).insert()
     from frappe.permissions import add_permission, update_permission_property
-    filters = {'parent': DOCTYPE, 'role': ROLE, 'permlevel': 0, 'if_owner': 0}
-    existing = frappe.db.get_value('Custom DocPerm', filters, ['name', *RIGHTS], as_dict=True)
-    if existing and any(existing.get(right) for right in RIGHTS if right not in ('read', 'write', 'create')):
-        raise ValueError('Existing importer role has unreviewed rights; preserve it for review')
-    if not existing:
-        add_permission(DOCTYPE, ROLE, ptype='read')
-    # Native DocPerm defaults include print/email/export. Explicitly clear
-    # those defaults on this dedicated role instead of granting them silently.
-    for right in RIGHTS:
-        update_permission_property(DOCTYPE, ROLE, 0, right, int(right in ('read', 'write', 'create')))
-    frappe.clear_cache(doctype=DOCTYPE)
-    if permissions() != before:
-        raise ValueError('Unrelated native role permissions changed')
+    for doctype, allowed in ((DOCTYPE, ('read', 'write', 'create')), (RECONCILIATION, ('read',))):
+        before = permissions(doctype)
+        filters = {'parent': doctype, 'role': ROLE, 'permlevel': 0, 'if_owner': 0}
+        existing = frappe.db.get_value('Custom DocPerm', filters, ['name', *RIGHTS], as_dict=True)
+        if existing and any(existing.get(right) for right in RIGHTS if right not in allowed):
+            raise ValueError('Existing importer role has unreviewed rights; preserve it for review')
+        if not existing:
+            add_permission(doctype, ROLE, ptype='read')
+        # Native DocPerm defaults include print/email/export. Explicitly clear
+        # those defaults instead of granting them silently.
+        for right in RIGHTS:
+            update_permission_property(doctype, ROLE, 0, right, int(right in allowed))
+        frappe.clear_cache(doctype=doctype)
+        if permissions(doctype) != before:
+            raise ValueError('Unrelated native role permissions changed')
     if ROLE not in roles:
         doc = frappe.get_doc('User', user)
         doc.append('roles', {'role': ROLE}); doc.save()
@@ -55,10 +57,13 @@ def grant_finance_importer(user):
         frappe.set_user(user)
         if not all(frappe.has_permission(DOCTYPE, right) for right in ('read', 'write', 'create')):
             raise ValueError('Native importer permission verification failed')
+        if not frappe.has_permission(RECONCILIATION, 'read'):
+            raise ValueError('Native reconciliation view permission verification failed')
         if not all(frappe.has_permission('Bank Transaction', right) for right in ('read', 'write', 'create', 'submit')):
             raise ValueError('Existing native bank-transaction permissions required')
     finally:
         frappe.set_user(previous)
     return {'site': frappe.local.site, 'database': frappe.conf.db_name, 'user': user,
             'role': ROLE, 'doctype': DOCTYPE, 'rights': ['read', 'write', 'create'],
+            'reconciliation_tool_rights': ['read'],
             'system_manager_granted': False, 'native_permissions_preserved': True}
