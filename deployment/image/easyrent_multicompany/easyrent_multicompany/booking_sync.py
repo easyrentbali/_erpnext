@@ -182,6 +182,26 @@ def _legacy_reference_candidates(reference):
     return sorted(labels)
 
 
+def _owned_distinct_invoice(name, document):
+    if document['kind'] != 'invoice':
+        return False
+    candidate = frappe.get_doc('Sales Invoice', name); candidate.check_permission('read')
+    if candidate.custom_gdb_reference or candidate.custom_zahir_source_id:
+        return False
+    owned = _read_operation({'native_doctype': 'Sales Invoice', 'native_name': name, 'company': candidate.company, 'kind': 'invoice'})
+    if not owned or candidate.custom_erb_sync_operation != owned.operation_key:
+        return False
+    mapping = frappe.get_doc('ERB Sync Mapping', owned.mapping); mapping.check_permission('read')
+    if mapping.legacy_doctype or mapping.legacy_name:
+        return False
+    original = json.loads(owned.source_payload)
+    if original.get('reference') == document['reference'] or original.get('sourceId') == document['sourceId']:
+        return False
+    first, second = set(original.get('sourceLineIds', [])), set(document['sourceLineIds'])
+    result = _result(owned)
+    return bool(first and second and first.isdisjoint(second) and result.get('state') in ('draft', 'posted') and not result.get('review_code'))
+
+
 @frappe.whitelist(methods=['POST'])
 @_transactional_connector
 def create_draft(operation_key, document, company, source_revision, expected_database):
@@ -225,8 +245,8 @@ def create_draft(operation_key, document, company, source_revision, expected_dat
         labels = _legacy_reference_candidates(document['reference'])
         candidates = frappe.get_list('Sales Invoice', filters={'company': company, 'docstatus': ['!=', 2]},
             or_filters={'name': ['in', labels], 'custom_gdb_reference': ['in', labels], 'remarks': 'Zahir source ' + document['reference']},
-            pluck='name', limit_page_length=1)
-        if candidates:
+            pluck='name', limit_page_length=51)
+        if len(candidates) > 50 or any(not _owned_distinct_invoice(name, document) for name in candidates):
             return {'review_code': 'LEGACY_REVIEW'}
         candidates = frappe.get_list('Sales Invoice', filters={'company': company, 'docstatus': ['!=', 2],
             'custom_zahir_source_id': ['is', 'set'], 'customer': mapping.customer, 'posting_date': document['sourceDate'],

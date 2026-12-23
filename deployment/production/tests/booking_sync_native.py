@@ -103,6 +103,21 @@ try:
         frappe.set_user('Administrator'); frappe.get_doc('Sales Invoice', created['destinationId']).submit()
         assert service.readback(key, payload['sourceId'], company, SITE)['state'] == 'posted'
     cases.append('primary_and_multiple_suffixes')
+    family = []
+    for suffix, reference in [('numeric-primary', '938501'), ('numeric-one', '938501-1'), ('numeric-two', '938501-2')]:
+        mapped, payload, key = mapped_document('invoice', suffix, 23000)
+        payload['reference'] = reference
+        result = service.create_draft(key, payload, company, 'b' * 64, SITE)
+        assert result['state'] == 'draft', result
+        family.append((mapped, payload, key, result))
+    assert len({row[3]['destinationId'] for row in family}) == 3
+    mapped, overlap, key = mapped_document('invoice', 'numeric-overlap', 23000)
+    overlap['reference'] = '938501-3'; overlap['sourceLineIds'] = family[0][1]['sourceLineIds']
+    # ERPNext's native generated names do not normally match source labels;
+    # directly exercise the guard used when a candidate does share a parent label.
+    assert not service._owned_distinct_invoice(family[0][3]['destinationId'], overlap)
+    assert service._owned_distinct_invoice(family[0][3]['destinationId'], family[1][1])
+    cases.extend(['numeric_primary_two_suffixes_distinct_owned_records', 'owned_parent_overlapping_lines_blocked'])
 
     bank = frappe.get_list('Account', filters={'company': company, 'is_group': 0, 'account_type': 'Bank'}, pluck='name', limit_page_length=1)[0]
     mapped, payload, key = mapped_document('payment', 'partial-payment', 40000,
