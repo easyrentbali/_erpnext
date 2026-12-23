@@ -1,5 +1,19 @@
 # Accounting deployment tooling
 
+## 1.0.25 — 2026-12-23
+
+Install the BCA custom-form controls through a maintained Client Script; Frappe16
+skips doctype_js for custom DocTypes. Native QA metadata proves controls load,
+repeated setup preserves financial counts, and ownership guards reject a foreign
+script collision. No live application migration is implied by this source change.
+
+## 1.0.24 — 2026-12-23
+
+Resolve missing static assets from the exact retained image when the logical
+recovery intentionally omits generated files. Wait for the hydrated Frappe API
+before native Finance browser readback. Seven archive/isolation guards pass;
+no live sites claim or financial record is modified.
+
 ## 1.0.23 — 2026-12-23
 
 Include empty private QA log/upload directories before Frappe connects. The

@@ -1,5 +1,22 @@
 """Native additive BCA review metadata. Never executed on ordinary requests."""
 import frappe
+from pathlib import Path
+
+
+def install_form_script():
+    """Custom DocTypes skip doctype_js hooks in Frappe 16."""
+    name = 'Easy Rent BCA Review - maintained Finance controls'
+    source = (Path(__file__).parent / 'public/js/bca_review.js').read_text()
+    values = {'dt': 'ERB BCA Review', 'view': 'Form', 'enabled': 1, 'script': source}
+    if frappe.db.exists('Client Script', name):
+        doc = frappe.get_doc('Client Script', name)
+        if doc.dt != values['dt'] or doc.view != 'Form':
+            frappe.throw('Maintained BCA client script identity differs')
+        if any(doc.get(key) != value for key, value in values.items()):
+            doc.update(values); doc.save()
+    else:
+        frappe.get_doc({'doctype': 'Client Script', 'name': name, **values}).insert()
+    frappe.clear_cache(doctype='ERB BCA Review')
 
 
 def setup():
@@ -59,3 +76,4 @@ def setup():
     from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
     create_custom_fields({'Bank Transaction': [{'fieldname': 'custom_erb_bca_source_key', 'label': 'ERP BCA immutable source row',
         'fieldtype': 'Data', 'read_only': 1, 'unique': 1, 'no_copy': 1}]}, update=True)
+    install_form_script()

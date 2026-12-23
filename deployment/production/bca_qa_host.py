@@ -78,6 +78,7 @@ def site_archive(source, config):
     """Only static assets and a fresh QA site config; no live files or sessions."""
     output = io.BytesIO()
     with tarfile.open(source, 'r:gz') as original, tarfile.open(fileobj=output, mode='w:gz') as target:
+        has_assets = False
         for member in original:
             name = member.name.removeprefix('./')
             if name == 'apps.txt' and member.isfile():
@@ -95,7 +96,14 @@ def site_archive(source, config):
             if member.issym() and (not member.linkname.startswith(BENCH + '/apps/') or '..' in Path(member.linkname).parts):
                 raise ValueError('Asset link leaves the pinned image apps')
             member.name = name; member.uid = member.gid = 1000
+            has_assets = True
             target.addfile(member, original.extractfile(member) if member.isfile() else None)
+        if not has_assets:
+            # Logical recovery archives omit generated assets. Resolve those
+            # from the exact retained application image, never live sites.
+            member = tarfile.TarInfo('assets'); member.type = tarfile.SYMTYPE
+            member.linkname = BENCH + '/assets'; member.uid = member.gid = 1000
+            target.addfile(member)
         common = {'redis_cache': 'redis://127.0.0.1:6379', 'redis_queue': 'redis://127.0.0.1:6380',
             'redis_socketio': 'redis://127.0.0.1:6380', 'socketio_port': 9000, 'pause_scheduler': 1, 'mute_emails': 1}
         # Frappe opens its site logger while connecting, before any seed can

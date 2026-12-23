@@ -126,3 +126,6 @@ class HostedSafety(unittest.TestCase):
                 else:
                     with tarfile.open(fileobj=io.BytesIO(site_archive(source, {}))) as tar:
                         self.assertEqual(tar.extractfile('apps.txt').read(), data)
+                        assets = tar.getmember('assets')
+                        self.assertTrue(assets.issym())
+                        self.assertEqual(assets.linkname, qa.BENCH + '/assets')

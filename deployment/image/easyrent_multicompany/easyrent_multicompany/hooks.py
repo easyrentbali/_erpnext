@@ -24,7 +24,7 @@ app_include_css = [f'/assets/easyrent_multicompany/css/company_scope.css?v={_sty
 boot_session = "easyrent_multicompany.api.boot_session"
 after_install = "easyrent_multicompany.install.setup"
 after_migrate = "easyrent_multicompany.install.setup"
-doctype_js = {'ERB BCA Review': 'public/js/bca_review.js'}
+# Custom BCA DocType controls are installed as one maintained Client Script.
 override_whitelisted_methods = {
     "frappe.desk.reportview.get": "easyrent_multicompany.api.list_get",
     "frappe.desk.reportview.get_count": "easyrent_multicompany.api.list_count",

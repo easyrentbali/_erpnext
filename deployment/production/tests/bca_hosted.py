@@ -80,7 +80,7 @@ def run():
             '--password-stdin', '--username-selector', '#login_email', '--password-selector', '#login_password',
             '--submit-selector', '.es-button', input=login['password']); saved = True
         call(SESSION, 'auth', 'login', SESSION)
-        call(SESSION, 'wait', '--fn', "window.frappe?.session?.user!=='Guest' && !!window.frappe?.boot?.user")
+        call(SESSION, 'wait', '--fn', "window.frappe?.session?.user!=='Guest' && !!window.frappe?.boot?.user && typeof window.frappe.call==='function'")
         call(SESSION, 'set', 'viewport', '1800', '1100')
         assert evaluate('frappe.boot.sitename') == SITE
         count = lambda: native('frappe.client.get_count', {'doctype': 'Payment Entry'})
@@ -123,9 +123,14 @@ def run():
                 # Each source occurrence is selected individually; header selection would only select grid rows.
                 for position, row in enumerate(observed['rows'], 1):
                     selector = '[data-fieldname="rows"] .grid-row[data-idx="' + str(position) + '"]'
+                    # Static Check cells contain disabled display checkboxes.
+                    # Enter the native editable cell before selecting its input.
                     call(SESSION, 'click', selector + ' [data-fieldname="selected"]')
+                    call(SESSION, 'check', selector + ' .field-area input[data-fieldname="selected"]')
                     if row['ocr']:
                         call(SESSION, 'click', selector + ' [data-fieldname="ocr_confirmed"]')
+                        call(SESSION, 'check', selector + ' .field-area input[data-fieldname="ocr_confirmed"]')
+                    assert evaluate('Boolean(cur_frm.doc.rows[' + str(position - 1) + '].selected)')
                 if observed.get('overlaps') and not observed.get('acknowledge_overlap'):
                     call(SESSION, 'check', 'input[data-fieldname="acknowledge_overlap"]')
                 receipt['screenshots'].append(capture('selection-' + label))
