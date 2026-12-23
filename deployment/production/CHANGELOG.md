@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.34 — 2026-12-23
+
+Grant read/write on the single reconciliation tool after hosted inspection
+proved read alone renders account/date filters without inputs. Its native Save
+remains disabled; no create/delete/export/share or broad administration is
+granted. Actual matching retains native bank-transaction/voucher permissions.
+
 ## 1.0.33 — 2026-12-23
 
 Allow the same selected Finance manager to read the native single Bank
