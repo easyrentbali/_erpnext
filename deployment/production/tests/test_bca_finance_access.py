@@ -21,7 +21,7 @@ class FinanceAccess(unittest.TestCase):
         native.get_meta.return_value.permissions = []
         native.has_permission.return_value = True
         tree = ast.parse(SOURCE.read_text()); tree.body = [n for n in tree.body if not isinstance(n, ast.Import)]
-        scope = {'frappe': native}
+        scope = {'frappe': native, '__file__': str(SOURCE)}
         exec(compile(tree, str(SOURCE), 'exec'), scope)
         return native, scope['grant_finance_importer']
 

@@ -50,7 +50,7 @@ def native(method, args):
 
 
 def capture(label):
-    path = OUTPUT / ('erpnext-bca-' + label + '.private.png')
+    path = OUTPUT / ('erpnext-bca-' + label + '-' + str(time.time_ns()) + '.private.png')
     call(SESSION, 'screenshot', str(path)); path.chmod(0o600)
     return {'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 

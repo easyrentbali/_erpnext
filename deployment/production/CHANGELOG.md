@@ -1,5 +1,17 @@
 # Accounting deployment tooling
 
+## 1.0.35 — 2026-12-23
+
+Add checkpointed native Finance existing-receipt reconciliation browser
+acceptance and reusable TesterArmy coverage. Check exact isolated imports,
+transaction/payment identities and financial counts before interaction. Match
+through the visible native tool, preserve uncertain click identities, and
+read back one exact allocation with no additional payment or ledger entry.
+Reuse the existing native link dropdown, horizontally visible Actions button
+and translated Submit control; clean up every owned browser descendant.
+Give captures unique filenames so a later readback cannot replace earlier
+review/draft images or invalidate their retained screenshot hashes.
+
 ## 1.0.34 — 2026-12-23
 
 Grant read/write on the single reconciliation tool after hosted inspection
