@@ -33,6 +33,7 @@ def evaluate(code):
 
 
 def click(role, name):
+    call(SESSION, 'wait', '--fn', '!document.querySelector("#freeze")')
     snapshot = call(SESSION, 'snapshot', '-i', '-c')
     matches = [ref for ref, row in snapshot['refs'].items() if row.get('role') == role and row.get('name') == name]
     if len(matches) != 1:
@@ -56,6 +57,17 @@ def capture(label):
 
 def current(name):
     return native('frappe.client.get', {'doctype': 'ERB BCA Review', 'name': name})
+
+
+def assert_fixture_row(row, expected, label):
+    for field in ('statement_date', 'direction', 'amount', 'balance'):
+        assert row[field] == expected[field], 'Parsed sample differs from retained source: ' + field
+    # The retained synthetic PDF generator writes an ASCII hyphen in place of
+    # the CSV's em dash. Compare with that original PDF text, not another format.
+    description = expected['description']
+    if label in ('pdf-text', 'pdf-scan'):
+        description = description.replace('—', '-')
+    assert ' '.join(row['description'].casefold().split()) == ' '.join(description.casefold().split()), 'Check OCR against the retained original before confirming'
 
 
 def run():
@@ -96,9 +108,12 @@ def run():
             entry = receipt['reviews'].setdefault(name, {'format': label})
             if index:
                 call(SESSION, 'open', receipt['origin'] + '/app/erb-bca-review')
-                call(SESSION, 'wait', '--fn', "window.cur_list?.doctype==='ERB BCA Review'")
+            # Frappe retains cur_list while the next route's list is loading.
+            # Wait for this visible record, not the previous route's global.
+            call(SESSION, 'wait', '--fn', "window.cur_list?.doctype==='ERB BCA Review' && [...document.querySelectorAll('.list-row a')].some(a=>a.textContent.trim()===" + json.dumps(name) + ")")
             click('link', name)
             call(SESSION, 'wait', '--fn', 'window.cur_frm?.doc?.name===' + json.dumps(name))
+            call(SESSION, 'wait', '--fn', '!document.querySelector("#freeze")')
             if before['status'] == 'Upload':
                 if entry.get('parse_dispatched'):
                     raise ValueError('Uncertain parse; inspect existing source before another click')
@@ -106,15 +121,14 @@ def run():
                 started = time.monotonic(); click('button', 'Parse / validasi BCA')
                 call(SESSION, 'wait', '--fn', "window.cur_frm?.doc?.rows?.length===9 && ['Ready','Needs review'].includes(cur_frm.doc.status)")
                 entry['parse_duration_seconds'] = round(time.monotonic() - started, 3)
+                call(SESSION, 'wait', '--fn', '!document.querySelector("#freeze")')
             observed = current(name)
             assert observed['status'] in ('Ready', 'Queued', 'Imported') and len(observed['rows']) == 9
             assert not observed.get('issues') and all(not row.get('errors') for row in observed['rows'])
             if index:
                 original = current(source['seed']['reviews'][0])
                 for row, expected in zip(observed['rows'], original['rows'], strict=True):
-                    for field in ('statement_date', 'direction', 'amount', 'balance'):
-                        assert row[field] == expected[field], 'Parsed sample differs from the retained CSV: ' + field
-                    assert ' '.join(row['description'].casefold().split()) == ' '.join(expected['description'].casefold().split()), 'Check OCR against the retained original before confirming'
+                    assert_fixture_row(row, expected, label)
             entry['source_sha256'] = observed['source_sha256']
             entry['rows'] = [{key: row.get(key) for key in ('source_row_id', 'statement_date', 'description',
                 'direction', 'amount', 'balance', 'ocr', 'ocr_confidence')} for row in observed['rows']]

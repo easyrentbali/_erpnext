@@ -8,6 +8,18 @@ import bca_hosted
 
 
 class BrowserBankIsolation(unittest.TestCase):
+    def test_pdf_expected_description_matches_its_retained_generator(self):
+        expected = {'statement_date': '2026-12-01', 'direction': 'CR', 'amount': 1000000,
+                    'balance': 11000000, 'description': 'BUDI Avanza — RECONSTRUCTED SAMPLE'}
+        pdf = {**expected, 'description': expected['description'].replace('—', '-')}
+        for label in ['pdf-text', 'pdf-scan']:
+            bca_hosted.assert_fixture_row(pdf, expected, label)
+            for change in [{'amount': 100000}, {'direction': 'DB'}, {'balance': 1},
+                           {'statement_date': '2026-12-02'}, {'description': 'BUDI Avan2a - RECONSTRUCTED SAMPLE'}]:
+                with self.subTest(label=label, change=change), self.assertRaises(AssertionError):
+                    bca_hosted.assert_fixture_row({**pdf, **change}, expected, label)
+        with self.assertRaises(AssertionError): bca_hosted.assert_fixture_row(pdf, expected, 'xlsx')
+
     def test_unpublished_live_or_wrong_site_cannot_start_browser(self):
         with tempfile.TemporaryDirectory() as directory:
             checkpoint = Path(directory) / 'checkpoint.json'

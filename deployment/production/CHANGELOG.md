@@ -1,5 +1,14 @@
 # Accounting deployment tooling
 
+## 1.0.32 — 2026-12-23
+
+Wait for the requested native review list link and loading-overlay completion
+before browser interaction. Frappe retains cur_list during navigation; its
+presence alone selected an unfinished next route. The first isolated CSV import
+already succeeded: preserve and read it back rather than replaying it.
+Compare reconstructed PDF descriptions with the retained PDF generator's ASCII
+hyphen, preserving strict dates, direction, amounts, balances and OCR text.
+
 ## 1.0.31 — 2026-12-23
 
 Explicitly clear native DocPerm default print/email/export flags on the new
