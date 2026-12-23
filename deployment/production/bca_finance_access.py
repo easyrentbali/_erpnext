@@ -39,8 +39,10 @@ def grant_finance_importer(user):
         raise ValueError('Existing importer role has unreviewed rights; preserve it for review')
     if not existing:
         add_permission(DOCTYPE, ROLE, ptype='read')
-    for right in ('read', 'write', 'create'):
-        update_permission_property(DOCTYPE, ROLE, 0, right, 1)
+    # Native DocPerm defaults include print/email/export. Explicitly clear
+    # those defaults on this dedicated role instead of granting them silently.
+    for right in RIGHTS:
+        update_permission_property(DOCTYPE, ROLE, 0, right, int(right in ('read', 'write', 'create')))
     frappe.clear_cache(doctype=DOCTYPE)
     if permissions() != before:
         raise ValueError('Unrelated native role permissions changed')

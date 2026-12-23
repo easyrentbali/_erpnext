@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.31 — 2026-12-23
+
+Explicitly clear native DocPerm default print/email/export flags on the new
+dedicated importer rule. The native repeated-setup check caught their implicit
+defaults before commit; permission and financial changes were rolled back.
+Existing broader rules still require review rather than silent replacement.
+
 ## 1.0.30 — 2026-12-23
 
 Delegate only native Bank Statement Import read/create/write to an explicitly
