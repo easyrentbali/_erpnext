@@ -77,8 +77,11 @@ memory admission. Preserve the QA schema, role, PVC and failed-pod evidence.
 Hosted bank acceptance remains blocked; do not retry preparation or silently
 reduce the profile again. Disk admission now checks current node/image filesystems
 and reserves 6 GiB for image pull/unpack and temporary files above the 10%
-eviction threshold. A new capacity decision and fresh admission are required
-before resuming this retained operation.
+eviction threshold. Resume only after fresh admission and exact checkpoint review;
+the already approved smaller profile does not authorize resizing, cleanup or
+spending. `resume-pod` checks unchanged placement, images, requests and the
+dedicated sites claim, then scales only the retained deployment. `finish-site`
+uses the original pinned recovery receipt rather than a newer unrelated dump.
 
 ## Manual recovery
 
