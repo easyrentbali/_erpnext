@@ -14,12 +14,17 @@ PRODUCTION = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PRODUCTION))
 from bca_qa_host import CHECKPOINT, DATABASE, HOST, SITE
 from access import STATE, private_json
-from hosted import call, load_pdf_credentials
 from owned_browser_cleanup import close_owned
 
 SESSION = 'bca-erpnext-browser-20261223'
 OUTPUT = STATE.parent / 'sync-20261222'
 RECEIPT = OUTPUT / 'erpnext-bca-browser-acceptance.private.json'
+
+
+def call(*args, **kwargs):
+    # Load the existing PDF-credential/browser tooling only after target guards.
+    from hosted import call as native_call
+    return native_call(*args, **kwargs)
 
 
 def evaluate(code):
@@ -67,6 +72,7 @@ def run():
     try:
         if call(SESSION, 'session', 'info').get('active'):
             raise ValueError('Another owned browser operation is active')
+        from hosted import load_pdf_credentials
         login = load_pdf_credentials()['erpnext']; url = receipt['origin'] + '/login'
         call(SESSION, 'open', url)
         call(SESSION, 'auth', 'save', SESSION, '--url', url, '--username', login['username'],
