@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.26 — 2026-12-23
+
+Treat NULL and empty strings as the same unassigned text/Link value when the
+native custom form validates immutable source cells. Preserve exact amount,
+date, nonempty source identity and link protections. Two focused provenance
+guards include tamper-denial cases; hosted acceptance remains required.
+
 ## 1.0.25 — 2026-12-23
 
 Install the BCA custom-form controls through a maintained Client Script; Frappe16

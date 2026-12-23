@@ -105,6 +105,15 @@ def parse_review(name):
     return {'name': review.name, 'status': review.status, 'rows': len(review.rows)}
 
 
+def same_source_cell(fieldtype, current, original):
+    # Native form validation normalizes empty Link/Data cells to an empty
+    # string while stored unassigned links remain NULL. Both mean no value.
+    if fieldtype in ('Data', 'Link', 'Small Text', 'Text', 'Long Text', 'Code', 'Select'):
+        if current in (None, '') and original in (None, ''):
+            return True
+    return current == original
+
+
 def protect_review(doc, method=None):
     if _internal.get():
         return
@@ -126,7 +135,7 @@ def protect_review(doc, method=None):
         if not old:
             frappe.throw('Source row identity changed', frappe.PermissionError)
         for field in row.meta.fields:
-            if field.fieldname not in ('selected', 'ocr_confirmed') and row.get(field.fieldname) != old.get(field.fieldname):
+            if field.fieldname not in ('selected', 'ocr_confirmed') and not same_source_cell(field.fieldtype, row.get(field.fieldname), old.get(field.fieldname)):
                 frappe.throw('Use explicit corrections and parse again; source row provenance is immutable', frappe.PermissionError)
     if before.native_import:
         if any(row.selected != old_rows[row.name].selected or row.ocr_confirmed != old_rows[row.name].ocr_confirmed for row in doc.rows):

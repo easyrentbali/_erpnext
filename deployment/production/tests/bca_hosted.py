@@ -138,7 +138,11 @@ def run():
                     raise ValueError('Uncertain accepted import; read its retained native identity before another click')
                 entry['import_dispatched'] = True; private_json(RECEIPT, receipt)
                 click('button', 'Impor baris terpilih')
-                call(SESSION, 'wait', '--fn', '!!window.cur_frm?.doc?.native_import')
+                call(SESSION, 'wait', '--fn', '!!window.cur_frm?.doc?.native_import || !!document.querySelector(".modal.show")')
+                if not evaluate('!!window.cur_frm?.doc?.native_import'):
+                    entry['native_review_message'] = evaluate('document.querySelector(".modal.show")?.innerText')
+                    private_json(RECEIPT, receipt)
+                    raise ValueError('Native Finance rejected import; inspect retained review message before continuation')
             observed = current(name); entry['native_import'] = observed['native_import']; private_json(RECEIPT, receipt)
             deadline = time.monotonic() + 180
             while observed['status'] != 'Imported' and time.monotonic() < deadline:
