@@ -106,6 +106,9 @@ def parse_review(name):
 
 
 def same_source_cell(fieldtype, current, original):
+    # JSON forms carry ISO dates; the database driver returns date objects.
+    if fieldtype == 'Date' and current is not None and original is not None:
+        return str(current) == str(original)
     # Native form validation normalizes empty Link/Data cells to an empty
     # string while stored unassigned links remain NULL. Both mean no value.
     if fieldtype in ('Data', 'Link', 'Small Text', 'Text', 'Long Text', 'Code', 'Select'):

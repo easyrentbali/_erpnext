@@ -1,5 +1,20 @@
 # Accounting deployment tooling
 
+## 1.0.28 — 2026-12-23
+
+Compare immutable Date cells by their exact ISO day across JSON strings and
+native database date objects. An isolated actual JSON roundtrip reproduced all
+nine false-positive date changes; changed days still fail. Add a regression for
+the native date/JSON boundary instead of weakening source provenance controls.
+
+## 1.0.27 — 2026-12-23
+
+For the already-cached immutable QA image, admit only checksum-verified measured
+new layers plus double measured growth and32MiBmetadata reserve,minimum64MiB.
+The full-image6GiBbudget remains the default; reject stale/uncached/mismatched
+footprints. Keep10%diskfloor and512MiBmemorymargin. Actual replacement measured
+10,783,232uncompressed bytes; no image/node cleanup or extra capacity purchase.
+
 ## 1.0.26 — 2026-12-23
 
 Treat NULL and empty strings as the same unassigned text/Link value when the

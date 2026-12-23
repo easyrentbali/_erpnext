@@ -6,6 +6,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -31,6 +32,21 @@ class Cluster:
 
 
 class HostedSafety(unittest.TestCase):
+    def test_measured_image_replacement_requires_fresh_cached_exact_source(self):
+        import copy
+        old = 'ghcr.io/easyrentbali/erpnext@sha256:' + 'a' * 64
+        node = {'status': {'images': [{'names': [old]}]}}
+        proof = {'node': NODE, 'old_image': old, 'new_image': old.replace('a' * 64, 'b' * 64),
+            'observed_at': datetime.now(timezone.utc).isoformat(), 'layers': [{'uncompressed_bytes': 10 * 1024**2}],
+            'uncompressed_bytes': 10 * 1024**2, 'required_growth_budget_bytes': 64 * 1024**2}
+        self.assertEqual(qa.reviewed_image_growth(node, proof), 64 * 1024**2)
+        self.assertEqual(qa.reviewed_image_growth(node, None), qa.QA_DISK_GROWTH_BYTES)
+        for change in [{'node': 'unapproved'}, {'old_image': 'not-cached'}, {'new_image': 'image:latest'},
+                {'observed_at': (datetime.now(timezone.utc)-timedelta(minutes=6)).isoformat()},
+                {'uncompressed_bytes': 1}, {'required_growth_budget_bytes': 1}]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                qa.reviewed_image_growth(node, {**proof, **change})
+
     def test_resume_only_scales_reviewed_retained_preseed_pod(self):
         import copy
         with tempfile.TemporaryDirectory() as directory:

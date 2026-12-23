@@ -42,11 +42,34 @@ def recovery_ready(recovery):
         raise ValueError('QA profile requires the reviewed single-replica live workloads')
 
 
-def admit(k):
+def reviewed_image_growth(node, proof):
+    """Use measured new layers only while the exact prior image is cached."""
+    if not proof:
+        return QA_DISK_GROWTH_BYTES
+    from datetime import datetime, timezone
+    import re
+    images = {name for image in node['status'].get('images', []) for name in image['names']}
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(proof['observed_at'])).total_seconds()
+    layers = proof['layers']
+    if (proof['node'] != NODE or proof['old_image'] not in images or not 0 <= age <= 300
+            or not re.fullmatch(r'ghcr\.io/easyrentbali/erpnext@sha256:[a-f0-9]{64}', proof['new_image'])
+            or not layers or len(layers) > 8):
+        raise ValueError('Fresh exact cached-image footprint required for smaller QA disk profile')
+    measured = sum(row['uncompressed_bytes'] for row in layers)
+    if any(not isinstance(row['uncompressed_bytes'], int) or row['uncompressed_bytes'] <= 0 for row in layers) or measured != proof['uncompressed_bytes'] or not 0 < measured <= 128 * 1024**2:
+        raise ValueError('Measured image growth exceeds the reviewed small replacement profile')
+    required = max(64 * 1024**2, measured * 2 + 32 * 1024**2)
+    if proof['required_growth_budget_bytes'] != required:
+        raise ValueError('Image replacement must preserve growth uncertainty and metadata reserve')
+    return required
+
+
+def admit(k, *, image_footprint=None):
     node = k.request('/api/v1/nodes/' + NODE)
     status = {row['type']: row['status'] for row in node['status']['conditions']}
     if status.get('Ready') != 'True' or any(status.get(key) != 'False' for key in ('MemoryPressure', 'DiskPressure', 'PIDPressure')):
         raise ValueError('QA node health admission failed')
+    disk_growth = reviewed_image_growth(node, image_footprint)
     reserved = {'memory': 0, 'cpu': 0}
     for pod in active_node_pods(k, NODE):
         if pod['spec'].get('nodeName') != NODE or pod['status']['phase'] in ('Succeeded', 'Failed'):
@@ -66,10 +89,10 @@ def admit(k):
         if not fs or not fs.get('capacityBytes') or 'availableBytes' not in fs:
             raise ValueError('Current node and image filesystem headroom required before QA')
         threshold = max(fs['capacityBytes'] // 10, 1024**3)
-        if fs['availableBytes'] < threshold + QA_DISK_GROWTH_BYTES:
+        if fs['availableBytes'] < threshold + disk_growth:
             raise ValueError('QA disk admission failed; preserve workloads and request a specific capacity decision')
         disk[label] = {'available_bytes': fs['availableBytes'], 'threshold_bytes': threshold,
-            'qa_growth_budget_bytes': QA_DISK_GROWTH_BYTES}
+            'qa_growth_budget_bytes': disk_growth}
     return {'node': NODE, 'free_mi': int(free / 1024**2), 'request_mi': QA_REQUEST_MI, 'reserve_mi': 512,
         'profile': 'approved-temporary-serial', 'cpu': QA_CPU, 'disk': disk}
 
