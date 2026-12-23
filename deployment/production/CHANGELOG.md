@@ -1,5 +1,14 @@
 # Accounting deployment tooling
 
+## 1.0.30 — 2026-12-23
+
+Delegate only native Bank Statement Import read/create/write to an explicitly
+selected existing Finance manager through a dedicated role. Preserve all
+other native role rules, company restrictions, unattended-job controls and
+bank-transaction permissions. Reject bots, administrators, disabled users,
+wrong databases and unexpectedly broader existing grants. Hosted QA exposed
+the stock System-Manager-only restriction; no permission bypass is added.
+
 ## 1.0.29 — 2026-12-23
 
 Apply the same exact typed comparison to the statement context and retained
