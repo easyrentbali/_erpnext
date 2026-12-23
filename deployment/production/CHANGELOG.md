@@ -1,5 +1,13 @@
 # Accounting deployment tooling
 
+## 1.0.17 — 2026-12-23
+
+Retain a guarded native Finance hosted import regression with isolated-site
+checks, per-source dispatch checkpoints, independent CSV/OCR comparison and
+exact transaction readback. Two offline boundary tests pass; the hosted case
+has not run because QA was stopped for disk admission. It is not acceptance
+evidence and must not be pointed at the live sites.
+
 ## 1.0.16 — 2026-12-23
 
 Add a native-shell demonstration mapping helper requiring explicit operator
