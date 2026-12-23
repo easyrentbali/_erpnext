@@ -98,6 +98,13 @@ def site_archive(source, config):
             target.addfile(member, original.extractfile(member) if member.isfile() else None)
         common = {'redis_cache': 'redis://127.0.0.1:6379', 'redis_queue': 'redis://127.0.0.1:6380',
             'redis_socketio': 'redis://127.0.0.1:6380', 'socketio_port': 9000, 'pause_scheduler': 1, 'mute_emails': 1}
+        # Frappe opens its site logger while connecting, before any seed can
+        # run. Empty QA directories are required even though live files are
+        # deliberately excluded from this isolated archive.
+        for name in ['logs', 'private/files', 'public/files']:
+            member = tarfile.TarInfo(SITE + '/' + name)
+            member.type = tarfile.DIRTYPE; member.mode = 0o700
+            member.uid = member.gid = 1000; target.addfile(member)
         for name, value in [(SITE + '/site_config.json', config), ('common_site_config.json', common)]:
             data = json.dumps(value).encode(); member = tarfile.TarInfo(name); member.size = len(data)
             member.uid = member.gid = 1000; member.mode = 0o600; target.addfile(member, io.BytesIO(data))

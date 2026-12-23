@@ -1,5 +1,13 @@
 # Accounting deployment tooling
 
+## 1.0.23 — 2026-12-23
+
+Include empty private QA log/upload directories before Frappe connects. The
+first seed failed before database connection; exact readback found zero fixture
+records. Preserve that evidence and continue only the same isolated operation.
+Seven focused tests verify the archive excludes live files and retains directory
+ownership and permissions.
+
 ## 1.0.22 — 2026-12-23
 
 Read active pod reservations only on the pinned accounting nodes after the

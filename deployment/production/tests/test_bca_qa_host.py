@@ -96,7 +96,12 @@ class HostedSafety(unittest.TestCase):
             config = {'db_name': DATABASE, 'pause_scheduler': 1}
             data = site_archive(source, config)
             with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-                self.assertEqual(set(tar.getnames()), {'assets/frappe.js', SITE + '/site_config.json', 'common_site_config.json'})
+                self.assertEqual(set(tar.getnames()), {'assets/frappe.js', SITE + '/site_config.json', 'common_site_config.json',
+                    SITE + '/logs', SITE + '/private/files', SITE + '/public/files'})
+                for name in ['logs', 'private/files', 'public/files']:
+                    member = tar.getmember(SITE + '/' + name)
+                    self.assertTrue(member.isdir()); self.assertEqual(member.mode, 0o700)
+                    self.assertEqual((member.uid, member.gid), (1000, 1000))
                 self.assertEqual(json.load(tar.extractfile(SITE + '/site_config.json')), config)
                 common = json.load(tar.extractfile('common_site_config.json'))
                 self.assertEqual(common['redis_queue'], 'redis://127.0.0.1:6380')
