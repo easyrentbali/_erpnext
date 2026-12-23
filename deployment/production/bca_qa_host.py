@@ -15,7 +15,7 @@ import secrets
 import tarfile
 
 from access import Kube, STATE, private_json
-from admission import quantity
+from admission import quantity, active_node_pods
 from manifests import deployment, obj, pvc, resources, service
 from cloudflare import Cloudflare
 
@@ -48,7 +48,7 @@ def admit(k):
     if status.get('Ready') != 'True' or any(status.get(key) != 'False' for key in ('MemoryPressure', 'DiskPressure', 'PIDPressure')):
         raise ValueError('QA node health admission failed')
     reserved = {'memory': 0, 'cpu': 0}
-    for pod in k.list('/api/v1/pods'):
+    for pod in active_node_pods(k, NODE):
         if pod['spec'].get('nodeName') != NODE or pod['status']['phase'] in ('Succeeded', 'Failed'):
             continue
         if pod['metadata']['namespace'] == 'accounting-erpnext' and pod['metadata'].get('labels', {}).get('app.kubernetes.io/name') == NAME:

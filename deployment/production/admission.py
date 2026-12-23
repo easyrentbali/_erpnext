@@ -1,6 +1,10 @@
 """Recheck remaining app reservations at their pinned nodes before startup."""
 from access import Kube,STATE,private_json
 import json
+from urllib.parse import urlencode
+
+def active_node_pods(k,node):
+ return k.list('/api/v1/pods?'+urlencode({'fieldSelector':'spec.nodeName='+node+',status.phase!=Failed,status.phase!=Succeeded'}))
 
 def quantity(s):
  s=str(s)
@@ -10,7 +14,8 @@ def quantity(s):
 def run():
  k=Kube()
  try:
-  nodes=k.list('/api/v1/nodes');pods=k.list('/api/v1/pods');metrics=k.request('/apis/metrics.k8s.io/v1beta1/nodes')['items'];usage={n['metadata']['name']:quantity(n['usage']['memory'])for n in metrics};admission=json.loads((STATE/'admission.private.json').read_text());out={}
+  admission=json.loads((STATE/'admission.private.json').read_text());selected={admission['candidate_placement'][app+'-app']for app in ['erpnext','odoo']};pods=[pod for name in sorted(selected)for pod in active_node_pods(k,name)]
+  nodes=k.list('/api/v1/nodes');metrics=k.request('/apis/metrics.k8s.io/v1beta1/nodes')['items'];usage={n['metadata']['name']:quantity(n['usage']['memory'])for n in metrics};out={}
   for app,cpu,mem in [('erpnext',.85,2048),('odoo',.5,1536)]:
    name=admission['candidate_placement'][app+'-app'];node=next(n for n in nodes if n['metadata']['name']==name);a=node['status']['allocatable'];reserved={'cpu':0,'memory':0};exists=False
    for pod in pods:

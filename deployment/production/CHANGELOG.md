@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.22 — 2026-12-23
+
+Read active pod reservations only on the pinned accounting nodes after the
+global all-history list exceeded its pagination bound. Preserve the existing
+page limit, pending/running reservations, unrelated namespaces and 512 MiB
+margin. A focused selector regression passes; no pod cleanup or eviction.
+
 ## 1.0.21 — 2026-12-23
 
 Permit only an unchanged retained, unseeded QA deployment to resume after
