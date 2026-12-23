@@ -128,7 +128,7 @@ def protect_review(doc, method=None):
     before = doc.get_doc_before_save()
     if not before:
         return
-    if any(doc.get(key) != before.get(key) for key in managed):
+    if any(not same_source_cell(doc.meta.get_field(key).fieldtype, doc.get(key), before.get(key)) for key in managed):
         frappe.throw('Parser and import evidence is immutable outside its workflow', frappe.PermissionError)
     old_rows = {row.name: row for row in before.rows}
     if len(doc.rows) != len(before.rows):
@@ -144,11 +144,11 @@ def protect_review(doc, method=None):
         if any(row.selected != old_rows[row.name].selected or row.ocr_confirmed != old_rows[row.name].ocr_confirmed for row in doc.rows):
             frappe.throw('Retain the accepted import selection and OCR confirmations')
         fields = [field.fieldname for field in doc.meta.fields if field.fieldtype != 'Table']
-        if any(doc.get(key) != before.get(key) for key in fields):
+        if any(not same_source_cell(doc.meta.get_field(key).fieldtype, doc.get(key), before.get(key)) for key in fields):
             frappe.throw('Imported bank sources and corrections cannot be changed')
     immutable_context = ('company', 'bank_account', 'source_file', 'format', 'number_format', 'account_number', 'period_start', 'period_end',
         'opening_balance', 'closing_balance', 'account_verified', 'unmarked_credit', 'corrections_json', 'summary_corrections_json', 'is_sample', 'genuine_evidence_reference')
-    if any(doc.get(key) != before.get(key) for key in immutable_context):
+    if any(not same_source_cell(doc.meta.get_field(key).fieldtype, doc.get(key), before.get(key)) for key in immutable_context):
         doc.status = 'Upload'; doc.review_revision = None
 
 

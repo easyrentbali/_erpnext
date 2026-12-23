@@ -1,5 +1,12 @@
 # Accounting deployment tooling
 
+## 1.0.29 — 2026-12-23
+
+Apply the same exact typed comparison to the statement context and retained
+import fields, so unchanged JSON period dates do not invalidate a reviewed
+revision. Native Finance JSON-save/rollback proves selection retains readiness,
+a changed period invalidates it and source amount tampering remains denied.
+
 ## 1.0.28 — 2026-12-23
 
 Compare immutable Date cells by their exact ISO day across JSON strings and

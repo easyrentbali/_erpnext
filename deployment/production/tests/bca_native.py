@@ -72,9 +72,13 @@ try:
         statement = review(csv_fixture(), 'csv')
         service.parse_review(statement.name); statement.reload()
         assert statement.status == 'Ready' and len(statement.rows) == 9
+        # Qualify the actual browser JSON boundary, not only same-process ORM edits.
+        revision = statement.review_revision
+        statement = frappe.get_doc(json.loads(statement.as_json()))
         for row in statement.rows:
             row.selected = 1
-        statement.save()
+        statement.save(); statement.reload()
+        assert statement.status == 'Ready' and statement.review_revision == revision
         queued = service.queue_import(statement.name); assert queued['status'] == 'Queued'
     frappe.db.commit()  # Accept one user-triggered job; only this scratch database/Redis is involved.
     worker_code = "from frappe.utils.background_jobs import start_worker;start_worker(queue='default',quiet=True,burst=True)"
