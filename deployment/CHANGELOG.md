@@ -30,3 +30,7 @@ Create the separate `_erpnext` fork from the official `develop` default and
 replay the 39 Easy Rent-authored commits as a linear, zero-behind branch. Keep
 the prior `erpnext` fork and deployed ERPNext 16 runtime unchanged. Open this
 source for review against `develop`; no runtime or database migration is implied.
+
+## Operations / 2026-12-24
+
+Suspend the ERPNext Zeabur stack with persistent zero desired replicas, retain database/sites/queue/QA storage, and document explicit manual resumption.
