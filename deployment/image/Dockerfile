@@ -12,4 +12,4 @@ RUN env/bin/pip install --no-deps -e apps/easyrent_multicompany -e apps/erpnext_
 LABEL org.easyrent.custom-app="easyrent_multicompany0.4.7" org.easyrent.indonesia-revision="4c5273d14370920f3517fa75780fa497a0787c02"
 
 ARG EASYRENT_SOURCE_COMMIT
-LABEL org.opencontainers.image.source="https://github.com/easyrentbali/erpnext" org.opencontainers.image.revision="$EASYRENT_SOURCE_COMMIT" org.easyrent.migration="zeabur-20261221"
+LABEL org.opencontainers.image.source="https://github.com/easyrentbali/_erpnext" org.opencontainers.image.revision="$EASYRENT_SOURCE_COMMIT" org.easyrent.migration="zeabur-20261221"
