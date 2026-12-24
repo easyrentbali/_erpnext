@@ -1,0 +1,665 @@
+{
+  "version": "2.0.0",
+  "topics": [
+    {
+      "id": "A01",
+      "source": [
+        "abbreviations",
+        0
+      ],
+      "example": "Akun 12013 — BCA EBM dalam COA PT EBM.",
+      "limit": "Akun adalah kategori akuntansi. Rekening bank hanya salah satu jenis akun; kode akun mengikuti COA perusahaan.",
+      "screens": {
+        "erpnext": "coa",
+        "odoo": "coa"
+      },
+      "erpnext": "Akun 12013 — BCA EBM dalam COA PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 12013 — BCA EBM dalam COA PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "G01",
+      "source": [
+        "groups",
+        0
+      ],
+      "example": "Akun 17040 — Kendaraan, kelompok aset PT EBM.",
+      "limit": "Master akun kendaraan tidak berarti setiap kendaraan sudah dibuat sebagai kartu Fixed Asset native.",
+      "screens": {
+        "erpnext": "asset-account",
+        "odoo": "asset-account"
+      },
+      "erpnext": "Akun 17040 — Kendaraan, kelompok aset PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 17040 — Kendaraan, kelompok aset PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "G02",
+      "source": [
+        "groups",
+        1
+      ],
+      "example": "Akun 21010 — Utang Usaha, kewajiban PT EBM kepada supplier.",
+      "limit": "Kewajiban mencakup tagihan vendor dan deposit refundable. Tiga saldo awal tanpa rincian pihak memakai label holding teknis.",
+      "screens": {
+        "erpnext": "liability-account",
+        "odoo": "liability-account"
+      },
+      "erpnext": "Akun 21010 — Utang Usaha, kewajiban PT EBM kepada supplier. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 21010 — Utang Usaha, kewajiban PT EBM kepada supplier. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "G03",
+      "source": [
+        "groups",
+        2
+      ],
+      "example": "Akun 31010 — Modal Disetor, kelompok ekuitas PT EBM.",
+      "limit": "Modal bukan pendapatan. Ekuitas adalah hak pemilik setelah aset dikurangi kewajiban.",
+      "screens": {
+        "erpnext": "equity-account",
+        "odoo": "equity-account"
+      },
+      "erpnext": "Akun 31010 — Modal Disetor, kelompok ekuitas PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 31010 — Modal Disetor, kelompok ekuitas PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "G04",
+      "source": [
+        "groups",
+        3
+      ],
+      "example": "Akun 41001 — Pendapatan Sewa Mobil Easy, termasuk faktur BUDI Rp360.000.",
+      "limit": "Pendapatan tidak sama dengan kas diterima. Invoice BUDI bertanggal 1 Maret; uang diterima 2 Maret 2026.",
+      "screens": {
+        "erpnext": "income-account",
+        "odoo": "income-account"
+      },
+      "erpnext": "Akun 41001 — Pendapatan Sewa Mobil Easy, termasuk faktur BUDI Rp360.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 41001 — Pendapatan Sewa Mobil Easy, termasuk faktur BUDI Rp360.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "G05",
+      "source": [
+        "groups",
+        4
+      ],
+      "example": "Akun 51007 — Biaya Sewa Kendaraan Vendor.",
+      "limit": "Beban tidak sama dengan kas dibayar; biaya vendor dapat diakui sebelum pelunasan.",
+      "screens": {
+        "erpnext": "expense-account",
+        "odoo": "expense-account"
+      },
+      "erpnext": "Akun 51007 — Biaya Sewa Kendaraan Vendor. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 51007 — Biaya Sewa Kendaraan Vendor. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A02",
+      "source": [
+        "abbreviations",
+        1
+      ],
+      "example": "Buku Besar / General Ledger PT EBM dari jurnal hasil impor.",
+      "limit": "Baca periode dan akun pada gambar. Saldo awal dengan pihak belum diketahui tetap memakai nama holding teknis.",
+      "screens": {
+        "erpnext": "gl",
+        "odoo": "gl"
+      },
+      "erpnext": "Buku Besar / General Ledger PT EBM dari jurnal hasil impor. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Buku Besar / General Ledger PT EBM dari jurnal hasil impor. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A03",
+      "source": [
+        "abbreviations",
+        2
+      ],
+      "example": "Jurnal akrual BPJS KETENAGAKERJAAN, referensi GJ000128.",
+      "limit": "Sumber menyebut BPJS dalam keterangan tetapi kolom ID pihak kosong. Pemetaan berasal dari nama master yang unik dan dicatat.",
+      "screens": {
+        "erpnext": "journal",
+        "odoo": "journal"
+      },
+      "erpnext": "Jurnal akrual BPJS KETENAGAKERJAAN, referensi GJ000128. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Jurnal akrual BPJS KETENAGAKERJAAN, referensi GJ000128. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A04",
+      "source": [
+        "abbreviations",
+        3
+      ],
+      "example": "Piutang PT EBM per customer, termasuk pelanggan yang masih memiliki saldo.",
+      "limit": "BUDI sudah lunas. Faktur VALEN GSU PI28829 masih memiliki sisa Rp29.500.000 menurut alokasi sumber.",
+      "screens": {
+        "erpnext": "ageing",
+        "odoo": "ageing"
+      },
+      "erpnext": "Piutang PT EBM per customer, termasuk pelanggan yang masih memiliki saldo. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Piutang PT EBM per customer, termasuk pelanggan yang masih memiliki saldo. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A05",
+      "source": [
+        "abbreviations",
+        4
+      ],
+      "example": "Tagihan AKI24JAM, referensi SMSESETAN42478, Rp900.000.",
+      "limit": "Tagihan ini milik PT EBM; bukan tagihan PT AIZE. AP berarti kewajiban kepada supplier.",
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "Tagihan AKI24JAM, referensi SMSESETAN42478, Rp900.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Tagihan AKI24JAM, referensi SMSESETAN42478, Rp900.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A06",
+      "source": [
+        "abbreviations",
+        5
+      ],
+      "example": "Sisi debit dan kredit jurnal akrual BPJS KETENAGAKERJAAN.",
+      "limit": "Aset/beban biasanya bertambah di debit; liabilitas/ekuitas/pendapatan di kredit. Total debit setiap jurnal sama dengan kredit.",
+      "screens": {
+        "erpnext": "journal",
+        "odoo": "journal"
+      },
+      "erpnext": "Sisi debit dan kredit jurnal akrual BPJS KETENAGAKERJAAN. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Sisi debit dan kredit jurnal akrual BPJS KETENAGAKERJAAN. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A07",
+      "source": [
+        "abbreviations",
+        6
+      ],
+      "example": "Neraca Saldo / Trial Balance PT EBM: saldo awal dan pergerakan akun.",
+      "limit": "Debit dan kredit yang seimbang belum membuktikan seluruh alur legacy atau rincian pihak sudah lengkap.",
+      "screens": {
+        "erpnext": "tb",
+        "odoo": "tb"
+      },
+      "erpnext": "Neraca Saldo / Trial Balance PT EBM: saldo awal dan pergerakan akun. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Neraca Saldo / Trial Balance PT EBM: saldo awal dan pergerakan akun. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A08",
+      "source": [
+        "abbreviations",
+        7
+      ],
+      "example": "Laba Rugi / Profit and Loss PT EBM dari ledger impor.",
+      "limit": "Laba bukan saldo bank. Modal, pinjaman, aset, deposit dan waktu pembayaran juga memengaruhi kas.",
+      "screens": {
+        "erpnext": "pnl",
+        "odoo": "pnl"
+      },
+      "erpnext": "Laba Rugi / Profit and Loss PT EBM dari ledger impor. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Laba Rugi / Profit and Loss PT EBM dari ledger impor. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A09",
+      "source": [
+        "abbreviations",
+        8
+      ],
+      "example": "Neraca / Balance Sheet PT EBM, termasuk saldo awal asli.",
+      "limit": "Saldo awal cocok dengan HISTORY Desember 2025. Cache HISTORY periode berikutnya dapat berbeda dari ledger yang dihitung ulang.",
+      "screens": {
+        "erpnext": "bs",
+        "odoo": "bs"
+      },
+      "erpnext": "Neraca / Balance Sheet PT EBM, termasuk saldo awal asli. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Neraca / Balance Sheet PT EBM, termasuk saldo awal asli. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A10",
+      "source": [
+        "abbreviations",
+        9
+      ],
+      "example": "Arus Kas / Cash Flow PT EBM menurut pemetaan akun aplikasi.",
+      "limit": "Baca metode, tanggal dan filter. GL sudah dicocokkan ke sumber; laporan ini bukan sertifikasi pajak atau rekonsiliasi bank.",
+      "screens": {
+        "erpnext": "cf",
+        "odoo": "cf"
+      },
+      "erpnext": "Arus Kas / Cash Flow PT EBM menurut pemetaan akun aplikasi. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Arus Kas / Cash Flow PT EBM menurut pemetaan akun aplikasi. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A11",
+      "source": [
+        "abbreviations",
+        10
+      ],
+      "example": "Akun 51002 — Biaya Maintenance Kendaraan.",
+      "limit": "Biaya langsung mengikuti COA sumber. Contoh ini tidak menetapkan kebijakan biaya penjualan atau pajak baru.",
+      "screens": {
+        "erpnext": "cos",
+        "odoo": "cos"
+      },
+      "erpnext": "Akun 51002 — Biaya Maintenance Kendaraan. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 51002 — Biaya Maintenance Kendaraan. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A12",
+      "source": [
+        "abbreviations",
+        11
+      ],
+      "example": "Akun 61001 — Biaya Iklan & Promosi, contoh beban operasional.",
+      "limit": "OPEX berbeda dari seluruh arus keluar bank; pembayaran aset atau pinjaman memiliki klasifikasi lain.",
+      "screens": {
+        "erpnext": "opex",
+        "odoo": "opex"
+      },
+      "erpnext": "Akun 61001 — Biaya Iklan & Promosi, contoh beban operasional. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 61001 — Biaya Iklan & Promosi, contoh beban operasional. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A13",
+      "source": [
+        "abbreviations",
+        12
+      ],
+      "example": "Akun 17040 — Kendaraan, konteks belanja aset yang digunakan selama beberapa periode.",
+      "limit": "CAPEX berbeda dari beban langsung. Akun kendaraan adalah konteks klasifikasi; kartu aset dan jadwal depresiasi Avanza belum dibuktikan.",
+      "screens": {
+        "erpnext": "asset-account",
+        "odoo": "asset-account"
+      },
+      "erpnext": "Akun 17040 — Kendaraan, konteks belanja aset yang digunakan selama beberapa periode. Periksa kelompok aset dan Company PT EBM pada ERPNext.",
+      "odoo": "Akun 17040 — Kendaraan, konteks belanja aset yang digunakan selama beberapa periode. Periksa jenis akun aset dan Company PT EBM pada Odoo."
+    },
+    {
+      "id": "A14",
+      "source": [
+        "abbreviations",
+        13
+      ],
+      "example": "Daftar Purchase Order ERPNext; status modul Purchase pada Odoo.",
+      "limit": "Arsip sumber tidak diubah menjadi PO rekaan. Purchase Odoo belum terpasang; tagihan vendor tersedia di Accounting.",
+      "screens": {
+        "erpnext": "po",
+        "odoo": "po"
+      },
+      "erpnext": "Daftar Purchase Order ERPNext; status modul Purchase pada Odoo. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Daftar Purchase Order ERPNext; status modul Purchase pada Odoo. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A15",
+      "source": [
+        "abbreviations",
+        14
+      ],
+      "example": "Konfigurasi pajak pada database baru di kedua aplikasi.",
+      "limit": "Baris pajak sumber tetap diarsipkan; tarif, pemotongan dan pelaporan pajak produksi belum disertifikasi.",
+      "screens": {
+        "erpnext": "vat",
+        "odoo": "vat"
+      },
+      "erpnext": "Konfigurasi pajak pada database baru di kedua aplikasi. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Konfigurasi pajak pada database baru di kedua aplikasi. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "A16",
+      "source": [
+        "abbreviations",
+        15
+      ],
+      "example": "Akun 23014 — Utang PPh23 dalam COA PT EBM.",
+      "limit": "WHT berarti pemotongan pajak; PPh adalah pajak penghasilan. Akun ini tidak membuktikan pemotongan atau pelaporannya sudah dilakukan.",
+      "screens": {
+        "erpnext": "withholding",
+        "odoo": "withholding"
+      },
+      "erpnext": "Akun 23014 — Utang PPh23 dalam COA PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 23014 — Utang PPh23 dalam COA PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T01",
+      "source": [
+        "terms",
+        0
+      ],
+      "example": "Faktur BUDI PI27900: Avanza L 1506 BAV, Rp360.000.",
+      "limit": "Faktur bertanggal 1 Maret 2026 dan dilunasi 2 Maret. PI31210 adalah milik CTRIP - AINNO, bukan BUDI.",
+      "screens": {
+        "erpnext": "invoice",
+        "odoo": "invoice"
+      },
+      "erpnext": "Faktur BUDI PI27900: Avanza L 1506 BAV, Rp360.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Faktur BUDI PI27900: Avanza L 1506 BAV, Rp360.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T02",
+      "source": [
+        "terms",
+        1
+      ],
+      "example": "Tagihan supplier AKI24JAM, SMSESETAN42478, Rp900.000.",
+      "limit": "Bill adalah invoice supplier yang perlu dibayar perusahaan. Dokumen sumber ini milik PT EBM.",
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "Tagihan supplier AKI24JAM, SMSESETAN42478, Rp900.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Tagihan supplier AKI24JAM, SMSESETAN42478, Rp900.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T03",
+      "source": [
+        "terms",
+        2
+      ],
+      "example": "Penerimaan BUDI Rp360.000 melalui BCA 311.",
+      "limit": "Receipt membuktikan penerimaan uang; lihat arah masuk, tanggal 2 Maret 2026 dan invoice yang dilunasi.",
+      "screens": {
+        "erpnext": "payment",
+        "odoo": "payment"
+      },
+      "erpnext": "Penerimaan BUDI Rp360.000 melalui BCA 311. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Penerimaan BUDI Rp360.000 melalui BCA 311. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T04",
+      "source": [
+        "terms",
+        3
+      ],
+      "example": "Pembayaran masuk BUDI Rp360.000, 2 Maret 2026.",
+      "limit": "Payment dapat berarti uang masuk atau keluar. Contoh ini adalah penerimaan dari customer, bukan pembayaran vendor.",
+      "screens": {
+        "erpnext": "payment",
+        "odoo": "payment"
+      },
+      "erpnext": "Pembayaran masuk BUDI Rp360.000, 2 Maret 2026. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Pembayaran masuk BUDI Rp360.000, 2 Maret 2026. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T05",
+      "source": [
+        "terms",
+        4
+      ],
+      "example": "Baris Avanza pada invoice BUDI: nilai ditagih Rp360.000.",
+      "limit": "Charge adalah jumlah ditagih. Bukti uang diterima dilihat pada dokumen pembayaran yang terpisah.",
+      "screens": {
+        "erpnext": "charge",
+        "odoo": "charge"
+      },
+      "erpnext": "Baris Avanza pada invoice BUDI: nilai ditagih Rp360.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Baris Avanza pada invoice BUDI: nilai ditagih Rp360.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T06",
+      "source": [
+        "terms",
+        5
+      ],
+      "example": "VALEN GSU PI28829: total Rp40.000.000; pembayaran Rp10.500.000.",
+      "limit": "Sisa Rp29.500.000 berasal dari alokasi sumber. BUDI pada contoh lain sudah lunas.",
+      "screens": {
+        "erpnext": "outstanding",
+        "odoo": "outstanding"
+      },
+      "erpnext": "VALEN GSU PI28829: total Rp40.000.000; pembayaran Rp10.500.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "VALEN GSU PI28829: total Rp40.000.000; pembayaran Rp10.500.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T07",
+      "source": [
+        "terms",
+        6
+      ],
+      "example": "Laporan umur piutang PT EBM dengan customer bernama asli.",
+      "limit": "Overdue berarti belum lunas setelah jatuh tempo. Periksa tanggal laporan dan jatuh tempo, bukan hanya umur invoice.",
+      "screens": {
+        "erpnext": "ageing",
+        "odoo": "ageing"
+      },
+      "erpnext": "Laporan umur piutang PT EBM dengan customer bernama asli. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Laporan umur piutang PT EBM dengan customer bernama asli. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T08",
+      "source": [
+        "terms",
+        7
+      ],
+      "example": "Penerimaan BUDI Rp360.000 tepat melunasi PI27900.",
+      "limit": "BUDI tidak kelebihan bayar dalam contoh sumber ini. Overpayment adalah penerimaan melebihi jumlah yang terutang.",
+      "screens": {
+        "erpnext": "overpayment",
+        "odoo": "overpayment"
+      },
+      "erpnext": "Penerimaan BUDI Rp360.000 tepat melunasi PI27900. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Penerimaan BUDI Rp360.000 tepat melunasi PI27900. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T09",
+      "source": [
+        "terms",
+        8
+      ],
+      "example": "Jurnal sumber dengan keterangan Refund Deposit Tamu: Deng Ruibo.",
+      "limit": "Ini pengembalian uang milik tamu lain, bukan refund BUDI. Jurnal kas keluar tidak sama dengan credit note.",
+      "screens": {
+        "erpnext": "refund",
+        "odoo": "refund"
+      },
+      "erpnext": "Jurnal sumber dengan keterangan Refund Deposit Tamu: Deng Ruibo. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Jurnal sumber dengan keterangan Refund Deposit Tamu: Deng Ruibo. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T10",
+      "source": [
+        "terms",
+        9
+      ],
+      "example": "Daftar nota kredit / retur pada database baru.",
+      "limit": "Tidak ada nota kredit BUDI yang dibuat untuk panduan ini. Credit note mengurangi tagihan tetapi tidak membuktikan kas dikembalikan.",
+      "screens": {
+        "erpnext": "credit",
+        "odoo": "credit"
+      },
+      "erpnext": "Daftar nota kredit / retur pada database baru. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Daftar nota kredit / retur pada database baru. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T11",
+      "source": [
+        "terms",
+        10
+      ],
+      "example": "Akun 21011 — Utang Deposit, liabilitas PT EBM.",
+      "limit": "Deposit refundable umumnya liabilitas, bukan pendapatan saat diterima. Saldo awal Rp49.000.000 belum memiliki rincian pihak; bukan bukti deposit BUDI.",
+      "screens": {
+        "erpnext": "deposit",
+        "odoo": "deposit"
+      },
+      "erpnext": "Akun 21011 — Utang Deposit, liabilitas PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 21011 — Utang Deposit, liabilitas PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T12",
+      "source": [
+        "terms",
+        11
+      ],
+      "example": "Layar rekonsiliasi atau mutasi bank masing-masing aplikasi.",
+      "limit": "Belum ada sinkronisasi rekening bank langsung. Referensi pembayaran dan arsip bank membantu penelusuran; daftar ini bukan bukti rekonsiliasi selesai.",
+      "screens": {
+        "erpnext": "reconciliation",
+        "odoo": "reconciliation"
+      },
+      "erpnext": "Layar rekonsiliasi atau mutasi bank masing-masing aplikasi. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Layar rekonsiliasi atau mutasi bank masing-masing aplikasi. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T13",
+      "source": [
+        "terms",
+        12
+      ],
+      "example": "Daftar mutasi bank native, sebagai tempat mencocokkan transaksi.",
+      "limit": "Riwayat kas/bank diimpor sebagai payment/jurnal; arsip REKONSI tetap tersimpan. Daftar statement kosong bukan bukti bank sudah direkonsiliasi.",
+      "screens": {
+        "erpnext": "bank",
+        "odoo": "bank"
+      },
+      "erpnext": "Daftar mutasi bank native, sebagai tempat mencocokkan transaksi. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Daftar mutasi bank native, sebagai tempat mencocokkan transaksi. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T14",
+      "source": [
+        "terms",
+        13
+      ],
+      "example": "Penerimaan BUDI Rp360.000 dialokasikan ke PI27900.",
+      "limit": "Alokasi menghubungkan uang yang diterima dengan invoice. Jangan membuat penerimaan kedua untuk transaksi sumber yang sama.",
+      "screens": {
+        "erpnext": "allocation",
+        "odoo": "allocation"
+      },
+      "erpnext": "Penerimaan BUDI Rp360.000 dialokasikan ke PI27900. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Penerimaan BUDI Rp360.000 dialokasikan ke PI27900. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T15",
+      "source": [
+        "terms",
+        14
+      ],
+      "example": "PI28829 milik VALEN GSU: sisa Rp29.500.000.",
+      "limit": "Settlement harus menyebut saldo yang dilunasi. Contoh ini belum lunas seluruhnya; invoice BUDI sudah lunas.",
+      "screens": {
+        "erpnext": "outstanding",
+        "odoo": "outstanding"
+      },
+      "erpnext": "PI28829 milik VALEN GSU: sisa Rp29.500.000. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "PI28829 milik VALEN GSU: sisa Rp29.500.000. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T16",
+      "source": [
+        "terms",
+        15
+      ],
+      "example": "GJ000128: akrual BPJS KETENAGAKERJAAN Rp1.279.200.",
+      "limit": "Biaya diakui ketika terjadi walaupun pembayaran berbeda waktu. Ini jurnal BPJS asli, bukan biaya Avanza yang dibuat untuk ilustrasi.",
+      "screens": {
+        "erpnext": "accrual",
+        "odoo": "accrual"
+      },
+      "erpnext": "GJ000128: akrual BPJS KETENAGAKERJAAN Rp1.279.200. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "GJ000128: akrual BPJS KETENAGAKERJAAN Rp1.279.200. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T17",
+      "source": [
+        "terms",
+        16
+      ],
+      "example": "Akun 15310 — Sewa Dibayar di Muka.",
+      "limit": "Prepayment adalah pembayaran sebelum barang/jasa diterima. Master akun asli ditampilkan; tidak dibuat prepayment BUDI baru.",
+      "screens": {
+        "erpnext": "prepayment",
+        "odoo": "prepayment"
+      },
+      "erpnext": "Akun 15310 — Sewa Dibayar di Muka. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 15310 — Sewa Dibayar di Muka. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T18",
+      "source": [
+        "terms",
+        17
+      ],
+      "example": "Akun 71040 — Beban Penyusutan Kendaraan.",
+      "limit": "Depresiasi membagi biaya aset sepanjang masa manfaat. Sumber ini tidak membuktikan jadwal depresiasi Avanza sudah aktif.",
+      "screens": {
+        "erpnext": "depreciation",
+        "odoo": "depreciation"
+      },
+      "erpnext": "Akun 71040 — Beban Penyusutan Kendaraan. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Akun 71040 — Beban Penyusutan Kendaraan. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T19",
+      "source": [
+        "terms",
+        18
+      ],
+      "example": "Tagihan AKI24JAM yang sudah diposting pada PT EBM.",
+      "limit": "Posted berarti dicatat di ledger; status ini tidak otomatis berarti tagihan sudah dibayar.",
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "Tagihan AKI24JAM yang sudah diposting pada PT EBM. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Tagihan AKI24JAM yang sudah diposting pada PT EBM. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T20",
+      "source": [
+        "terms",
+        19
+      ],
+      "example": "Daftar nota kredit / retur, konteks koreksi dokumen sebelumnya.",
+      "limit": "Reversal adalah entri baru yang mengimbangi entri lama. Tidak ada reversal BUDI rekaan; nota kredit dan refund kas juga berbeda.",
+      "screens": {
+        "erpnext": "credit",
+        "odoo": "credit"
+      },
+      "erpnext": "Daftar nota kredit / retur, konteks koreksi dokumen sebelumnya. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Daftar nota kredit / retur, konteks koreksi dokumen sebelumnya. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T21",
+      "source": [
+        "terms",
+        20
+      ],
+      "example": "Daftar dokumen invoice atau jurnal dan statusnya.",
+      "limit": "Tidak dibuat void BUDI. Efek pembatalan berbeda per sistem; periksa status dan ledger sebelum menyimpulkan saldo sudah dibalik.",
+      "screens": {
+        "erpnext": "void",
+        "odoo": "void"
+      },
+      "erpnext": "Daftar dokumen invoice atau jurnal dan statusnya. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Daftar dokumen invoice atau jurnal dan statusnya. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T22",
+      "source": [
+        "terms",
+        21
+      ],
+      "example": "Layar periode akuntansi / period closing pada database baru.",
+      "limit": "Tidak menyalin kunci periode trial lama. Penutupan periode sumber belum ditetapkan; Finance perlu meninjau sebelum mengunci.",
+      "screens": {
+        "erpnext": "period",
+        "odoo": "period"
+      },
+      "erpnext": "Layar periode akuntansi / period closing pada database baru. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Layar periode akuntansi / period closing pada database baru. Periksa field dan status native pada layar Odoo."
+    },
+    {
+      "id": "T23",
+      "source": [
+        "terms",
+        22
+      ],
+      "example": "Riwayat aktivitas pada invoice BUDI hasil impor.",
+      "limit": "Audit native dimulai saat impor. APPLOG dan riwayat legacy disimpan dalam arsip, bukan diklaim identik dengan audit native.",
+      "screens": {
+        "erpnext": "audit",
+        "odoo": "audit"
+      },
+      "erpnext": "Riwayat aktivitas pada invoice BUDI hasil impor. Periksa field dan status native pada layar ERPNext.",
+      "odoo": "Riwayat aktivitas pada invoice BUDI hasil impor. Periksa field dan status native pada layar Odoo."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[pre_model_sync]
+erpnext_indonesia_localization.patches.v1_3.remove_old_desktop_icon
+
+[post_model_sync]
+erpnext_indonesia_localization.patches.v1_3.migrate_temporary_rate

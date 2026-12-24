@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-22T16:52:03.184367+00:00",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "packages": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "advisories": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "advisories": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "advisories": []
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "advisories": []
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "advisories": []
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "advisories": []
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.11",
+      "advisories": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "advisories": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "advisories": []
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.16.0",
+      "advisories": []
+    }
+  ]
+}

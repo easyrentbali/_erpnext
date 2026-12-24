@@ -1,0 +1,843 @@
+{
+  "version": "1.2.0",
+  "proposal": {
+    "title": "Proposal Foxbyte - Odoo Implementation Easy Rent Bali",
+    "sha256": "4a3d0fccc4eff580ded9a2552712fb08e762ccf3aa9e590fe11e9d1043731241",
+    "pages": 10
+  },
+  "features": [
+    {
+      "id": "A01",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Chart of accounts",
+      "expected": "Reviewed chart and account mapping per company.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "accounts",
+        "observation": "Source movements reconcile across82accounts; approval of statutory opening mapping remains separate."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "accounts",
+        "observation": "Source account/move readback passes; native company accounting rules remain active."
+      }
+    },
+    {
+      "id": "A02",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Journals and IDR base currency",
+      "expected": "Separate journals and IDR bookkeeping per company.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "journals",
+        "observation": "Native journals and357 native source payments reconcile."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "journals",
+        "observation": "Native journals and357 native source payments reconcile."
+      }
+    },
+    {
+      "id": "A03",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Taxes and account mapping",
+      "expected": "Standard tax configuration approved by finance.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "tax",
+        "observation": "Offline synthetic Coretax XML passes; the native template screen is available. Real tax rates, identities and account mapping need finance approval."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "tax",
+        "observation": "Native Indonesian localization and offline Coretax pass; real tax configuration needs approval."
+      }
+    },
+    {
+      "id": "A04",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Invoices, bills and credit notes",
+      "expected": "Customer/vendor documents with native debit/credit effects.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "invoices",
+        "observation": "783 source invoices / 137 bills; synthetic refund acceptance passes."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "invoices",
+        "observation": "783 source invoices / 137 bills; synthetic refund acceptance passes."
+      }
+    },
+    {
+      "id": "A05",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Cash/bank receipts and disbursements",
+      "expected": "Native receipts, vendor payments and partial allocations.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "payments",
+        "observation": "479 source allocations; synthetic400 partial receipt leaves600 outstanding."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "payments",
+        "observation": "479 source allocations; separate synthetic partial-payment fixture leaves600 outstanding."
+      }
+    },
+    {
+      "id": "A06",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Imported statement reconciliation",
+      "expected": "Reconcile native bank transactions from an imported statement.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "banking",
+        "observation": "Synthetic statement import/payment match passes; no live bank execution."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "banking",
+        "observation": "Synthetic QIF import and reconciliation pass; no live bank feed."
+      }
+    },
+    {
+      "id": "A07",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Open receivables and payables",
+      "expected": "Review outstanding customer/vendor documents.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "ageing",
+        "observation": "179 paid / 250 partially paid matched source invoices; native AR/AP reports verified."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "ageing",
+        "observation": "179 paid / 250 partial balances; native AR/AP and allocations verified."
+      }
+    },
+    {
+      "id": "A08",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Approved opening balances",
+      "expected": "One reconciled cut-off date before production use.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "journals",
+        "observation": "Historical openings are uncertified. Imported July movements are not an approved opening balance."
+      },
+      "odoo": {
+        "status": "not_verified",
+        "screen": "journals",
+        "observation": "Historical openings are uncertified. Trial balances do not establish approved production cut-off."
+      }
+    },
+    {
+      "id": "A09",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "Balance sheet and profit/loss",
+      "expected": "Standard financial statements per company.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "statements",
+        "observation": "Native report adapters verified for source and A+C; movement trial only."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "statements",
+        "observation": "Report/company checks pass; historical opening certification remains separate."
+      }
+    },
+    {
+      "id": "A10",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "General ledger and trial balance",
+      "expected": "Trace posted movements and debit/credit totals.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "ledger",
+        "observation": "2,521 operations and IDR 8,430,991,756.11 each side independently reconcile."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "ledger",
+        "observation": "2,521 operations and IDR 8,430,991,756.11 each side independently reconcile."
+      }
+    },
+    {
+      "id": "A11",
+      "pdf_page": 3,
+      "area": "Accounting",
+      "title": "AR/AP ageing",
+      "expected": "Age receivables/payables using an explicit reporting date.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "ageing",
+        "observation": "July acceptance uses31July2026; company columns and exports verified."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "ageing",
+        "observation": "Native aged receivable/payable report/company contexts verified forJuly2026."
+      }
+    },
+    {
+      "id": "S01",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Customer and vendor masters",
+      "expected": "Maintain contacts with company access rules.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "contacts",
+        "observation": "Migrated masters and synthetic party used by native invoice/payment checks."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "contacts",
+        "observation": "Company-specific imported partners and synthetic QA partner verified."
+      }
+    },
+    {
+      "id": "S02",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Product/service masters",
+      "expected": "Maintain products, services and complete labels.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "items",
+        "observation": "986 sales / 178 purchase source item labels retained; migrated inactive items stay inactive."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "items",
+        "observation": "Complete source labels retained; inactive products are not silently reactivated."
+      }
+    },
+    {
+      "id": "S03",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "One basic pricelist per company",
+      "expected": "Configure the agreed selling rate list per legal entity.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "prices",
+        "observation": "Native Price List exists, but no approved per-company rental pricelists or Item Prices are configured."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Sales is uninstalled; proposal-specific pricelists are not configured."
+      }
+    },
+    {
+      "id": "S04",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "One discount scheme",
+      "expected": "Configure the agreed discount policy.",
+      "erpnext": {
+        "status": "available",
+        "screen": "quotation",
+        "observation": "Native quotation discount controls exist; agreed scheme/end-to-end acceptance not configured."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Sales pricing workflow is uninstalled. Accounting line discounts alone are not the proposal scheme."
+      }
+    },
+    {
+      "id": "S05",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Standard payment terms",
+      "expected": "Configure due dates and approved terms.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "terms",
+        "observation": "Native payment terms and invoice due dates exist; business term templates require approval."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "terms",
+        "observation": "Native terms and due dates exist; approved operating policy not established."
+      }
+    },
+    {
+      "id": "S06",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Quotation and sales order",
+      "expected": "Trace accepted quotation to a confirmed order.",
+      "erpnext": {
+        "status": "available",
+        "screen": "quotation",
+        "observation": "Quotation and Sales Order screens exist; both have0records and no accepted sample conversion."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "sale/sale_management modules are uninstalled."
+      }
+    },
+    {
+      "id": "S07",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Down-payment invoice",
+      "expected": "Invoice a sales advance linked to an order.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "payments",
+        "observation": "Native payment advances are supported; order-linked down-payment scenario is not accepted."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Sales advance-invoice wizard is unavailable while Sales is uninstalled."
+      }
+    },
+    {
+      "id": "S08",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Final invoice with advance deduction",
+      "expected": "Deduct the order advance on the final invoice.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "quotation",
+        "observation": "No demonstrated quotation/order/advance/final-invoice fixture."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Sales final-invoice/down-payment workflow is not installed."
+      }
+    },
+    {
+      "id": "S09",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Company-specific document templates",
+      "expected": "Logo, address and standard terms on quotations/invoices.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "company",
+        "observation": "Native company/print templates exist; approved branded documents are not signed off."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "company",
+        "observation": "Native company identity/report layout exists; approved quotation template awaits Sales setup."
+      }
+    },
+    {
+      "id": "S10",
+      "pdf_page": 3,
+      "area": "Sales",
+      "title": "Separate guarantee deposits",
+      "expected": "Separate rental security deposits from sales advances, including return procedure.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "accounts",
+        "observation": "Business account mapping and custody/refund procedure have not been approved or demonstrated."
+      },
+      "odoo": {
+        "status": "not_verified",
+        "screen": "accounts",
+        "observation": "Separate guarantee-deposit account/procedure is not configured or accepted."
+      }
+    },
+    {
+      "id": "R01",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Vehicle/unit identity and serials",
+      "expected": "Identify each rentable unit and its serial.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "stock",
+        "observation": "Generic Item/Serial No/Vehicle primitives exist; no rental-unit/serial dataset is configured."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Stock/Rental are not installed; product masters alone do not prove unit allocation."
+      }
+    },
+    {
+      "id": "R02",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Duration-based rental rates",
+      "expected": "Agreed rates by rental duration.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "No installed dedicated Rental rate/availability workflow."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Odoo Enterprise Rental (sale_renting) is absent from this Community image."
+      }
+    },
+    {
+      "id": "R03",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Turnaround buffer",
+      "expected": "Optional buffer between rental periods.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "No accepted rental turnaround/buffer rule."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Dedicated Rental workflow is absent."
+      }
+    },
+    {
+      "id": "R04",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Rental period and availability",
+      "expected": "Check period overlap and unit availability.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "No installed Rental Order or accepted overlap-prevention workflow."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Rental app/availability calendar is absent."
+      }
+    },
+    {
+      "id": "R05",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Confirm and allocate a rental",
+      "expected": "Confirm an order and allocate an available physical unit.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "Sales Order exists but is not a verified vehicle reservation/allocation system."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Rental order confirmation/allocation is absent."
+      }
+    },
+    {
+      "id": "R06",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Pickup and return",
+      "expected": "Record actual handover and return of the rented unit.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "Stock movements are not a demonstrated rental pickup/return flow."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Rental pickup/return screens are absent."
+      }
+    },
+    {
+      "id": "R07",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Extensions, lateness and billing",
+      "expected": "Test extensions/late return against agreed billing rules.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "stock",
+        "observation": "No accepted extension/late-charge workflow or agreed rules."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Rental extension/late-return workflow is absent."
+      }
+    },
+    {
+      "id": "R08",
+      "pdf_page": 4,
+      "area": "Rental booking",
+      "title": "Supporting inventory",
+      "expected": "Basic serial identity and unit movements; no full warehouse rollout.",
+      "erpnext": {
+        "status": "available",
+        "screen": "stock",
+        "observation": "ERPNext Stock screens are installed, but rental-specific inventory setup is incomplete."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Stock module is uninstalled."
+      }
+    },
+    {
+      "id": "P01",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Up to four appointment types",
+      "expected": "Durations and service/hand-over types.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "appointments",
+        "observation": "Basic Appointment doctype exists with0records; four-type service scheduling is not configured."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "appointment is uninstallable in the inspected Community image."
+      }
+    },
+    {
+      "id": "P02",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Staff/resources and business hours",
+      "expected": "Assign staff/resources and available slots.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "appointments",
+        "observation": "No configured resource-slot/service-hours acceptance."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Appointments resource booking is unavailable."
+      }
+    },
+    {
+      "id": "P03",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Location and Asia/Makassar",
+      "expected": "Set service locations and the operating timezone.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "appointments",
+        "observation": "Generic scheduling exists; proposal-specific locations/resources are unconfigured."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Appointment configuration is absent; timezone alone does not implement service booking."
+      }
+    },
+    {
+      "id": "P04",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Customer booking link and form",
+      "expected": "Native customer appointment link and questions.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "appointments",
+        "observation": "No customer-facing appointment journey demonstrated."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Public Appointments booking form is absent."
+      }
+    },
+    {
+      "id": "P05",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Confirmation and cancellation",
+      "expected": "Standard appointment confirmation/cancellation policy.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "appointments",
+        "observation": "No accepted appointment policy or end-to-end fixture."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Appointments workflow is absent."
+      }
+    },
+    {
+      "id": "P06",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Email reminders",
+      "expected": "Available native appointment reminders.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "appointments",
+        "observation": "Production email remains disabled; no live reminder acceptance."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Appointments is absent and automatic outbound email remains disabled."
+      }
+    },
+    {
+      "id": "P07",
+      "pdf_page": 4,
+      "area": "Appointments",
+      "title": "Manual rental-to-appointment reference",
+      "expected": "Operators link schedules through order references; no custom sync.",
+      "erpnext": {
+        "status": "missing",
+        "screen": "appointments",
+        "observation": "No complete Rental/Appointment pair to demonstrate the manual procedure."
+      },
+      "odoo": {
+        "status": "missing",
+        "screen": "modules",
+        "observation": "Rental and Appointments are absent; no paired workflow."
+      }
+    },
+    {
+      "id": "M01",
+      "pdf_page": 5,
+      "area": "Multi-company",
+      "title": "Company access and document identity",
+      "expected": "Separate user permissions, accounts, journals and entity identity.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "company",
+        "observation": "Administrator/operator/restricted native checks pass; restricted user seesA+C only."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "company",
+        "observation": "Native company permissions and separate journals pass; restricted IDs2+4 only."
+      }
+    },
+    {
+      "id": "M02",
+      "pdf_page": 5,
+      "area": "Multi-company",
+      "title": "Shared customer/product policy",
+      "expected": "Agree which masters are shared and verify per-company accounts/taxes.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "contacts",
+        "observation": "Native sharing/isolation controls exist; business sharing matrix is not approved."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "contacts",
+        "observation": "Source masters are company-specific; sharing policy and per-company property review remain."
+      }
+    },
+    {
+      "id": "M03",
+      "pdf_page": 5,
+      "area": "Multi-company",
+      "title": "Invoice creates counterpart draft bill",
+      "expected": "Post companyB invoice and create linked companyA draft bill for review.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "intercompany-auto-draft",
+        "observation": "Enabled QA B→A pair: posting one B invoice automatically creates one linked A draft, with no second entry or Create action. Native Finance browser test and duplicate/rollback/company-permission checks pass. Initial scope: positive untaxed services in the shared base currency; Finance A posts separately."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "intercompany-auto-draft",
+        "observation": "Installed Easy Rent Intercompany Drafts: posting one B invoice automatically creates one linked A draft. Native Finance browser test and duplicate/rollback/company-permission checks pass. Enabled only for QA B→A; positive untaxed base-currency services. Finance A posts separately. The native possible-duplicate banner reflects distinct QA cases sharing vendor/date/amount; exact source IDs confirm one generated bill per invoice."
+      }
+    },
+    {
+      "id": "M04",
+      "pdf_page": 5,
+      "area": "Multi-company",
+      "title": "Compare intercompany AR/AP",
+      "expected": "Compare both entities at one date and trace differences by document.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "intercompany-auto-posted",
+        "observation": "Automatic QA pair verified16December: B receivable and A payable both IDR1,000,000 after A-company restricted Finance approves the bill. A draft has zero posted ledger effect; native source access remains restricted. Linked documents trace both sides; source cancellation/reset blocked until counterpart resolved. No formal elimination."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "intercompany-auto-posted",
+        "observation": "Automatic QA pair verified16December: B receivable and A payable both IDR1,000,000 after A-company restricted Finance approves the bill. A draft has zero posted ledger effect; native source access remains restricted. Linked documents trace both sides; source cancellation/reset blocked until counterpart resolved. No formal elimination."
+      }
+    },
+    {
+      "id": "M05",
+      "pdf_page": 5,
+      "area": "Multi-company",
+      "title": "One or selected-company reports",
+      "expected": "Permission-aware single/multiple-company reports; no formal elimination.",
+      "erpnext": {
+        "status": "verified",
+        "screen": "multi",
+        "observation": "Viewing/posting split; source and A+C report/export/permission tests pass."
+      },
+      "odoo": {
+        "status": "verified",
+        "screen": "multi",
+        "observation": "Native company selection with seven report families verified; no eliminations."
+      }
+    },
+    {
+      "id": "D01",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "One production DB; up to five internal users",
+      "expected": "Agree legal entities, staff access and UAT environment.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "company",
+        "observation": "This is a sandbox, with1real source company and3synthetic QA companies; no production cutover."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "company",
+        "observation": "This is a sandbox; production and approved user/licensing plan remain separate."
+      }
+    },
+    {
+      "id": "D02",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "500 contacts /100 combined masters",
+      "expected": "Proposal-wide data-volume assumptions for contacts/products/units.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "items",
+        "observation": "Actual historical source volume follows the uploaded GDB, not the proposal cap."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "items",
+        "observation": "Actual GDB import is a separate migration trial; proposal caps are not acceptance of completeness."
+      }
+    },
+    {
+      "id": "D03",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "Opening cut-off and200open documents",
+      "expected": "Agree one opening date and avoid duplicate open balances.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": "ageing",
+        "observation": "Source July is verified; opening balance certification and final open-document cutover remain."
+      },
+      "odoo": {
+        "status": "not_verified",
+        "screen": "ageing",
+        "observation": "Same limitation: historical trial is not approved opening cutover."
+      }
+    },
+    {
+      "id": "D04",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "Two bank accounts and one cash per company",
+      "expected": "Proposed configuration limit; direct bank sync excluded.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "banking",
+        "observation": "Source trial preserves more bank accounts; business target scope is not reduced to the proposal cap."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "banking",
+        "observation": "Imported source journals are preserved; bank-count limit is a proposal assumption."
+      }
+    },
+    {
+      "id": "D05",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "One trial import and one correction/final import",
+      "expected": "Client supplies cleaned data and approves migration.",
+      "erpnext": {
+        "status": "partial",
+        "screen": "ledger",
+        "observation": "Trial import and independent source reconciliation delivered; final production approval not completed."
+      },
+      "odoo": {
+        "status": "partial",
+        "screen": "ledger",
+        "observation": "Trial import verified; no approved final production cutover."
+      }
+    },
+    {
+      "id": "D06",
+      "pdf_page": 6,
+      "area": "Delivery conditions",
+      "title": "Training, UAT and support",
+      "expected": "Three2-hour training sessions, twoUATcycles and14days post-live support.",
+      "erpnext": {
+        "status": "not_verified",
+        "screen": null,
+        "observation": "A feature guide and automated checks do not certify human training/UAT or a support contract."
+      },
+      "odoo": {
+        "status": "not_verified",
+        "screen": null,
+        "observation": "Commercial vendor delivery obligations are not installed application functions."
+      }
+    },
+    {
+      "id": "X01",
+      "pdf_page": 10,
+      "area": "Proposal exclusions",
+      "title": "External integrations and custom operations",
+      "expected": "Full rental website/eCommerce, payment gateway, WhatsApp, GPS/API, dispatch, inspections, Fleet maintenance and full warehousing are excluded.",
+      "erpnext": {
+        "status": "excluded",
+        "screen": null,
+        "observation": "Outside the proposal baseline; no external/live integration is asserted."
+      },
+      "odoo": {
+        "status": "excluded",
+        "screen": null,
+        "observation": "Outside the proposal baseline; integrations require separately agreed scope/cost."
+      }
+    },
+    {
+      "id": "X02",
+      "pdf_page": 10,
+      "area": "Proposal exclusions",
+      "title": "Statutory/consolidation and old books",
+      "expected": "Full historical cleanup, audit/tax filing, formal consolidation and automatic eliminations are excluded.",
+      "erpnext": {
+        "status": "excluded",
+        "screen": null,
+        "observation": "Movement trial is not statutory certification; no formal consolidation/eliminations."
+      },
+      "odoo": {
+        "status": "excluded",
+        "screen": null,
+        "observation": "Community reports do not establish statutory consolidation or tax filing."
+      }
+    }
+  ]
+}

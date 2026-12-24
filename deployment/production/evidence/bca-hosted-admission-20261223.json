@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-12-22T21:24:38.893732+00:00",
+  "status": "blocked",
+  "operation": "prepare isolated ERPNext hosted BCA QA",
+  "gate": "Cluster capacity admission failed before checkpoint/schema/pod creation",
+  "requested_memory_mi": 1920,
+  "safety_margin_mi": 512,
+  "requested_cpu": 0.85,
+  "unit_tests_passed": 3,
+  "python_compile": "passed",
+  "live_mutations": false,
+  "hosted_acceptance": false,
+  "offline_native_cases": 24,
+  "next_action": "Await user decision on a smaller temporary QA profile;do not lower admission silently or evict unrelated workloads",
+  "private_source_persistence": "Separate Retain PVC;never mount live sites"
+}

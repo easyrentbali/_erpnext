@@ -1,0 +1,64 @@
+{
+  "doctype": "Workspace",
+  "name": "Easy Rent Finance",
+  "label": "Easy Rent Finance",
+  "title": "Easy Rent Finance",
+  "module": "Easy Rent Finance",
+  "public": 1,
+  "icon": "accounting",
+  "links": [
+    {
+      "type": "Card Break",
+      "label": "Multi-company reports"
+    },
+    {
+      "type": "Link",
+      "link_type": "Page",
+      "label": "Company Accounting",
+      "link_to": "erb-company-accounting"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "General Ledger",
+      "link_to": "ERB Multi Company General Ledger"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Trial Balance",
+      "link_to": "ERB Multi Company Trial Balance"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Balance Sheet",
+      "link_to": "ERB Multi Company Balance Sheet"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Profit and Loss Statement",
+      "link_to": "ERB Multi Company Profit and Loss Statement"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Cash Flow",
+      "link_to": "ERB Multi Company Cash Flow"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Accounts Receivable",
+      "link_to": "ERB Multi Company Accounts Receivable"
+    },
+    {
+      "type": "Link",
+      "link_type": "Report",
+      "label": "Accounts Payable",
+      "link_to": "ERB Multi Company Accounts Payable"
+    }
+  ],
+  "content": "[{\"id\": \"finance-heading\", \"type\": \"header\", \"data\": {\"text\": \"Easy Rent Finance\", \"col\": 12}}, {\"id\": \"finance-reports\", \"type\": \"card\", \"data\": {\"card_name\": \"Multi-company reports\", \"col\": 12}}]"
+}

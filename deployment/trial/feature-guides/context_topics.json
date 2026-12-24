@@ -1,0 +1,881 @@
+{
+  "version": "1.0.0",
+  "topics": [
+    {
+      "id": "A01",
+      "source": [
+        "abbreviations",
+        0
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "coa",
+        "odoo": "coa"
+      },
+      "erpnext": "Company dan Tipe Akun pada QA Bank, satu anggota COA.",
+      "odoo": "Kode QA100, nama QA Bank dan Jenis akun.",
+      "limit": "Master akun; bukan transaksi.",
+      "sentence": 0
+    },
+    {
+      "id": "G01",
+      "source": [
+        "groups",
+        0
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "asset-account",
+        "odoo": "asset-account"
+      },
+      "erpnext": "Akun QA Fixed Assets: root Asset / Aset.",
+      "odoo": "Akun QA Fixed Asset: tipe Aset Tetap.",
+      "limit": "Klasifikasi aset; tidak membuktikan kendaraan produksi.",
+      "sentence": null
+    },
+    {
+      "id": "G02",
+      "source": [
+        "groups",
+        1
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "liability-account",
+        "odoo": "liability-account"
+      },
+      "erpnext": "Creditors: akun Payable / Utang di QA A.",
+      "odoo": "QA Payable: tipe Utang.",
+      "limit": "Saldo utang berasal dari tagihan yang diposting.",
+      "sentence": null
+    },
+    {
+      "id": "G03",
+      "source": [
+        "groups",
+        2
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "equity-account",
+        "odoo": "equity-account"
+      },
+      "erpnext": "Capital Stock: root Equity dan tipe Equity.",
+      "odoo": "Authorized Capital: tipe Ekuitas.",
+      "limit": "Klasifikasi modal; bukan saldo kas.",
+      "sentence": null
+    },
+    {
+      "id": "G04",
+      "source": [
+        "groups",
+        3
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "income-account",
+        "odoo": "income-account"
+      },
+      "erpnext": "Interest on Fixed Deposits: root Income / pendapatan.",
+      "odoo": "QA Revenue: tipe Pendapatan.",
+      "limit": "Contoh kategori pendapatan; akun bunga bukan akun rental.",
+      "sentence": 7
+    },
+    {
+      "id": "G05",
+      "source": [
+        "groups",
+        4
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "expense-account",
+        "odoo": "expense-account"
+      },
+      "erpnext": "QA Intercompany Vehicle Rental Expense: root Expense.",
+      "odoo": "QA Intercompany Vehicle Rental Expense: tipe Beban.",
+      "limit": "Beban internal berbeda dari pembayaran bank.",
+      "sentence": null
+    },
+    {
+      "id": "A02",
+      "source": [
+        "abbreviations",
+        1
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "gl",
+        "odoo": "gl"
+      },
+      "erpnext": "GL QA A untuk Juli 2026: voucher, debit dan kredit.",
+      "odoo": "General Ledger: akun, saldo dan item yang diposting.",
+      "limit": "Periode masing-masing terlihat pada gambar; bukan pembandingan saldo lintas periode.",
+      "sentence": null
+    },
+    {
+      "id": "A03",
+      "source": [
+        "abbreviations",
+        2
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "journal",
+        "odoo": "journal"
+      },
+      "erpnext": "Jurnal penyusutan QA: akun debit-kredit dan status.",
+      "odoo": "Jurnal QAG/2026/07/0001: item jurnal dan status.",
+      "limit": "Total entri harus seimbang. Jurnal manual bukan seluruh GL.",
+      "sentence": 8
+    },
+    {
+      "id": "A04",
+      "source": [
+        "abbreviations",
+        3
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "ageing",
+        "odoo": "ageing"
+      },
+      "erpnext": "Accounts Receivable: customer, jatuh tempo dan kelompok umur.",
+      "odoo": "Aged Receivable: piutang dan ageing pelanggan.",
+      "limit": "Umur piutang membantu memisahkan belum jatuh tempo dan overdue.",
+      "sentence": null
+    },
+    {
+      "id": "A05",
+      "source": [
+        "abbreviations",
+        4
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "ACC-PINV-2026-00142: Vendor B dan Company QA A.",
+      "odoo": "BILL/2026/12/0004: Vendor B dan Company QA A.",
+      "limit": "Kewajiban internal Rp1.250.000 sudah diposting, belum dibayar.",
+      "sentence": null
+    },
+    {
+      "id": "A06",
+      "source": [
+        "abbreviations",
+        5
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "journal",
+        "odoo": "journal"
+      },
+      "erpnext": "Jurnal penyusutan QA: akun debit-kredit dan status.",
+      "odoo": "Jurnal QAG/2026/07/0001: item jurnal dan status.",
+      "limit": "Total entri harus seimbang. Jurnal manual bukan seluruh GL.",
+      "sentence": null
+    },
+    {
+      "id": "A07",
+      "source": [
+        "abbreviations",
+        6
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "tb",
+        "odoo": "tb"
+      },
+      "erpnext": "Trial Balance QA A: saldo awal, pergerakan dan akhir.",
+      "odoo": "Trial Balance QA A: debit dan kredit.",
+      "limit": "Seimbang belum menjamin tidak ada salah akun atau transaksi hilang.",
+      "sentence": null
+    },
+    {
+      "id": "A08",
+      "source": [
+        "abbreviations",
+        7
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "pnl",
+        "odoo": "pnl"
+      },
+      "erpnext": "Profit and Loss QA A: pendapatan, beban dan laba.",
+      "odoo": "Profit and Loss QA A: Revenue, Expenses dan Laba Bersih.",
+      "limit": "Revenue != cash received; expense != cash paid; profit != bank balance.",
+      "sentence": null
+    },
+    {
+      "id": "A09",
+      "source": [
+        "abbreviations",
+        8
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bs",
+        "odoo": "bs"
+      },
+      "erpnext": "Balance Sheet QA A: aset, liabilitas dan ekuitas.",
+      "odoo": "Balance Sheet QA A: Assets, Liabilities and Equity.",
+      "limit": "Neraca adalah posisi pada tanggal laporan, bukan arus kas selama periode.",
+      "sentence": null
+    },
+    {
+      "id": "A10",
+      "source": [
+        "abbreviations",
+        9
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "cf",
+        "odoo": "cf"
+      },
+      "erpnext": "Cash Flow QA A: arus operasi, investasi dan pendanaan.",
+      "odoo": "Cash Flow QA A: saldo awal, arus dan saldo akhir.",
+      "limit": "Laporan bergantung pada pemetaan akun dan kelengkapan sumber.",
+      "sentence": null
+    },
+    {
+      "id": "A11",
+      "source": [
+        "abbreviations",
+        10
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "cos",
+        "odoo": "cos"
+      },
+      "erpnext": "Cost of Goods Sold: tipe Cost of Goods Sold.",
+      "odoo": "Cost of Goods Sold: tipe Biaya Pendapatan.",
+      "limit": "Pilih biaya langsung jasa sesuai kebijakan Finance.",
+      "sentence": null
+    },
+    {
+      "id": "A12",
+      "source": [
+        "abbreviations",
+        11
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "opex",
+        "odoo": "opex"
+      },
+      "erpnext": "Administrative Expenses: kelompok beban administrasi.",
+      "odoo": "Employee Overtime Pay: contoh akun beban operasional.",
+      "limit": "Tidak semua OPEX harus berada pada akun yang sama.",
+      "sentence": null
+    },
+    {
+      "id": "A13",
+      "source": [
+        "abbreviations",
+        12
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "depreciation",
+        "odoo": "depreciation"
+      },
+      "erpnext": "Synthetic QA Equipment: biaya aset dan jadwal penyusutan.",
+      "odoo": "Synthetic QA Equipment: nilai dan depreciation board.",
+      "limit": "Contoh aset QA, bukan data kendaraan produksi.",
+      "sentence": null
+    },
+    {
+      "id": "A14",
+      "source": [
+        "abbreviations",
+        13
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "po",
+        "odoo": "po"
+      },
+      "erpnext": "Purchase Order: daftar pesanan pembelian; QA belum punya PO.",
+      "odoo": "Aplikasi: status modul Purchase pada trial.",
+      "limit": "Odoo Purchase belum terpasang. Tampilan gap bukan PO yang selesai atau faktur vendor.",
+      "sentence": null
+    },
+    {
+      "id": "A15",
+      "source": [
+        "abbreviations",
+        14
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "vat",
+        "odoo": "vat"
+      },
+      "erpnext": "Sales Tax - QAA: tabel tarif dan akun pajak.",
+      "odoo": "Synthetic QA VAT 12: definisi pajak QA.",
+      "limit": "Tarif dalam contoh QA bukan rekomendasi tarif transaksi Budi atau sertifikasi pajak.",
+      "sentence": null
+    },
+    {
+      "id": "A16",
+      "source": [
+        "abbreviations",
+        15
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "withholding",
+        "odoo": "withholding"
+      },
+      "erpnext": "Duties and Taxes: kelompok kewajiban pajak.",
+      "odoo": "Tax Payable PPh 23: kategori utang pajak.",
+      "limit": "Jenis akun tidak membuktikan perhitungan/pelaporan PPh sudah benar.",
+      "sentence": null
+    },
+    {
+      "id": "T01",
+      "source": [
+        "terms",
+        0
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "invoice",
+        "odoo": "invoice"
+      },
+      "erpnext": "ACC-SINV-2026-00788: pelanggan QA, status dan nominal.",
+      "odoo": "QAS/2026/00003: pelanggan QA, status dan nominal.",
+      "limit": "Faktur pembayaran sebagian QA; bukan Budi/31210.",
+      "sentence": null
+    },
+    {
+      "id": "T02",
+      "source": [
+        "terms",
+        1
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "ACC-PINV-2026-00142: Vendor B dan Company QA A.",
+      "odoo": "BILL/2026/12/0004: Vendor B dan Company QA A.",
+      "limit": "Kewajiban internal Rp1.250.000 sudah diposting, belum dibayar.",
+      "sentence": null
+    },
+    {
+      "id": "T03",
+      "source": [
+        "terms",
+        2
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "payment",
+        "odoo": "payment"
+      },
+      "erpnext": "ACC-PAY-2026-00358: jenis Receive, pihak dan akun bank.",
+      "odoo": "PQAB/2026/00001: pembayaran inbound QA.",
+      "limit": "Arah uang perlu dibaca; bukan setiap Payment berarti uang keluar.",
+      "sentence": null
+    },
+    {
+      "id": "T04",
+      "source": [
+        "terms",
+        3
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "payment",
+        "odoo": "payment"
+      },
+      "erpnext": "ACC-PAY-2026-00358: jenis Receive, pihak dan akun bank.",
+      "odoo": "PQAB/2026/00001: pembayaran inbound QA.",
+      "limit": "Arah uang perlu dibaca; bukan setiap Payment berarti uang keluar.",
+      "sentence": null
+    },
+    {
+      "id": "T05",
+      "source": [
+        "terms",
+        4
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "charge",
+        "odoo": "charge"
+      },
+      "erpnext": "Tabel Items dan jumlah tagihan pada faktur QA.",
+      "odoo": "Baris faktur dan subtotal pada QAS/2026/00003.",
+      "limit": "Charge adalah jumlah ditagihkan, bukan bukti kas diterima.",
+      "sentence": null
+    },
+    {
+      "id": "T06",
+      "source": [
+        "terms",
+        5
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "outstanding",
+        "odoo": "outstanding"
+      },
+      "erpnext": "Bagian Outstanding Amount pada faktur QA.",
+      "odoo": "Amount due / sisa pembayaran pada QAS/2026/00003.",
+      "limit": "Sisa Rp600 dan jatuh tempo Juli 2026. Outstanding dan overdue adalah dua konsep terkait.",
+      "sentence": 1
+    },
+    {
+      "id": "T07",
+      "source": [
+        "terms",
+        6
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "ageing",
+        "odoo": "ageing"
+      },
+      "erpnext": "Accounts Receivable: customer, jatuh tempo dan kelompok umur.",
+      "odoo": "Aged Receivable: piutang dan ageing pelanggan.",
+      "limit": "Umur piutang membantu memisahkan belum jatuh tempo dan overdue.",
+      "sentence": null
+    },
+    {
+      "id": "T08",
+      "source": [
+        "terms",
+        7
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "overpayment",
+        "odoo": "overpayment"
+      },
+      "erpnext": "Unallocated Amount pada penerimaan Rp400; nilai saat ini nol.",
+      "odoo": "Pembayaran QA inbound Rp400, dicocokkan dengan residual faktur terkait.",
+      "limit": "ERP menunjukkan unallocated amount nol. Pembayaran Odoo yang ditampilkan Rp400 sudah terhubung ke faktur; tidak ada kelebihan bayar pada contoh ini. Jangan mengakuinya sebagai pendapatan tambahan.",
+      "sentence": null
+    },
+    {
+      "id": "T09",
+      "source": [
+        "terms",
+        8
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "refund",
+        "odoo": "refund"
+      },
+      "erpnext": "Daftar Payment Entry, filter jenis Pay: tempat menelusuri pengembalian kas keluar.",
+      "odoo": "Daftar pembayaran keluar: konteks untuk refund uang, berbeda dari nota kredit.",
+      "limit": "Tidak ada refund kas keluar QA yang sesuai. Daftar kosong pada konteks ini tidak membuktikan jaminan Budi sudah dikembalikan.",
+      "sentence": 6
+    },
+    {
+      "id": "T10",
+      "source": [
+        "terms",
+        9
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "credit",
+        "odoo": "credit"
+      },
+      "erpnext": "ACC-SINV-2026-00787: faktur return / credit note yang sudah ada.",
+      "odoo": "RQAS/2026/00001: nota kredit pelanggan yang sudah diposting.",
+      "limit": "Mengurangi tagihan; nota kredit sendiri bukan bukti refund bank.",
+      "sentence": null
+    },
+    {
+      "id": "T11",
+      "source": [
+        "terms",
+        10
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "deposit",
+        "odoo": "deposit"
+      },
+      "erpnext": "Customer Advances: root Liability, contoh konteks uang muka.",
+      "odoo": "Customer Deposit: tipe Liabilitas Jangka Pendek.",
+      "limit": "ERP belum punya akun khusus jaminan refundable yang diuji. Uang muka sewa tidak otomatis sama dengan jaminan.",
+      "sentence": null
+    },
+    {
+      "id": "T12",
+      "source": [
+        "terms",
+        11
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "reconciliation",
+        "odoo": "reconciliation"
+      },
+      "erpnext": "Mutasi bank QA: tautan pembayaran dan status pencocokan.",
+      "odoo": "Bank Reconciliation Report: ringkasan untuk pemeriksaan rekonsiliasi.",
+      "limit": "ERP menunjukkan mutasi terkait penerimaan; Odoo menunjukkan laporan rekonsiliasi. Laporan dapat dibuka tanpa membuktikan semua mutasi cocok.",
+      "sentence": 4
+    },
+    {
+      "id": "T13",
+      "source": [
+        "terms",
+        12
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bank",
+        "odoo": "bank"
+      },
+      "erpnext": "Bank Transaction: mutasi bank dan status rekonsiliasi.",
+      "odoo": "Bank Statements: rekening koran QA.",
+      "limit": "Satu mutasi bank bisa terkait penerimaan yang sudah dicatat; jangan duplikasi.",
+      "sentence": 3
+    },
+    {
+      "id": "T14",
+      "source": [
+        "terms",
+        13
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "allocation",
+        "odoo": "allocation"
+      },
+      "erpnext": "Bagian References: faktur rujukan dan allocated amount.",
+      "odoo": "Faktur QAS/2026/00003: informasi pembayaran dan residual.",
+      "limit": "Penerimaan Rp400 mengurangi faktur Rp1.000 menjadi Rp600; cari transaksi yang sudah ada.",
+      "sentence": 2
+    },
+    {
+      "id": "T15",
+      "source": [
+        "terms",
+        14
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "outstanding",
+        "odoo": "outstanding"
+      },
+      "erpnext": "Bagian Outstanding Amount pada faktur QA.",
+      "odoo": "Amount due / sisa pembayaran pada QAS/2026/00003.",
+      "limit": "Sisa Rp600 dan jatuh tempo Juli 2026. Outstanding dan overdue adalah dua konsep terkait.",
+      "sentence": null
+    },
+    {
+      "id": "T16",
+      "source": [
+        "terms",
+        15
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "Tagihan ACC-PINV-2026-00142: beban dan utang diakui, belum dibayar.",
+      "odoo": "BILL/2026/12/0004: beban dan utang diakui, belum dibayar.",
+      "limit": "Gambar memakai tagihan penggunaan kendaraan yang sudah diposting tanpa pembayaran. Akrual perbaikan pada kalimat adalah ilustrasi; tidak dibuat jurnal bengkel baru.",
+      "sentence": 5
+    },
+    {
+      "id": "T17",
+      "source": [
+        "terms",
+        16
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "prepayment",
+        "odoo": "prepayment"
+      },
+      "erpnext": "Prepaid Expenses: root Asset.",
+      "odoo": "Prepaid Expense: tipe Aset Lancar.",
+      "limit": "Master kategori pembayaran di muka; belum ada transaksi prepayment khusus untuk contoh ini.",
+      "sentence": null
+    },
+    {
+      "id": "T18",
+      "source": [
+        "terms",
+        17
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "depreciation",
+        "odoo": "depreciation"
+      },
+      "erpnext": "Synthetic QA Equipment: biaya aset dan jadwal penyusutan.",
+      "odoo": "Synthetic QA Equipment: nilai dan depreciation board.",
+      "limit": "Contoh aset QA, bukan data kendaraan produksi.",
+      "sentence": null
+    },
+    {
+      "id": "T19",
+      "source": [
+        "terms",
+        18
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "bill",
+        "odoo": "bill"
+      },
+      "erpnext": "ACC-PINV-2026-00142: Vendor B dan Company QA A.",
+      "odoo": "BILL/2026/12/0004: Vendor B dan Company QA A.",
+      "limit": "Kewajiban internal Rp1.250.000 sudah diposting, belum dibayar.",
+      "sentence": null
+    },
+    {
+      "id": "T20",
+      "source": [
+        "terms",
+        19
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "credit",
+        "odoo": "credit"
+      },
+      "erpnext": "ACC-SINV-2026-00787: faktur return / credit note yang sudah ada.",
+      "odoo": "RQAS/2026/00001: nota kredit pelanggan yang sudah diposting.",
+      "limit": "Gambar menunjukkan nota kredit/return yang mengimbangi faktur. Reversal jurnal manual adalah mekanisme lain; tidak dijalankan untuk dokumen ini.",
+      "sentence": null
+    },
+    {
+      "id": "T21",
+      "source": [
+        "terms",
+        20
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "void",
+        "odoo": "void"
+      },
+      "erpnext": "Daftar Sales Invoice dibatasi dokumen Cancelled.",
+      "odoo": "Daftar Journal Entries: baca status dokumen.",
+      "limit": "ERP tidak memiliki faktur Cancelled pada konteks ini. Odoo menunjukkan daftar status yang ada, bukan contoh void selesai. Periksa GL sebelum menyimpulkan saldo dibalik.",
+      "sentence": null
+    },
+    {
+      "id": "T22",
+      "source": [
+        "terms",
+        21
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "period",
+        "odoo": "period"
+      },
+      "erpnext": "QA Closed June: tanggal periode dan pembatasan dokumen.",
+      "odoo": "Period Closing: daftar checklist penutupan bulan; masih kosong pada QA.",
+      "limit": "ERP menunjukkan periode Juni QA yang dibatasi. Odoo menunjukkan daftar checklist kosong; bukan bukti seluruh pemeriksaan atau closing telah selesai.",
+      "sentence": 9
+    },
+    {
+      "id": "T23",
+      "source": [
+        "terms",
+        22
+      ],
+      "title": null,
+      "screens": {
+        "erpnext": "audit",
+        "odoo": "audit"
+      },
+      "erpnext": "Bagian Activities pada faktur yang sudah ada.",
+      "odoo": "Chatter / jejak pesan pada faktur yang sudah ada.",
+      "limit": "Tangkapan riwayat bukan sertifikasi seluruh audit trail atau kontrol akses.",
+      "sentence": null
+    }
+  ],
+  "contexts": {
+    "coa": [
+      "Company dan Tipe Akun pada QA Bank, satu anggota COA.",
+      "Kode QA100, nama QA Bank dan Jenis akun.",
+      "Master akun; bukan transaksi."
+    ],
+    "asset-account": [
+      "Akun QA Fixed Assets: root Asset / Aset.",
+      "Akun QA Fixed Asset: tipe Aset Tetap.",
+      "Klasifikasi aset; tidak membuktikan kendaraan produksi."
+    ],
+    "liability-account": [
+      "Creditors: akun Payable / Utang di QA A.",
+      "QA Payable: tipe Utang.",
+      "Saldo utang berasal dari tagihan yang diposting."
+    ],
+    "equity-account": [
+      "Capital Stock: root Equity dan tipe Equity.",
+      "Authorized Capital: tipe Ekuitas.",
+      "Klasifikasi modal; bukan saldo kas."
+    ],
+    "income-account": [
+      "Interest on Fixed Deposits: root Income / pendapatan.",
+      "QA Revenue: tipe Pendapatan.",
+      "Contoh kategori pendapatan; akun bunga bukan akun rental."
+    ],
+    "expense-account": [
+      "QA Intercompany Vehicle Rental Expense: root Expense.",
+      "QA Intercompany Vehicle Rental Expense: tipe Beban.",
+      "Beban internal berbeda dari pembayaran bank."
+    ],
+    "cos": [
+      "Cost of Goods Sold: tipe Cost of Goods Sold.",
+      "Cost of Goods Sold: tipe Biaya Pendapatan.",
+      "Pilih biaya langsung jasa sesuai kebijakan Finance."
+    ],
+    "opex": [
+      "Administrative Expenses: kelompok beban administrasi.",
+      "Employee Overtime Pay: contoh akun beban operasional.",
+      "Tidak semua OPEX harus berada pada akun yang sama."
+    ],
+    "deposit": [
+      "Customer Advances: root Liability, contoh konteks uang muka.",
+      "Customer Deposit: tipe Liabilitas Jangka Pendek.",
+      "ERP belum punya akun khusus jaminan refundable yang diuji. Uang muka sewa tidak otomatis sama dengan jaminan."
+    ],
+    "prepayment": [
+      "Prepaid Expenses: root Asset.",
+      "Prepaid Expense: tipe Aset Lancar.",
+      "Master kategori pembayaran di muka; belum ada transaksi prepayment khusus untuk contoh ini."
+    ],
+    "withholding": [
+      "Duties and Taxes: kelompok kewajiban pajak.",
+      "Tax Payable PPh 23: kategori utang pajak.",
+      "Jenis akun tidak membuktikan perhitungan/pelaporan PPh sudah benar."
+    ],
+    "invoice": [
+      "ACC-SINV-2026-00788: pelanggan QA, status dan nominal.",
+      "QAS/2026/00003: pelanggan QA, status dan nominal.",
+      "Faktur pembayaran sebagian QA; bukan Budi/31210."
+    ],
+    "credit": [
+      "ACC-SINV-2026-00787: faktur return / credit note yang sudah ada.",
+      "RQAS/2026/00001: nota kredit pelanggan yang sudah diposting.",
+      "Mengurangi tagihan; nota kredit sendiri bukan bukti refund bank."
+    ],
+    "bill": [
+      "ACC-PINV-2026-00142: Vendor B dan Company QA A.",
+      "BILL/2026/12/0004: Vendor B dan Company QA A.",
+      "Kewajiban internal Rp1.250.000 sudah diposting, belum dibayar."
+    ],
+    "draft": [
+      "ACC-PINV-2026-00141: label Draf.",
+      "Tagihan draft: status Draf dan tombol konfirmasi.",
+      "Draf tersimpan belum menghasilkan jurnal posted; tidak diposting untuk pengambilan gambar."
+    ],
+    "payment": [
+      "ACC-PAY-2026-00358: jenis Receive, pihak dan akun bank.",
+      "PQAB/2026/00001: pembayaran inbound QA.",
+      "Arah uang perlu dibaca; bukan setiap Payment berarti uang keluar."
+    ],
+    "allocation": [
+      "Bagian References: faktur rujukan dan allocated amount.",
+      "Faktur QAS/2026/00003: informasi pembayaran dan residual.",
+      "Penerimaan Rp400 mengurangi faktur Rp1.000 menjadi Rp600; cari transaksi yang sudah ada."
+    ],
+    "outstanding": [
+      "Bagian Outstanding Amount pada faktur QA.",
+      "Amount due / sisa pembayaran pada QAS/2026/00003.",
+      "Sisa Rp600 dan jatuh tempo Juli 2026. Outstanding dan overdue adalah dua konsep terkait."
+    ],
+    "charge": [
+      "Tabel Items dan jumlah tagihan pada faktur QA.",
+      "Baris faktur dan subtotal pada QAS/2026/00003.",
+      "Charge adalah jumlah ditagihkan, bukan bukti kas diterima."
+    ],
+    "audit": [
+      "Bagian Activities pada faktur yang sudah ada.",
+      "Chatter / jejak pesan pada faktur yang sudah ada.",
+      "Tangkapan riwayat bukan sertifikasi seluruh audit trail atau kontrol akses."
+    ],
+    "journal": [
+      "Jurnal penyusutan QA: akun debit-kredit dan status.",
+      "Jurnal QAG/2026/07/0001: item jurnal dan status.",
+      "Total entri harus seimbang. Jurnal manual bukan seluruh GL."
+    ],
+    "depreciation": [
+      "Synthetic QA Equipment: biaya aset dan jadwal penyusutan.",
+      "Synthetic QA Equipment: nilai dan depreciation board.",
+      "Contoh aset QA, bukan data kendaraan produksi."
+    ],
+    "period": [
+      "QA Closed June: tanggal periode dan pembatasan dokumen.",
+      "Tampilan tahun fiskal / closing yang terpasang.",
+      "Periode Juni QA sudah dibatasi; layar belum membuktikan semua pemeriksaan Finance selesai."
+    ],
+    "vat": [
+      "Sales Tax - QAA: tabel tarif dan akun pajak.",
+      "Synthetic QA VAT 12: definisi pajak QA.",
+      "Tarif dalam contoh QA bukan rekomendasi tarif transaksi Budi atau sertifikasi pajak."
+    ],
+    "po": [
+      "Purchase Order: daftar pesanan pembelian; QA belum punya PO.",
+      "Aplikasi: status modul Purchase pada trial.",
+      "Odoo Purchase belum terpasang. Tampilan gap bukan PO yang selesai atau faktur vendor."
+    ],
+    "bank": [
+      "Bank Transaction: mutasi bank dan status rekonsiliasi.",
+      "Bank Statements: rekening koran QA.",
+      "Satu mutasi bank bisa terkait penerimaan yang sudah dicatat; jangan duplikasi."
+    ],
+    "reconciliation": [
+      "Mutasi bank QA: tautan pembayaran dan status pencocokan.",
+      "Bank Reconciliation: fungsi pencocokan mutasi yang terpasang.",
+      "Lihat referensi dan selisih, bukan hanya apakah layar dapat dibuka."
+    ],
+    "withholding-category": [
+      "Tax Withholding Category: daftar kategori pemotongan.",
+      "Taxes: konfigurasi pajak perusahaan QA A.",
+      "Daftar/setup tidak membuktikan pemotongan PPh end-to-end."
+    ],
+    "gl": [
+      "GL QA A untuk Juli 2026: voucher, debit dan kredit.",
+      "General Ledger: akun, saldo dan item yang diposting.",
+      "Periode masing-masing terlihat pada gambar; bukan pembandingan saldo lintas periode."
+    ],
+    "tb": [
+      "Trial Balance QA A: saldo awal, pergerakan dan akhir.",
+      "Trial Balance QA A: debit dan kredit.",
+      "Seimbang belum menjamin tidak ada salah akun atau transaksi hilang."
+    ],
+    "pnl": [
+      "Profit and Loss QA A: pendapatan, beban dan laba.",
+      "Profit and Loss QA A: Revenue, Expenses dan Laba Bersih.",
+      "Revenue != cash received; expense != cash paid; profit != bank balance."
+    ],
+    "bs": [
+      "Balance Sheet QA A: aset, liabilitas dan ekuitas.",
+      "Balance Sheet QA A: Assets, Liabilities and Equity.",
+      "Neraca adalah posisi pada tanggal laporan, bukan arus kas selama periode."
+    ],
+    "cf": [
+      "Cash Flow QA A: arus operasi, investasi dan pendanaan.",
+      "Cash Flow QA A: saldo awal, arus dan saldo akhir.",
+      "Laporan bergantung pada pemetaan akun dan kelengkapan sumber."
+    ],
+    "ageing": [
+      "Accounts Receivable: customer, jatuh tempo dan kelompok umur.",
+      "Aged Receivable: piutang dan ageing pelanggan.",
+      "Umur piutang membantu memisahkan belum jatuh tempo dan overdue."
+    ]
+  }
+}

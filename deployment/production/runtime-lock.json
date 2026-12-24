@@ -1,0 +1,24 @@
+{
+  "version": "1.0.13",
+  "cluster_uid": "6cd6b775-d0e3-4f6f-ad4c-1b76aac68fa3",
+  "application_images": {
+    "erpnext": {
+      "repository": "https://github.com/easyrentbali/erpnext",
+      "source_commit": "f1de8015f40588cf4155128cad52bb639b5d96b4",
+      "image": "ghcr.io/easyrentbali/erpnext@sha256:e4f9e036014e095db8432e068562884ecc6edbab65f1ce3b9af8f26a3dd04fd4"
+    },
+    "odoo": {
+      "repository": "https://github.com/easyrentbali/odoo",
+      "source_commit": "4138185bb31f191348f95ddb09155e3c4a30e9fa",
+      "image": "ghcr.io/easyrentbali/odoo@sha256:9f19dea944d07f407d4cf196cf77ce96e15e59d187e87673ef3f6be4e2a289f3"
+    }
+  },
+  "frontend_image": "docker.io/library/nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+  "source_manifest": "../trial/deployment-manifest.json",
+  "storage": {
+    "class": "accounting-longhorn-retain",
+    "replicas": 1,
+    "reclaim_policy": "Retain"
+  },
+  "backups": "manual migration snapshots;no recurring schedule"
+}

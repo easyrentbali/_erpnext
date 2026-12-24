@@ -1,0 +1,30 @@
+{
+  "source_commit": "df329a52060c694485018a5b9f917ce056c86451",
+  "source_directory": ".planning/2026-11-26-zahir-dual-platform-evaluation/scripts/",
+  "files": [
+    "master_export.py",
+    "financial_pilot_export.py",
+    "july_sales_prepare.py",
+    "july_activity_prepare.py",
+    "test_master_export.py",
+    "test_financial_pilot_export.py",
+    "test_july_sales_prepare.py",
+    "test_july_activity_prepare.py"
+  ],
+  "scope": "Recovered source normalization only; no old target credentials or IDs imported",
+  "source_policy_metadata": {
+    "field-mapping.csv": {
+      "source_commit": "df329a52060c694485018a5b9f917ce056c86451",
+      "source_path": ".planning/2026-11-07-zahir-accounting-complete-replication-pl/field-mapping.csv",
+      "original_sha256": "321e706af6edfe85df57e49bf676d067c83aae3609f6d8f76ce0f03df5965d8a",
+      "projection_sha256": "d231943539967994882c7242692936e7908287cc68c5cdc9d1f16c4d6d952485"
+    },
+    "relation-inventory.json": {
+      "source_commit": "df329a52060c694485018a5b9f917ce056c86451",
+      "source_path": ".planning/2026-11-07-zahir-accounting-complete-replication-pl/relation-inventory.json",
+      "original_sha256": "af0fb244056cc7536c7cacafdffe193e5d67c48351ac19f536cb98b9a85236b8",
+      "projection_sha256": "1d317836e6f73789bbcd3bcb4bb4d693f704115d56e574db6ab982bf53966811"
+    }
+  },
+  "metadata_projection": "Only extraction privacy selectors retained; historical application/status claims intentionally excluded. Secret field sets and relation policies exactly equal recorded source."
+}

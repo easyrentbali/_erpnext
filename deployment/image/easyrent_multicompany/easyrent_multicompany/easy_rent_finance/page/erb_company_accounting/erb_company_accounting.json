@@ -1,0 +1,19 @@
+{
+  "doctype": "Page",
+  "name": "erb-company-accounting",
+  "page_name": "erb-company-accounting",
+  "title": "Company Accounting",
+  "module": "Easy Rent Finance",
+  "standard": "Yes",
+  "roles": [
+    {
+      "role": "Accounts User"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

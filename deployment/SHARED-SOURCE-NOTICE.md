@@ -1,0 +1,3 @@
+# Shared deployment source notice
+
+The `trial/` helpers were vendored from Easy Rent Bali’s `x-dashboard-1-test` repository at the immutable commit and checksums in `source-provenance.json`. The production helpers are migrated by the approved accounting deployment; their exact source commit/checksums are recorded alongside that provenance. The parent repository has no top-level license file; no replacement license is asserted here. Preserve original author/copyright notices and the licenses shipped with Frappe/ERPNext, Odoo, custom addons and each vendored third-party dependency. No database exports, private credentials or credential-bearing PDFs belong in this repository.

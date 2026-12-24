@@ -1,0 +1,353 @@
+{
+  "version": "1.0.0",
+  "groups": [
+    [
+      "Assets / Aset",
+      "Sumber daya yang dikendalikan perusahaan.",
+      "Kas, saldo bank, piutang pelanggan, kendaraan."
+    ],
+    [
+      "Liabilities / Liabilitas",
+      "Kewajiban yang harus diselesaikan perusahaan.",
+      "Utang vendor, deposit pelanggan yang dapat dikembalikan, pinjaman."
+    ],
+    [
+      "Equity / Ekuitas",
+      "Hak pemilik setelah aset dikurangi liabilitas.",
+      "Modal pemilik dan laba ditahan."
+    ],
+    [
+      "Revenue / Income / Pendapatan",
+      "Penghasilan yang telah diperoleh dari kegiatan usaha.",
+      "Sewa kendaraan dan biaya pengantaran yang sudah menjadi hak perusahaan."
+    ],
+    [
+      "Expenses / Beban",
+      "Biaya yang diakui untuk menjalankan usaha.",
+      "Bahan bakar, perbaikan, gaji dan biaya bank."
+    ]
+  ],
+  "abbreviations": [
+    [
+      "COA",
+      "Chart of Accounts",
+      "Daftar akun untuk mengelompokkan transaksi. Contoh: pilih Beban Perbaikan saat mencatat biaya bengkel."
+    ],
+    [
+      "GL",
+      "General Ledger",
+      "Buku besar: semua aktivitas yang sudah diposting, disusun per akun. Telusuri piutang dari nomor faktur ke baris jurnalnya."
+    ],
+    [
+      "JE",
+      "Journal Entry",
+      "Jurnal dengan total debit dan kredit seimbang. Contoh: debit beban perbaikan, kredit utang vendor."
+    ],
+    [
+      "AR / A/R",
+      "Accounts Receivable",
+      "Piutang: uang yang masih harus diterima dari pelanggan. Faktur AIZE kepada Budi menambah piutang Budi."
+    ],
+    [
+      "AP / A/P",
+      "Accounts Payable",
+      "Utang: uang yang harus dibayar ke pemasok. Tagihan EBM yang disetujui AIZE menambah utang AIZE."
+    ],
+    [
+      "Dr / Cr",
+      "Debit / Credit",
+      "Dua sisi jurnal. Debit bukan selalu uang masuk; kredit bukan selalu uang keluar. Lihat tabel saldo normal."
+    ],
+    [
+      "TB",
+      "Trial Balance",
+      "Neraca saldo: kumpulan saldo akun untuk memeriksa keseimbangan debit-kredit. Seimbang belum berarti semua kategori dan transaksi benar."
+    ],
+    [
+      "P&L",
+      "Profit and Loss Statement",
+      "Laporan laba rugi: pendapatan, beban dan laba selama suatu periode. Sewa yang belum dibayar tetap dapat menjadi pendapatan."
+    ],
+    [
+      "BS",
+      "Balance Sheet",
+      "Neraca: aset, liabilitas dan ekuitas pada suatu tanggal. Contoh: saldo piutang dan deposit yang masih harus dikembalikan."
+    ],
+    [
+      "CF / CFS",
+      "Cash Flow / Cash Flow Statement",
+      "Arus kas / laporan arus kas: perubahan kas masuk dan keluar. Pisahkan operasi, investasi dan pendanaan sesuai kebijakan laporan."
+    ],
+    [
+      "COGS / COS",
+      "Cost of Goods Sold / Cost of Sales",
+      "Harga pokok / biaya langsung penjualan atau jasa. Biaya kendaraan dari EBM dapat dipetakan ke biaya jasa rental jika sesuai kebijakan Finance."
+    ],
+    [
+      "OPEX",
+      "Operating Expenditure",
+      "Pengeluaran operasional sehari-hari. Contoh: gaji kantor dan biaya administrasi bank. Pengakuan beban mengikuti periode manfaatnya."
+    ],
+    [
+      "CAPEX",
+      "Capital Expenditure",
+      "Belanja aset yang digunakan beberapa periode, misalnya membeli kendaraan. Biasanya dikapitalisasi lalu disusutkan, mengikuti kebijakan dan materialitas."
+    ],
+    [
+      "PO",
+      "Purchase Order",
+      "Pesanan pembelian yang memberi otorisasi pemesanan barang/jasa. PO sendiri belum membuktikan barang diterima, utang diposting atau uang dibayar."
+    ],
+    [
+      "VAT / PPN",
+      "Value Added Tax / Pajak Pertambahan Nilai",
+      "Pajak atas penyerahan yang dikenai PPN. Berlaku sesuai status dan aturan transaksi; contoh QA Rp1.250.000 dalam panduan ini tanpa pajak."
+    ],
+    [
+      "WHT / PPh",
+      "Withholding Tax / Pajak Penghasilan",
+      "WHT berarti pajak yang dipotong. PPh adalah pajak penghasilan Indonesia; sebagian jenis PPh melibatkan pemotongan. Keduanya bukan istilah yang selalu identik."
+    ]
+  ],
+  "terms": [
+    [
+      "Invoice / Faktur",
+      "Dokumen jumlah yang ditagihkan dan syarat pembayarannya.",
+      "AIZE menagih Budi dengan referensi ERP 31210; adanya faktur belum membuktikan pembayaran."
+    ],
+    [
+      "Bill / Tagihan vendor",
+      "Faktur pemasok yang menjadi kewajiban pembeli.",
+      "Faktur EBM menjadi tagihan di AIZE; jangan membuat salinan manual jika draf otomatis sudah ada."
+    ],
+    [
+      "Receipt / Penerimaan",
+      "Bukti uang diterima; kadang juga berarti transaksi penerimaan uang.",
+      "Tentukan apakah yang dimaksud bukti cetak atau pembayaran masuk yang sudah dicatat."
+    ],
+    [
+      "Payment / Pembayaran",
+      "Perpindahan uang. Nyatakan apakah masuk atau keluar.",
+      "Budi membayar AIZE = penerimaan; AIZE membayar EBM = pembayaran keluar."
+    ],
+    [
+      "Charge / Biaya ditagihkan",
+      "Jumlah yang dibebankan kepada pelanggan.",
+      "Biaya pengantaran pada faktur belum berarti uangnya telah diterima."
+    ],
+    [
+      "Outstanding / Amount due",
+      "Jumlah yang masih belum dibayar.",
+      "Faktur Rp2.000.000 dibayar Rp500.000 menyisakan outstanding Rp1.500.000."
+    ],
+    [
+      "Overdue / Lewat jatuh tempo",
+      "Jumlah belum dibayar setelah tanggal jatuh temponya.",
+      "Piutang yang jatuh tempo 31 Desember menjadi overdue jika belum lunas sesudah tanggal itu."
+    ],
+    [
+      "Overpayment / Kelebihan bayar",
+      "Uang diterima melebihi kewajiban pembayar.",
+      "Budi mentransfer terlalu banyak; jangan otomatis mengakuinya sebagai pendapatan tambahan."
+    ],
+    [
+      "Refund / Pengembalian uang",
+      "Uang yang dikembalikan kepada pelanggan atau pembayar lain.",
+      "Pengembalian deposit menggunakan transaksi kas/bank keluar yang dapat ditelusuri."
+    ],
+    [
+      "Credit note / Nota kredit",
+      "Dokumen yang mengurangi jumlah faktur sebelumnya.",
+      "Mengurangi tagihan rental tidak dengan sendirinya membuktikan refund uang sudah terjadi."
+    ],
+    [
+      "Deposit / Uang muka atau jaminan",
+      "Sebutkan jenisnya: deposit jaminan yang dapat dikembalikan atau pembayaran di muka.",
+      "Deposit jaminan Budi umumnya dicatat sebagai liabilitas saat diterima, bukan langsung pendapatan."
+    ],
+    [
+      "Reconciliation / Rekonsiliasi",
+      "Membandingkan catatan, menjelaskan selisih dan menyelesaikannya.",
+      "Cocokkan rekening koran dengan buku bank, termasuk biaya bank dan transaksi dalam perjalanan."
+    ],
+    [
+      "Matching / Pencocokan",
+      "Menghubungkan catatan yang mewakili kejadian yang sama.",
+      "Hubungkan baris bank dengan penerimaan yang sudah ada; jangan mencatat penerimaan kedua."
+    ],
+    [
+      "Allocation / Alokasi",
+      "Menerapkan pembayaran ke faktur atau saldo tertentu.",
+      "Terapkan penerimaan Budi ke faktur yang benar. Uang dapat sudah diterima tetapi belum dialokasikan."
+    ],
+    [
+      "Settlement / Penyelesaian",
+      "Pelunasan atau penyelesaian saldo. Sebutkan saldo yang diselesaikan.",
+      "Tentukan apakah yang dilunasi piutang Budi, utang EBM, atau deposit yang dikembalikan."
+    ],
+    [
+      "Accrual / Akrual",
+      "Mengakui pendapatan saat diperoleh dan beban saat terjadi, walau kas belum berpindah.",
+      "Akui biaya perbaikan Desember yang tagihannya baru dibayar Januari."
+    ],
+    [
+      "Prepayment / Pembayaran di muka",
+      "Uang dibayar sebelum barang/jasa terkait diterima.",
+      "Sewa dibayar AIZE untuk bulan depan dapat menjadi aset dibayar di muka sebelum dibebankan."
+    ],
+    [
+      "Depreciation / Penyusutan",
+      "Membagi biaya aset yang dapat disusutkan selama masa manfaatnya.",
+      "EBM menyusutkan kendaraan sesuai kepemilikan, nilai residu dan kebijakan; bukan seluruh harga langsung dibebankan."
+    ],
+    [
+      "Posted / Diposting",
+      "Sudah dicatat ke buku besar.",
+      "Faktur B yang dikirim atau dikonfirmasi menghasilkan jurnal; draf tagihan A belum menghasilkan jurnal diposting."
+    ],
+    [
+      "Reversal / Jurnal balik",
+      "Entri baru yang mengimbangi entri sebelumnya.",
+      "Koreksi dengan jejak ke dokumen asal; perilaku pembatalan dan nota kredit harus mengikuti aturan aplikasi."
+    ],
+    [
+      "Void / Dibatalkan",
+      "Dokumen ditandai tidak berlaku; akibat akuntansinya bergantung pada sistem dan jenis dokumen.",
+      "Periksa status dan buku besar. Label batal sendiri tidak cukup untuk menyimpulkan saldo sudah dibalik."
+    ],
+    [
+      "Period close / Tutup periode",
+      "Pemeriksaan akhir dan pembatasan posting untuk bulan atau tahun akuntansi.",
+      "Rekonsiliasi, tinjau piutang/utang, catat akrual lalu kunci tanggal sesuai otorisasi Finance."
+    ],
+    [
+      "Audit trail / Jejak audit",
+      "Riwayat siapa mengubah apa dan kapan.",
+      "Gunakan riwayat dokumen dan referensi jurnal. Tangkapan layar saja bukan keseluruhan jejak audit."
+    ]
+  ],
+  "sentences": [
+    [
+      "Map this expense to the correct COA account.",
+      "Petakan beban ini ke akun COA yang tepat.",
+      "Pilih kategori seperti Beban Perbaikan, bukan otomatis akun Bank."
+    ],
+    [
+      "The invoice is outstanding.",
+      "Faktur ini masih memiliki saldo belum dibayar.",
+      "Periksa remaining amount; outstanding belum tentu overdue."
+    ],
+    [
+      "The payment is received but unallocated.",
+      "Uang sudah diterima tetapi belum dialokasikan.",
+      "Cari penerimaan yang sudah ada lalu tautkan ke faktur. Jangan buat penerimaan kedua."
+    ],
+    [
+      "Match the bank transaction to the existing receipt.",
+      "Cocokkan transaksi bank dengan penerimaan yang sudah ada.",
+      "Satu perpindahan uang, dua catatan yang dihubungkan."
+    ],
+    [
+      "The bank account is reconciled through November.",
+      "Rekening bank sudah direkonsiliasi sampai November.",
+      "Catatan bank dan ledger dibandingkan dan selisih diselesaikan sampai periode tersebut."
+    ],
+    [
+      "Accrue the repair expense at month-end.",
+      "Catat akrual beban perbaikan pada akhir bulan.",
+      "Akui beban yang telah terjadi meskipun vendor belum dibayar."
+    ],
+    [
+      "Refund the customer's security deposit.",
+      "Kembalikan deposit jaminan pelanggan.",
+      "Kurangi liabilitas deposit dan kas/bank sesuai bukti refund."
+    ],
+    [
+      "Revenue increased, but cash collection fell.",
+      "Pendapatan naik, tetapi penerimaan pelanggan turun.",
+      "Pendapatan dan penagihan kas dapat bergerak berbeda karena penjualan kredit dan waktu pembayaran."
+    ],
+    [
+      "Post the approved journal entry.",
+      "Posting jurnal yang telah disetujui.",
+      "Masukkan entri seimbang ke ledger melalui prosedur otorisasi aplikasi."
+    ],
+    [
+      "Close the accounting period.",
+      "Tutup periode akuntansi.",
+      "Selesaikan pemeriksaan lalu batasi posting tambahan sesuai hak akses."
+    ]
+  ],
+  "screens": [
+    {
+      "key": "accounts",
+      "title": "COA dan akun",
+      "erpnext": "Accounting > Chart of Accounts / Account. Gambar membuka QA Bank: satu akun dalam COA. Baca Company, jenis akun dan induknya.",
+      "odoo": "Accounting > Configuration > Chart of Accounts. Daftar akun QA A menampilkan kode, nama dan tipe akun.",
+      "meaning": "Akun berarti kategori pembukuan. Bank hanya salah satu jenisnya. Finance menentukan akun pendapatan, beban dan deposit."
+    },
+    {
+      "key": "journals",
+      "title": "JE, posted dan jejak dokumen",
+      "erpnext": "Accounting > Journal Entry. Ini daftar jurnal manual; faktur dan pembayaran juga menghasilkan GL tanpa dibuat ulang di sini.",
+      "odoo": "Accounting > Accounting > Journal Entries. Baca Company, referensi dan status posting setiap dokumen.",
+      "meaning": "JE harus seimbang; draf belum sama dengan posted. Riwayat dan referensi dokumen membentuk jejak audit. Daftar ini bukan bukti audit lengkap."
+    },
+    {
+      "key": "invoices",
+      "title": "Invoice, AR dan amount due",
+      "erpnext": "Accounting > Sales Invoice. Contoh QA pembayaran sebagian. Baca status, pelanggan dan saldo outstanding pada dokumen.",
+      "odoo": "Accounting > Customers > Invoices. Baca nomor, pelanggan, tanggal jatuh tempo, status dan saldo.",
+      "meaning": "Posting faktur menambah AR. Charge belum membuktikan payment; lewat due date menentukan overdue. Gambar bukan Budi/31210."
+    },
+    {
+      "key": "payments",
+      "title": "Receipt, payment dan allocation",
+      "erpnext": "Accounting > Payment Entry. Baca Receive/Pay, akun bank/kas dan References untuk alokasi faktur.",
+      "odoo": "Accounting > Customers > Payments. Periksa penerimaan yang sudah ada dan hubungan ke faktur melalui rekonsiliasi jurnal.",
+      "meaning": "Uang bisa diterima tetapi belum dialokasikan. Cek residual faktur dan GL sebelum menyimpulkan lunas. Refund berbeda dari credit note."
+    },
+    {
+      "key": "ledger",
+      "title": "GL, Dr / Cr dan accrual",
+      "erpnext": "Companies > Reports > ERB Multi Company General Ledger. Company QA A, Juli 2026; baca akun, voucher, debit dan kredit.",
+      "odoo": "Accounting > Reporting > Dynamic Reports > General Ledger. Baca akun, tanggal, referensi dan debit-kredit.",
+      "meaning": "GL berisi aktivitas posted. Akrual memisahkan pengakuan dari pembayaran. Setiap entri harus seimbang; satu akun tidak harus debit = kredit."
+    },
+    {
+      "key": "trial",
+      "title": "TB / neraca saldo",
+      "erpnext": "Companies > Reports > ERB Multi Company Trial Balance. Baca saldo awal, pergerakan dan saldo akhir.",
+      "odoo": "Accounting > Reporting > Dynamic Reports > Trial Balance. Baca filter Company/tanggal dan kolom debit-kredit.",
+      "meaning": "TB merangkum saldo akun. Total seimbang hanya cek aritmetika: salah akun, duplikasi dan transaksi yang belum dicatat masih dapat luput."
+    },
+    {
+      "key": "profit",
+      "title": "P&L, revenue, COS dan OPEX",
+      "erpnext": "Companies > Reports > ERB Multi Company Profit and Loss Statement. Pendapatan dan beban untuk rentang tanggal.",
+      "odoo": "Accounting > Reporting > Dynamic Reports > Profit and Loss. Periksa periode dan kelompok pendapatan/beban.",
+      "meaning": "Laba = pendapatan dikurangi beban. COS dan OPEX mengikuti pemetaan akun. Penjualan kredit dapat menambah laba sebelum kas diterima."
+    },
+    {
+      "key": "balance",
+      "title": "BS, deposit, CAPEX dan prepayment",
+      "erpnext": "Companies > Reports > ERB Multi Company Balance Sheet. Posisi aset, liabilitas dan ekuitas pada tanggal laporan.",
+      "odoo": "Accounting > Reporting > Dynamic Reports > Balance Sheet. Periksa tanggal posisi dan klasifikasi akun.",
+      "meaning": "Aset = liabilitas + ekuitas. Deposit refundable biasanya liabilitas. CAPEX/prepayment dapat menjadi aset; penyusutan mengakui beban berkala."
+    },
+    {
+      "key": "cash",
+      "title": "CF / CFS dan kas",
+      "erpnext": "Companies > Reports > ERB Multi Company Cash Flow. Baca periode dan pergerakan kas.",
+      "odoo": "Accounting > Reporting > Dynamic Reports > Cash Flow Statement. Gambar memakai laporan add-on trial.",
+      "meaning": "CF menjelaskan perubahan kas. Revenue berbeda dari kas diterima; expense berbeda dari kas dibayar. Hasil bergantung pada pemetaan dan kelengkapan data."
+    },
+    {
+      "key": "banking",
+      "title": "Reconciliation dan matching",
+      "erpnext": "Accounting > Bank Transaction. Impor dan cocokkan mutasi dengan penerimaan/pembayaran yang sudah ada.",
+      "odoo": "Accounting > Accounting > Bank Statements. Cocokkan mutasi melalui fungsi rekonsiliasi terpasang.",
+      "meaning": "Daftar bank bukan bukti rekonsiliasi sudah selesai atau sinkronisasi bank aktif. Jangan catat ulang uang yang sama. Periksa status setiap baris."
+    }
+  ]
+}
